@@ -21213,6 +21213,67 @@ var calendarioEfemerides = {
   }, 500);
 })();
   </script>
+          <script>
+(function(){
+  var pantalla = document.getElementById('pantalla-lectura-limpia');
+  if(!pantalla) return;
+  var pusheado = false;
+  var yGuardado = 0;
+
+  // 1) Botón "Volver al diario" también al final de la nota (aparte del botón de voz)
+  var abajo = document.createElement('div');
+  abajo.className = 'btn-volver-diario btn-volver-abajo';
+  abajo.style.cssText = 'display:flex; justify-content:center; width:100%; box-sizing:border-box; margin:40px 0 30px 0; padding:14px 15px; font-size:15px;';
+  abajo.textContent = '← Volver al diario';
+  pantalla.appendChild(abajo);
+
+  // Cierra la lectura: apaga la voz y pausa cualquier video
+  function limpiarLectura(){
+    pantalla.style.display = 'none';
+    if(window.speechSynthesis) window.speechSynthesis.cancel();
+    var caja = document.getElementById('cuerpo-lectura-limpia');
+    if(caja){
+      var b = caja.querySelector('button');
+      if(b){ b.classList.remove('leyendo'); b.innerHTML = '🔊 Escuchar en voz alta'; }
+      caja.querySelectorAll('video').forEach(function(v){ v.pause(); });
+    }
+  }
+
+  // 2) La flecha "atrás" del teléfono cierra la nota y vuelve al diario
+  var original = window.abrirPantallaLimpia;
+  if(typeof original === 'function'){
+    window.abrirPantallaLimpia = function(){
+      var r = original.apply(this, arguments);
+      if(!pusheado){
+        try{
+          yGuardado = window.pageYOffset || 0;
+          var rad = document.querySelector('input[name="sec"]:checked');
+          history.pushState({ sec: rad ? rad.id : 's-portada', lectura: true }, '');
+          pusheado = true;
+        }catch(e){}
+      }
+      return r;
+    };
+  }
+
+  window.addEventListener('popstate', function(){
+    var estabaAbierta = pantalla.style.display === 'block';
+    if(estabaAbierta) limpiarLectura();
+    if(estabaAbierta || pusheado){
+      pusheado = false;
+      // vuelve al mismo lugar del diario donde estaba el lector
+      setTimeout(function(){ window.scrollTo(0, yGuardado); }, 30);
+    }
+  });
+
+  // 3) Al usar los botones "Volver al diario" (arriba o abajo) se limpia el historial
+  document.addEventListener('click', function(e){
+    if(e.target.closest('.btn-volver-diario') && pusheado){
+      try{ history.back(); }catch(err){}
+    }
+  }, true);
+})();
+          </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
