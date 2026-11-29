@@ -21326,6 +21326,69 @@ var calendarioEfemerides = {
   }, true);
 })();
 </script>
+  <script>
+(function(){
+  var TITULO = 'Papa Francisco: del cardenal Bergoglio al pastor de los humildes';
+
+  // Al salir de la pantalla limpia (botón o flecha del teléfono), se corta el video
+  function cortarVideos(){
+    var c = document.getElementById('cuerpo-lectura-limpia');
+    if(c){ c.querySelectorAll('iframe').forEach(function(f){ f.remove(); }); }
+  }
+  document.addEventListener('click', function(e){
+    if(e.target.closest('.btn-volver-diario')) cortarVideos();
+  }, true);
+  window.addEventListener('popstate', cortarVideos);
+
+  var intentos = 0;
+  var timer = setInterval(function(){
+    intentos++;
+    var fe = document.getElementById('fe');
+    if(!fe){ if(intentos > 40) clearInterval(timer); return; }
+    if(document.getElementById('nota-papa-francisco')){ clearInterval(timer); return; }
+
+    // Esperamos a que estén los botones de los papas y la mudanza de las notas
+    var cont = document.getElementById('boton-visitas-papales');
+    if((!cont || !document.getElementById('mudanza-ok')) && intentos <= 30) return;
+
+    // ---- LA NOTA (queda al final de la sección de Fe, como las otras dos) ----
+    var d = document.createElement('details');
+    d.className = 'pieza lectura-limpia';
+    d.id = 'nota-papa-francisco';
+
+    var H = '';
+    H += '<summary class="rel" style="border-bottom: 2px solid #c9a243; padding-bottom: 10px;">' + TITULO + '</summary>';
+    H += '<div class="cuerpo-in">';
+    H += '<p><strong>Jorge Mario Bergoglio, el cardenal argentino que el 13 de marzo de 2013 fue elegido Papa, se convirtió en Francisco: el primer pontífice latinoamericano y el primer jesuita en ocupar la Silla de Pedro.</strong></p>';
+    H += '<p>Nació el 17 de diciembre de 1936 en el barrio porteño de Flores, hijo de inmigrantes piamonteses. Tras una breve formación como técnico químico, sintió el llamado al sacerdocio y en 1958 ingresó al noviciado de la Compañía de Jesús, en Córdoba. Como jesuita abrazó una vida de pobreza, disciplina y servicio, valores que lo acompañarían siempre.</p>';
+    H += '<p>Años después fue arzobispo de Buenos Aires y cardenal primado de la Argentina. El 13 de marzo de 2013, tras la renuncia de Benedicto XVI, los cardenales reunidos en cónclave lo eligieron como el Papa número 266. Al asomarse al balcón de la Basílica de San Pedro saludó con sencillez, con un “Hermanos y hermanas, buenas noches”, y pidió a los fieles que rezaran por él.</p>';
+    H += '<p>Eligió llamarse Francisco en honor a San Francisco de Asís, el santo de la pobreza y la humildad. Fiel a ese nombre, no quiso vivir en los departamentos papales y prefirió la Casa Santa Marta, una residencia sencilla dentro del Vaticano. Su pontificado se caracterizó por la cercanía, la misericordia y la atención a los más necesitados.</p>';
+    H += '<div style="margin:18px auto; max-width:340px; border:3px solid #c9a243; border-radius:8px; padding:4px; background:#fff; box-shadow: 0 2px 6px rgba(0,0,0,0.15);"><div style="position:relative; width:100%; padding-bottom:177.78%; height:0; overflow:hidden; border-radius:4px; background:#000;"><iframe src="https://www.youtube-nocookie.com/embed/Gh7owery7mg?rel=0" title="Papa Francisco" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>';
+    H += '<p>Francisco falleció el 21 de abril de 2025, Lunes de Pascua, a los 88 años, en la Casa Santa Marta, un día después de impartir la bendición Urbi et Orbi desde el balcón de San Pedro. Su testimonio de fe sencilla y de cercanía con los humildes permanece vivo entre los fieles de todo el mundo, y especialmente en su Argentina natal.</p>';
+    H += '<p style="font-size: 12px; color: #6b5a33; text-align: right; margin-top: 15px; font-style: italic;">Descubrir Lunes | Camino de la Fe.</p>';
+    H += '<button type="button" class="btn-voz-nota" style="display:block; width:100%; background:#fdf9ef; color:#171310; border: 1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.15);">🔊 Escuchar en voz alta</button>';
+    H += '</div>';
+    d.innerHTML = H;
+    fe.appendChild(d);
+
+    // ---- EL BOTÓN (abajo de los botones de los papas) ----
+    var btn = document.createElement('div');
+    btn.id = 'btn-papa-francisco';
+    btn.style.cssText = 'background: linear-gradient(160deg, #fdf9ef, #f4efe6); color: #171310; padding: 15px; border: 1px solid #c9a243; border-radius: 10px; font-weight: bold; cursor: pointer; text-align: left; font-size: 16px; margin: 0;';
+    btn.textContent = '⛪ El Papa Francisco: del cardenal Bergoglio al pastor de los humildes';
+    btn.addEventListener('click', function(){
+      var cuerpo = d.querySelector('.cuerpo-in');
+      if(cuerpo && typeof abrirPantallaLimpia === 'function'){
+        abrirPantallaLimpia(TITULO, cuerpo.innerHTML);
+      }
+    });
+    if(cont){ cont.appendChild(btn); }
+    else { btn.style.margin = '0 10px 20px 10px'; fe.insertBefore(btn, fe.firstChild); }
+
+    clearInterval(timer);
+  }, 500);
+})();
+  </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
