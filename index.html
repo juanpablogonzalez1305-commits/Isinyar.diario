@@ -21372,11 +21372,13 @@ var calendarioEfemerides = {
     fe.appendChild(d);
 
     // ---- EL BOTÓN (abajo de los botones de los papas) ----
-    var btn = document.createElement('div');
+    var btn = document.createElement('details');
     btn.id = 'btn-papa-francisco';
-    btn.style.cssText = 'background: linear-gradient(160deg, #fdf9ef, #f4efe6); color: #171310; padding: 15px; border: 1px solid #c9a243; border-radius: 10px; font-weight: bold; cursor: pointer; text-align: left; font-size: 16px; margin: 0;';
-    btn.textContent = '⛪ El Papa Francisco: del cardenal Bergoglio al pastor de los humildes';
-    btn.addEventListener('click', function(){
+    btn.className = 'pieza';
+    btn.style.margin = '0';
+    btn.innerHTML = '<summary style="background: linear-gradient(160deg, #fdf9ef, #f4efe6); color: #171310; padding: 15px; border: 1px solid #c9a243; border-radius: 10px; font-weight: bold; cursor: pointer; text-align: left; font-size: 16px;">⛪ El Papa Francisco: del cardenal Bergoglio al pastor de los humildes</summary>';
+    btn.querySelector('summary').addEventListener('click', function(ev){
+      ev.preventDefault();
       var cuerpo = d.querySelector('.cuerpo-in');
       if(cuerpo && typeof abrirPantallaLimpia === 'function'){
         abrirPantallaLimpia(TITULO, cuerpo.innerHTML);
@@ -21384,7 +21386,6 @@ var calendarioEfemerides = {
     });
     if(cont){ cont.appendChild(btn); }
     else { btn.style.margin = '0 10px 20px 10px'; fe.insertBefore(btn, fe.firstChild); }
-
     clearInterval(timer);
   }, 500);
 })();
