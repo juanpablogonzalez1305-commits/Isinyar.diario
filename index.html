@@ -21274,6 +21274,57 @@ var calendarioEfemerides = {
   }, true);
 })();
           </script>
+ <script>
+(function(){
+  // === VIDEOS DENTRO DE NOTAS: id de la nota : link (o ID) del video de YouTube ===
+  var VIDEOS_NOTAS = {
+    'nota-jp2': 'https://youtu.be/NQAHHHhZszs'
+  };
+
+  function idDe(valor){
+    if(!valor) return '';
+    var m = String(valor).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : String(valor).trim();
+  }
+
+  function armar(det){
+    var valor = VIDEOS_NOTAS[det.id];
+    var id = idDe(valor);
+    if(!id) return;
+    var cuerpo = det.querySelector('.cuerpo-in');
+    if(!cuerpo) return;
+    var caja = cuerpo.querySelector('.video-nota');
+
+    if(det.open){
+      if(caja) return;
+      var esShort = /shorts\//.test(String(valor));
+      var proporcion = esShort ? '177.78%' : '56.25%';
+      caja = document.createElement('div');
+      caja.className = 'video-nota';
+      caja.style.cssText = 'margin:15px auto; border:1px solid #c9a243; border-radius:6px; padding:2px; background:#fff;' + (esShort ? ' max-width:340px;' : '');
+      caja.innerHTML = '<div style="position:relative; width:100%; padding-bottom:' + proporcion + '; height:0; overflow:hidden; border-radius:4px; background:#000;">' +
+        '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0" title="Video de la nota" ' +
+        'style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" ' +
+        'allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+
+      // Lo ubicamos justo arriba del botón de escuchar en voz alta
+      var btn = cuerpo.querySelector('button');
+      if(btn && btn.parentNode){ btn.parentNode.insertBefore(caja, btn); }
+      else { cuerpo.appendChild(caja); }
+    } else if(caja){
+      caja.remove(); // al cerrar la nota, el video se corta
+    }
+  }
+
+  // El video se carga recién cuando se abre la nota
+  document.addEventListener('toggle', function(e){
+    var det = e.target;
+    if(!det || det.tagName !== 'DETAILS' || !det.id) return;
+    if(!VIDEOS_NOTAS[det.id]) return;
+    try { armar(det); } catch(err) {}
+  }, true);
+})();
+  </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
