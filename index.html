@@ -21326,7 +21326,7 @@ var calendarioEfemerides = {
   }, true);
 })();
 </script>
-  <script>
+<script>
 (function(){
   var TITULO = 'Papa Francisco: del cardenal Bergoglio al pastor de los humildes';
 
@@ -21361,8 +21361,13 @@ var calendarioEfemerides = {
     H += '<div class="cuerpo-in">';
     H += '<p><strong>Jorge Mario Bergoglio, el cardenal argentino que el 13 de marzo de 2013 fue elegido Papa, se convirtió en Francisco: el primer pontífice latinoamericano y el primer jesuita en ocupar la Silla de Pedro.</strong></p>';
     H += '<p>Nació el 17 de diciembre de 1936 en el barrio porteño de Flores, hijo de inmigrantes piamonteses. Tras una breve formación como técnico químico, sintió el llamado al sacerdocio y en 1958 ingresó al noviciado de la Compañía de Jesús, en Córdoba. Como jesuita abrazó una vida de pobreza, disciplina y servicio, valores que lo acompañarían siempre.</p>';
-    H += '<p>Años después fue arzobispo de Buenos Aires y cardenal primado de la Argentina. El 13 de marzo de 2013, tras la renuncia de Benedicto XVI, los cardenales reunidos en cónclave lo eligieron como el Papa número 266. Al asomarse al balcón de la Basílica de San Pedro saludó con sencillez, con un “Hermanos y hermanas, buenas noches”, y pidió a los fieles que rezaran por él.</p>';
+    var FOTO = 'width:100%; border: 3px solid #c9a243; border-radius: 8px; margin:18px 0; display: block; padding: 4px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.15);';
+    H += '<p>Años después fue arzobispo de Buenos Aires y cardenal primado de la Argentina.</p>';
+    H += '<img class="marco" src="img/jorge1.jpg" style="' + FOTO + '" alt="Jorge Mario Bergoglio, cuando era cardenal">';
+    H += '<p>El 13 de marzo de 2013, tras la renuncia de Benedicto XVI, los cardenales reunidos en cónclave lo eligieron como el Papa número 266. Al asomarse al balcón de la Basílica de San Pedro saludó con sencillez, con un “Hermanos y hermanas, buenas noches”, y pidió a los fieles que rezaran por él.</p>';
+    H += '<img class="marco" src="img/jorge2.jpg" style="' + FOTO + '" alt="El Papa Francisco">';
     H += '<p>Eligió llamarse Francisco en honor a San Francisco de Asís, el santo de la pobreza y la humildad. Fiel a ese nombre, no quiso vivir en los departamentos papales y prefirió la Casa Santa Marta, una residencia sencilla dentro del Vaticano. Su pontificado se caracterizó por la cercanía, la misericordia y la atención a los más necesitados.</p>';
+    H += '<img class="marco" src="img/jorge4.jpg" style="' + FOTO + '" alt="El Papa Francisco, el pastor de los humildes">';
     H += '<div style="margin:18px auto; max-width:340px; border:3px solid #c9a243; border-radius:8px; padding:4px; background:#fff; box-shadow: 0 2px 6px rgba(0,0,0,0.15);"><div style="position:relative; width:100%; padding-bottom:177.78%; height:0; overflow:hidden; border-radius:4px; background:#000;"><iframe src="https://www.youtube-nocookie.com/embed/Gh7owery7mg?rel=0" title="Papa Francisco" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>';
     H += '<p>Francisco falleció el 21 de abril de 2025, Lunes de Pascua, a los 88 años, en la Casa Santa Marta, un día después de impartir la bendición Urbi et Orbi desde el balcón de San Pedro. Su testimonio de fe sencilla y de cercanía con los humildes permanece vivo entre los fieles de todo el mundo, y especialmente en su Argentina natal.</p>';
     H += '<p style="font-size: 12px; color: #6b5a33; text-align: right; margin-top: 15px; font-style: italic;">Descubrir Lunes | Camino de la Fe.</p>';
@@ -21386,10 +21391,11 @@ var calendarioEfemerides = {
     });
     if(cont){ cont.appendChild(btn); }
     else { btn.style.margin = '0 10px 20px 10px'; fe.insertBefore(btn, fe.firstChild); }
+
     clearInterval(timer);
   }, 500);
 })();
-  </script>
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
