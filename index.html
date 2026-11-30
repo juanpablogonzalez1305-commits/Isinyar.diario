@@ -21541,6 +21541,46 @@ var calendarioEfemerides = {
   actividad();
 })();
                  </script>
+ <script>
+(function(){
+  var NOTA = 'nota-soberania-obligado';
+  var VIDEO = 'Hrufuo-wL20';
+
+  // Al salir de la pantalla limpia (botón o flecha del teléfono), se corta el video
+  function cortarVideos(){
+    var c = document.getElementById('cuerpo-lectura-limpia');
+    if(c){ c.querySelectorAll('iframe').forEach(function(f){ f.remove(); }); }
+  }
+  document.addEventListener('click', function(e){
+    if(e.target.closest('.btn-volver-diario')) cortarVideos();
+  }, true);
+  window.addEventListener('popstate', cortarVideos);
+
+  var intentos = 0;
+  var timer = setInterval(function(){
+    intentos++;
+    var nota = document.getElementById(NOTA);
+    if(!nota){ if(intentos > 60) clearInterval(timer); return; }
+    if(nota.querySelector('.video-soberania')){ clearInterval(timer); return; }
+    var cuerpo = nota.querySelector('.cuerpo-in');
+    if(!cuerpo) return;
+
+    var caja = document.createElement('div');
+    caja.className = 'video-soberania';
+    caja.style.cssText = 'margin:18px auto; max-width:340px; border:3px solid #c9a243; border-radius:8px; padding:4px; background:#fff; box-shadow: 0 2px 6px rgba(0,0,0,0.15);';
+    caja.innerHTML = '<div style="position:relative; width:100%; padding-bottom:177.78%; height:0; overflow:hidden; border-radius:4px; background:#000;">' +
+      '<iframe src="https://www.youtube-nocookie.com/embed/' + VIDEO + '?rel=0" title="Día de la Soberanía Nacional" ' +
+      'style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" ' +
+      'allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+
+    // Justo arriba de la firma y de los botones de voz y de volver
+    var ancla = cuerpo.querySelector('p[style*="font-style: italic"]') || cuerpo.querySelector('button');
+    if(ancla && ancla.parentNode){ ancla.parentNode.insertBefore(caja, ancla); }
+    else { cuerpo.appendChild(caja); }
+    clearInterval(timer);
+  }, 500);
+})();
+  </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
