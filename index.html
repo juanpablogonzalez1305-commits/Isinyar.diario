@@ -21508,6 +21508,39 @@ var calendarioEfemerides = {
   }, 500);
 })();
   </script>
+  <script>
+(function(){
+  // Mantiene la pantalla encendida mientras la persona está mirando el diario
+  if(!('wakeLock' in navigator)) return;      // navegadores viejos: no hace nada
+  var MINUTOS = 15;                            // si nadie toca la pantalla en este tiempo, deja que se apague
+  var lock = null;
+  var temporizador = null;
+
+  function pedir(){
+    if(lock || document.visibilityState !== 'visible') return;
+    navigator.wakeLock.request('screen').then(function(l){
+      lock = l;
+      l.addEventListener('release', function(){ lock = null; });
+    }).catch(function(){});
+  }
+  function soltar(){
+    if(lock){ lock.release().catch(function(){}); lock = null; }
+  }
+  function actividad(){
+    clearTimeout(temporizador);
+    temporizador = setTimeout(soltar, MINUTOS * 60 * 1000);
+    pedir();
+  }
+
+  ['touchstart', 'click', 'scroll', 'keydown'].forEach(function(ev){
+    document.addEventListener(ev, actividad, { passive: true });
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible'){ actividad(); } else { soltar(); }
+  });
+  actividad();
+})();
+                 </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
