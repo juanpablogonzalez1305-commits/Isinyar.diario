@@ -21585,6 +21585,96 @@ var calendarioEfemerides = {
   }, 500);
 })();
   </script>
+  <script>
+(function(){
+  // ===== QUÉ AUSPICIANTES ABREN SU COMERCIO =====
+  // Formato:  'imagen del auspiciante': 'nombre del comercio en Comercios adheridos',
+  // Para INCLUIR uno: agregue una línea. Para QUITARLO: bórrela o póngale // adelante.
+  var ENLACES = {
+    'img/holisicaausp2.jpg': 'Tienda Holística y Deco',
+    'img/dmausp.jpg': 'Divas Maquillajes',
+    'img/mollarausp.jpg': 'Alquiler de Casas en El Mollar',
+    'img/lequiausp.png': 'Almacén de Bebidas'
+    // 'img/OTRAIMAGEN.png': 'Corralón San Isidro'
+  };
+
+  function norm(t){ return String(t || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function srcDe(img){ return img ? (img.getAttribute('src') || '') : ''; }
+
+  function irAlComercio(nombre){
+    // 1) Ir a la sección Guía
+    var radio = document.getElementById('s-guia');
+    if(radio && !radio.checked){
+      radio.checked = true;
+      radio.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    // 2) Abrir "Comercios adheridos"
+    var resumenes = document.querySelectorAll('#guia summary');
+    var det = null;
+    for(var i = 0; i < resumenes.length; i++){
+      if(resumenes[i].textContent.indexOf('Comercios adheridos') > -1){ det = resumenes[i].parentElement; break; }
+    }
+    if(det && !det.open){ det.open = true; }
+
+    // 3) Buscar la tarjeta, centrarla y resaltarla
+    var intentos = 0;
+    var t = setInterval(function(){
+      intentos++;
+      var carrusel = document.getElementById('carrusel-comercios');
+      if(carrusel){
+        var tarjeta = null;
+        var h3s = carrusel.querySelectorAll('h3');
+        for(var j = 0; j < h3s.length; j++){
+          if(norm(h3s[j].textContent) === norm(nombre)){ tarjeta = h3s[j].parentElement; break; }
+        }
+        if(tarjeta){
+          clearInterval(t);
+          setTimeout(function(){
+            carrusel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            var izq = tarjeta.getBoundingClientRect().left - carrusel.getBoundingClientRect().left + carrusel.scrollLeft - (carrusel.clientWidth - tarjeta.offsetWidth) / 2;
+            carrusel.scrollTo({ left: izq, behavior: 'smooth' });
+            tarjeta.style.transition = 'box-shadow 0.4s';
+            tarjeta.style.boxShadow = '0 0 0 3px #c9a243, 0 0 18px 4px rgba(201,162,67,0.85)';
+            setTimeout(function(){ tarjeta.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)'; }, 2800);
+          }, 400);
+          return;
+        }
+      }
+      if(intentos > 20) clearInterval(t);
+    }, 150);
+  }
+
+  var intentosV = 0;
+  var timerV = setInterval(function(){
+    intentosV++;
+    var vitrina = document.getElementById('vitrina-auspiciantes');
+    if(!vitrina){ if(intentosV > 80) clearInterval(timerV); return; }
+    clearInterval(timerV);
+
+    // Cartelito "Tocá para ver el comercio" (aparece solo en los auspiciantes con enlace)
+    var cartel = document.createElement('div');
+    cartel.style.cssText = 'position:absolute; left:50%; bottom:8px; transform:translateX(-50%); background:rgba(21,17,13,0.82); color:#ffd87a; border:1px solid #c9a243; border-radius:14px; padding:4px 12px; font-size:12px; font-weight:bold; white-space:nowrap; opacity:0; transition:opacity 0.4s; pointer-events:none;';
+    cartel.textContent = '👆 Tocá para ver el comercio';
+    vitrina.appendChild(cartel);
+
+    function activa(){ return vitrina.querySelector('.auspiciante-slide.active'); }
+    function actualizar(){
+      var a = activa();
+      var tiene = !!(a && ENLACES[srcDe(a)]);
+      cartel.style.opacity = tiene ? '1' : '0';
+      vitrina.style.cursor = tiene ? 'pointer' : 'default';
+    }
+    setInterval(actualizar, 400);
+    actualizar();
+
+    vitrina.addEventListener('click', function(){
+      var a = activa();
+      var nombre = a ? ENLACES[srcDe(a)] : null;
+      if(nombre){ irAlComercio(nombre); }
+    });
+  }, 500);
+})();
+  </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
