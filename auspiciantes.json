@@ -57,7 +57,7 @@
     },
     {
       "id": "1794432665184",
-      "nombre": "Miguel albarracÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ­n ",
+      "nombre": "Miguel albarracÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ­n ",
       "imagen": "img/miguelausp.jpg",
       "activo": true
     },
@@ -87,8 +87,20 @@
     },
     {
       "id": "1795200002748",
-      "nombre": "Corralón san isidro",
+      "nombre": "CorralÃ³n san isidro",
       "imagen": "img/tiaelsacomercio.png",
+      "activo": true
+    },
+    {
+      "id": "1796065877063",
+      "nombre": "Rossana1",
+      "imagen": "img/rossanaauspicio1.jpg",
+      "activo": true
+    },
+    {
+      "id": "1796066060754",
+      "nombre": "Rossana2",
+      "imagen": "img/rossanaauspicio2.jpg",
       "activo": true
     }
   ]
