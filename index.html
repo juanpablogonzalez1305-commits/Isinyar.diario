@@ -21429,6 +21429,84 @@ var calendarioEfemerides = {
   }, 500);
 })();
         </script>
+    <script>
+(function(){
+  var PRIORIDAD = 20261130; // fecha de la nota (año-mes-día): la más nueva queda arriba
+  function prioDe(el){
+    if(!el || !el.getAttribute) return 0;
+    return parseInt(el.getAttribute('data-prioridad') || '0', 10);
+  }
+
+  var intentos = 0;
+  var creadaEn = 0;
+  var d = null;
+  var timer = setInterval(function(){
+    intentos++;
+    var sec = document.getElementById('noticias');
+    if(!sec) { if(intentos > 40) clearInterval(timer); return; }
+
+    if(!d){
+      if(document.getElementById('nota-quebrada-lules')) { clearInterval(timer); return; }
+      // Esperamos a que las demás notas estén cargadas
+      if(!document.getElementById('nota-desmalezamiento-gelsi') && intentos <= 30) return;
+
+      d = document.createElement('details');
+      d.className = 'pieza lectura-limpia';
+      d.id = 'nota-quebrada-lules';
+      d.setAttribute('data-prioridad', String(PRIORIDAD));
+
+      var FOTO = 'width:100%; border: 3px solid #c9a243; border-radius: 8px; margin:18px 0; display: block; padding: 4px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.15);';
+
+      var H = '';
+      H += '<summary class="rel" style="border-bottom: 2px solid #c9a243; padding-bottom: 10px;">Quebrada de Lules: cómo disfrutar del río con seguridad en la temporada de lluvias</summary>';
+      H += '<div class="cuerpo-in">';
+      H += '<p class="meta">30 de Noviembre de 2026 · Sociedad · Lules</p>';
+      H += '<p><strong>Con la llegada del verano, la Quebrada de Lules vuelve a recibir a cientos de visitantes. Es un paisaje excepcional, pero también un río de montaña que exige precaución.</strong></p>';
+
+      H += '<img class="marco" src="img/foto1.jpg" style="' + FOTO + '" alt="Quebrada de Lules">';
+
+      H += '<p>A fines de octubre, una pareja debió ser rescatada por Bomberos de la Policía de Tucumán tras quedar aislada por una crecida repentina, a la altura de las Ruinas de la Usina. Ambos estaban en buen estado. El operativo pudo activarse porque uno de ellos pidió ayuda a tiempo.</p>';
+
+      H += '<img class="marco" src="img/foto2.jpg" style="' + FOTO + '" alt="Río en la Quebrada de Lules">';
+
+      H += '<p>Los especialistas recuerdan que los ríos de montaña tucumanos, entre ellos los de la cuenca del río Lules, son torrentosos y pueden cambiar en cuestión de minutos. Además, la mayor parte de las lluvias del año se concentra entre noviembre y abril, lo que vuelve las crecidas abruptas.</p>';
+
+      H += '<img class="marco" src="img/foto3.jpg" style="' + FOTO + '" alt="Paisaje de la Quebrada de Lules">';
+
+      H += '<p><strong>Recomendaciones</strong></p>';
+      H += '<p>• Consultar el pronóstico y evitar el río si hay alerta de tormentas, aunque haya sol.<br>';
+      H += '• Alejarse del agua apenas empiece a llover, incluso en zonas altas.<br>';
+      H += '• No ingresar si el río cambia de color, se pone turbio, arrastra hojas o ramas, o suena más fuerte.<br>';
+      H += '• No acampar ni quedarse en las planicies de inundación de la orilla, aunque parezcan seguras.<br>';
+      H += '• Evitar el agua quieta o con pequeños remolinos, que puede esconder pozas profundas. Ingresar solo donde el fondo sea firme, visible y no pase de las rodillas.<br>';
+      H += '• Los niños, siempre acompañados por un adulto: saber nadar no alcanza en un río de montaña.<br>';
+      H += '• Respetar la señalización y consultar a la gente del lugar.<br>';
+      H += '• Si queda aislado: no cruzar el cauce crecido, buscar un lugar seguro y pedir ayuda de inmediato a los servicios de emergencia.</p>';
+
+      H += '<img class="marco" src="img/foto4.jpg" style="' + FOTO + '" alt="Visitantes en la Quebrada de Lules">';
+
+      H += '<p>Disfrutar de la Quebrada con responsabilidad es la mejor manera de cuidarla y de cuidarse.</p>';
+
+      H += '<img class="marco" src="img/foto5.jpg" style="' + FOTO + '" alt="Quebrada de Lules">';
+
+      H += '<p style="font-size: 12px; color: #6b5a33; text-align: right; margin-top: 15px; font-style: italic;">Descubrir Lules | Noticias.</p>';
+
+      H += '<button type="button" class="btn-voz-nota" style="display:block; width:100%; background:#fdf9ef; color:#171310; border: 1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.15);">🔊 Escuchar en voz alta</button>';
+      H += '</div>';
+      d.innerHTML = H;
+      creadaEn = intentos;
+    }
+
+    // Primera ubicación de Noticias (la sostiene unos segundos, salvo que haya una nota más nueva)
+    var primera = sec.querySelector('details.pieza');
+    if(primera !== d && prioDe(primera) <= PRIORIDAD){
+      if(primera && primera.parentNode){ primera.parentNode.insertBefore(d, primera); }
+      else { sec.appendChild(d); }
+    }
+    if(intentos - creadaEn >= 20) clearInterval(timer);
+  }, 500);
+})();
+  </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
