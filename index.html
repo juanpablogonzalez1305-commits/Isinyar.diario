@@ -21396,6 +21396,39 @@ var calendarioEfemerides = {
   }, 500);
 })();
 </script>
+        <script>
+(function(){
+  // Cambia la iglesia (emoji) de los botones de Fe por el ícono vectorial de la portada
+  var CHIP = '<span style="display:grid; place-items:center; flex:0 0 38px; width:38px; height:38px; border-radius:12px; color:#5f4708; border:1.5px solid #6e5327; background:linear-gradient(145deg,#f6dfa4,#cfa143); box-shadow: inset 0 1px 2px rgba(255,246,214,.9), inset 0 -2px 4px rgba(95,71,8,.35), 0 2px 4px rgba(0,0,0,.22);">' +
+             '<svg class="tic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fe"/></svg></span>';
+
+  function cambiar(){
+    var cont = document.getElementById('boton-visitas-papales');
+    if(!cont) return 0;
+    var pendientes = 0;
+    var resumenes = cont.querySelectorAll('summary');
+    for(var i = 0; i < resumenes.length; i++){
+      var s = resumenes[i];
+      if(s.getAttribute('data-icono')) continue;
+      if(s.textContent.indexOf('⛪') === -1){ continue; }
+      var texto = s.textContent.replace('⛪', '').replace(/\s+/g, ' ').trim();
+      s.innerHTML = CHIP + '<span style="flex:1; min-width:0;">' + texto + '</span>';
+      s.style.setProperty('display', 'flex', 'important');
+      s.style.setProperty('align-items', 'center', 'important');
+      s.style.setProperty('gap', '12px', 'important');
+      s.setAttribute('data-icono', '1');
+    }
+    return resumenes.length;
+  }
+
+  var intentos = 0;
+  var timer = setInterval(function(){
+    intentos++;
+    cambiar();
+    if(intentos > 60) clearInterval(timer); // revisa durante 30 segundos
+  }, 500);
+})();
+        </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
