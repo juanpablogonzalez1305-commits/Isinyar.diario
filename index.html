@@ -16824,6 +16824,7 @@ H += '<p class="meta">6 de Noviembre de 2026 · Internacional · Paraguay</p>';
             
             // ACÁ AGREGAMOS LA TERCERA NOTA (Paraguay)
 var noticias = [
+      { img: 'img/Acta-destacada-zoilo.webp', id: 'nota-zoilo-dominguez', texto: 'Hallan la partida de bautismo del fundador de Lules' },
       { img: 'img/animacionquebrada.webp', id: 'nota-quebrada-lules', texto: 'Quebrada de Lules: cómo disfrutar del río con seguridad' },
       { img: 'img/obligado.png', id: 'nota-soberania-obligado', texto: 'Día de la Soberanía Nacional: la Vuelta de Obligado' },
       { img: 'img/Carlos2ausp.png', id: 'nota-bingo-deporte-v2', texto: 'Carlos Gallia comprometido con el deporte luleño' },
@@ -21674,6 +21675,142 @@ var calendarioEfemerides = {
       var nombre = a ? ENLACES[srcDe(a)] : null;
       if(nombre){ irAlComercio(nombre); }
     });
+  }, 500);
+})();
+  </script>
+  <script>
+(function(){
+  var PRIORIDAD = 20261201; // fecha de la nota (año-mes-día): la más nueva queda arriba
+  function prioDe(el){
+    if(!el || !el.getAttribute) return 0;
+    return parseInt(el.getAttribute('data-prioridad') || '0', 10);
+  }
+
+  // ---------- 1) LA NOTA, primera en Noticias ----------
+  var intentos = 0;
+  var creadaEn = 0;
+  var d = null;
+  var timer = setInterval(function(){
+    intentos++;
+    var sec = document.getElementById('noticias');
+    if(!sec) { if(intentos > 40) clearInterval(timer); return; }
+
+    if(!d){
+      if(document.getElementById('nota-zoilo-dominguez')) { clearInterval(timer); return; }
+      if(!document.getElementById('nota-desmalezamiento-gelsi') && intentos <= 30) return;
+
+      d = document.createElement('details');
+      d.className = 'pieza lectura-limpia';
+      d.id = 'nota-zoilo-dominguez';
+      d.setAttribute('data-prioridad', String(PRIORIDAD));
+
+      var FOTO = 'width:100%; border: 3px solid #c9a243; border-radius: 8px; margin:18px 0; display: block; padding: 4px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.15);';
+
+      var H = '';
+      H += '<summary class="rel" style="border-bottom: 2px solid #c9a243; padding-bottom: 10px;">Un documento de 1816 aporta nuevos datos sobre la familia de Zoilo Domínguez, fundador de Lules</summary>';
+      H += '<div class="cuerpo-in">';
+      H += '<p class="meta">1 de Diciembre de 2026 · Historia · Lules</p>';
+      H += '<p><strong>Una investigación historiográfica permitió localizar su partida de bautismo en los registros de la Catedral de Tucumán. El documento aporta información sobre sus padres, sus padrinos y el sacerdote que administró el sacramento. Es un aporte a su biografía: la fecha de fundación de la ciudad, el 20 de noviembre de 1851, se mantiene sin cambios.</strong></p>';
+      H += '<p>Hay documentos que atraviesan generaciones sin perder su valor. Permanecen guardados en antiguos archivos, conservando nombres, fechas y testimonios que, con el paso del tiempo, pueden convertirse en piezas fundamentales para comprender la historia de una comunidad.</p>';
+      H += '<p>Uno de esos documentos acaba de cobrar especial relevancia para la historia de San Isidro de Lules.</p>';
+
+      H += '<img class="marco" src="img/zoilo2.jpg" style="' + FOTO + '" alt="Zoilo Domínguez, fundador de Lules">';
+
+      H += '<p>Una minuciosa investigación historiográfica llevada adelante por Juan Pablo Salomón permitió localizar la partida de bautismo atribuida al presbítero doctor Zoilo Domínguez, figura central en la fundación de nuestra ciudad.</p>';
+      H += '<p>El registro original se encuentra en los libros de bautismos de la Iglesia Catedral de Nuestra Señora de la Encarnación, en San Miguel de Tucumán, bajo la custodia del Archivo de la Arquidiócesis de Tucumán.</p>';
+      H += '<p>La partida está fechada el 27 de junio de 1816 y fue asentada y firmada el 29 de junio del mismo año.</p>';
+
+      H += '<img class="marco" src="img/Acta-destacada-zoilo.webp" style="' + FOTO + '" alt="Partida de bautismo de 1816 atribuida a Zoilo Domínguez">';
+
+      H += '<p><strong>UN NOMBRE QUE VUELVE A APARECER DESDE EL PASADO</strong></p>';
+      H += '<p>El documento manuscrito identifica al bautizado como Zoylo Domínguez, nombre que corresponde a la grafía antigua de Zoilo Domínguez.</p>';
+      H += '<p>Entre los datos filiatorios consignados aparecen:<br>';
+      H += '• Bautizado: Zoylo (Zoilo) Domínguez.<br>';
+      H += '• Fecha del bautismo: 27 de junio de 1816.<br>';
+      H += '• Fecha del asiento y firma: 29 de junio de 1816.<br>';
+      H += '• Padres: don Lorenzo Domínguez y doña Trinidad Molina.<br>';
+      H += '• Padrinos: doña María Clara Pérez y don Felipe, cuyo apellido no puede establecerse con la información disponible.<br>';
+      H += '• Ministro celebrante: padre Juan Felipe Pérez, con licencia del cura rector doctor Pedro José Castro.</p>';
+      H += '<p>Cada uno de estos datos aporta información para reconstruir el entorno familiar y religioso del personaje que tendría un papel determinante en el nacimiento de San Isidro de Lules.</p>';
+
+      H += '<img class="marco" src="img/zoilo3.jpg" style="' + FOTO + '" alt="Historia de Zoilo Domínguez">';
+
+      H += '<p><strong>UN APORTE A LA BIOGRAFÍA DEL FUNDADOR</strong></p>';
+      H += '<p>Este hallazgo enriquece lo que se conoce sobre la vida de Zoilo Domínguez, en particular sobre su familia y su bautismo. No modifica la fecha de fundación de nuestra ciudad, el 20 de noviembre de 1851, que se mantiene tal como se conmemora.</p>';
+      H += '<p>Algunas reseñas históricas han señalado el año 1817 como su nacimiento. El nuevo registro parroquial, fechado en junio de 1816, aporta una referencia documental que permite contrastar esa información.</p>';
+      H += '<p>Es importante precisar que una partida de bautismo acredita la administración de un sacramento en una fecha determinada, pero no necesariamente establece por sí sola el día exacto del nacimiento.</p>';
+
+      H += '<p><strong>DEL DOCUMENTO PARROQUIAL AL NACIMIENTO DE UNA CIUDAD</strong></p>';
+      H += '<p>La figura de Zoilo Domínguez ocupa un lugar fundamental en la historia de Lules.</p>';
+      H += '<p>Su iniciativa de establecer una población en los terrenos ubicados al sur del río Lules, junto con la organización de la futura villa y la construcción del espacio religioso dedicado a San Isidro Labrador, forma parte de los acontecimientos que dieron origen a nuestra comunidad.</p>';
+      H += '<p>El 20 de noviembre de 1851 es la fecha fundacional reconocida por nuestra ciudad.</p>';
+      H += '<p>Más de un siglo y medio después, recuperar un documento vinculado a la vida de su fundador permite acercarnos a una dimensión más personal de aquella historia: conocer sus raíces familiares y reconstruir, a través de fuentes originales, el contexto en el que vivió.</p>';
+
+      H += '<img class="marco" src="img/zoilo4.jpg" style="' + FOTO + '" alt="Zoilo Domínguez y los orígenes de Lules">';
+
+      H += '<p><strong>DÓNDE SE ENCUENTRA EL DOCUMENTO ORIGINAL</strong></p>';
+      H += '<p>La partida puede ser consultada por investigadores, historiadores y genealogistas a través de la plataforma FamilySearch.</p>';
+      H += '<div style="background:#fdf9ef; border:1px solid #c9a243; border-radius:8px; padding:12px; font-size:14px; line-height:1.6; color:#171310; margin:10px 0;">' +
+           '<strong>Institución:</strong> Archivo de la Arquidiócesis de Tucumán.<br>' +
+           '<strong>Parroquia:</strong> Catedral de Nuestra Señora de la Encarnación, San Miguel de Tucumán.<br>' +
+           '<strong>Grupo de imágenes:</strong> 004101743.<br>' +
+           '<strong>Imagen:</strong> 333 de 678.<br>' +
+           '<strong>Registro:</strong> Libro parroquial de bautismos.<br>' +
+           '<a href="https://www.familysearch.org/ark:/61903/3:1:S3HY-6DM7-F8J?view=index" target="_blank" rel="noopener" style="display:block; text-align:center; margin-top:12px; background:#15110d; color:#ffd87a; border:1px solid #c9a243; border-radius:8px; padding:11px; font-weight:bold; text-decoration:none;">Ver el documento en FamilySearch</a></div>';
+
+      H += '<p><strong>LA HISTORIA DE LULES TAMBIÉN SE CONSTRUYE RECUPERANDO SUS DOCUMENTOS</strong></p>';
+      H += '<p>Este hallazgo vuelve a poner de manifiesto la importancia de preservar los archivos históricos y acompañar el trabajo de investigadores que dedican sus esfuerzos a recuperar testimonios documentales.</p>';
+      H += '<p>No se trata solamente de conocer una fecha o identificar un nombre. Se trata de reconstruir los acontecimientos y las personas que dieron origen a nuestra identidad como comunidad.</p>';
+      H += '<p>Desde Descubrir Lules consideramos que cada documento recuperado representa una oportunidad para enriquecer nuestro patrimonio histórico y transmitirlo a las generaciones futuras.</p>';
+      H += '<p>Porque detrás de la ciudad que hoy conocemos existe una historia que merece ser investigada, documentada y preservada.</p>';
+      H += '<p>Un antiguo libro parroquial vuelve a hablarnos. Y en sus páginas encontramos una nueva oportunidad para conocer mejor al hombre que forma parte del origen de Lules.</p>';
+      H += '<p style="text-align:right; font-style: italic; color:#6b5a33; font-size:13px; margin-top:15px;"><strong>Descubrir Lules</strong><br>La memoria de nuestra ciudad, contada para las generaciones presentes y futuras.</p>';
+
+      H += '<button type="button" class="btn-voz-nota" style="display:block; width:100%; background:#fdf9ef; color:#171310; border: 1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.15);">🔊 Escuchar en voz alta</button>';
+      H += '</div>';
+      d.innerHTML = H;
+      creadaEn = intentos;
+    }
+
+    var primera = sec.querySelector('details.pieza');
+    if(primera !== d && prioDe(primera) <= PRIORIDAD){
+      if(primera && primera.parentNode){ primera.parentNode.insertBefore(d, primera); }
+      else { sec.appendChild(d); }
+    }
+    if(intentos - creadaEn >= 20) clearInterval(timer);
+  }, 500);
+
+  // ---------- 2) EL CARRUSEL: el slide de esta nota pasa a ser un VIDEO ----------
+  var intentosC = 0;
+  var timerC = setInterval(function(){
+    intentosC++;
+    var carrusel = document.getElementById('carrusel-destacadas');
+    if(carrusel){
+      var slide = carrusel.querySelector('.slide-contenedor[data-target="nota-zoilo-dominguez"]');
+      if(slide){
+        clearInterval(timerC);
+        var img = slide.querySelector('img');
+        if(!img || slide.querySelector('video')) return;
+        var v = document.createElement('video');
+        v.src = 'img/zoilodirecto.mp4';
+        v.poster = img.getAttribute('src');
+        v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+        v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+        v.preload = 'auto';
+        v.style.cssText = 'width:100%; height:100%; object-fit:cover; object-position:center; display:block;';
+        slide.replaceChild(v, img);
+        var p = v.play(); if(p && p.catch){ p.catch(function(){}); }
+        // Se reproduce desde el principio cada vez que le toca aparecer
+        new MutationObserver(function(){
+          if(slide.classList.contains('active')){
+            try{ v.currentTime = 0; }catch(e){}
+            var q = v.play(); if(q && q.catch){ q.catch(function(){}); }
+          } else { v.pause(); }
+        }).observe(slide, { attributes: true, attributeFilter: ['class'] });
+        return;
+      }
+    }
+    if(intentosC > 80) clearInterval(timerC);
   }, 500);
 })();
   </script>
