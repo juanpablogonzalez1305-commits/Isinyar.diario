@@ -21882,6 +21882,68 @@ var calendarioEfemerides = {
     }, 500);
 })();
 </script>
+      <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var infoAlb = document.getElementById('info-albarracin');
+        if(!infoAlb) {
+            if(intentos > 40) clearInterval(timer);
+            return;
+        }
+        
+        if(document.getElementById('nota-adultos-mayores-aclam')) { clearInterval(timer); return; }
+
+        var nuevaNota = document.createElement('div');
+        nuevaNota.id = 'nota-adultos-mayores-aclam';
+        nuevaNota.style.cssText = 'border: 2px solid #c9a243; border-radius: 8px; padding: 15px; margin-bottom: 20px; background: #fffdf8;';
+
+        var H = '';
+        
+        H += '<h4 style="font-family: Fraunces, serif; color: #171310; font-size: 1.15rem; margin: 0 0 15px 0; font-weight: 900; text-align: center;">Compromiso y Acompañamiento: El trabajo constante con los Adultos Mayores</h4>';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>A lo largo de toda su trayectoria política y comunitaria, el Prof. Miguel Albarracín ha demostrado un compromiso inquebrantable con la calidad de vida de los adultos mayores de Lules. Una labor que no es nueva, sino que se mantiene firme desde sus inicios en la función pública.</strong></p>';
+        
+        // FOTO 1
+        H += '<img class="marco" src="img/abuelos1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Trabajo con adultos mayores">';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">Un claro ejemplo de este acompañamiento permanente es el trabajo articulado y la cercanía con el grupo <strong>ACLAM</strong>, una agrupación de adultos mayores con la que se comparten jornadas de recreación, escucha activa y contención. Para el equipo del Concejal, estar presente con ellos es una prioridad que se renueva en cada encuentro.</p>';
+        
+        // FOTO 2
+        H += '<img class="marco" src="img/abuelos2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Encuentro con el grupo ACLAM">';
+          H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">Entendiendo que la experiencia y la sabiduría de nuestros abuelos son pilares fundamentales de la sociedad, la gestión impulsa constantemente espacios de integración, respeto y cuidado. El objetivo es claro: velar por su bienestar y garantizar que disfruten de su etapa con la dignidad y el afecto que se merecen.</p>';
+        
+        // FOTO 3
+        H += '<img class="marco" src="img/abuelos3.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Acompañamiento a los adultos mayores">';
+        
+        H += '<p style="margin-bottom: 15px; font-size: 1rem; line-height: 1.6;">Porque una sociedad justa se construye valorando a quienes nos precedieron, Miguel Albarracín reafirma su compromiso de seguir trabajando, hombro a hombro, por los derechos y la felicidad de los adultos mayores de nuestra comunidad.</p>';
+        
+        // FOTO 4
+        H += '<img class="marco" src="img/abuelos4.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Compromiso con los abuelos de Lules">';
+
+        nuevaNota.innerHTML = H;
+
+        // Buscamos la nota de solidaridad de Briana para insertar justo debajo
+        var notaAnterior = document.getElementById('nota-solidaridad-siempre');
+        
+        if (notaAnterior && notaAnterior.parentNode) {
+            notaAnterior.insertAdjacentElement('afterend', nuevaNota);
+        } else {
+            // Si no la encuentra, lo pone al final de todo antes del botón de audio
+            var btnAudio = infoAlb.querySelector('.btn-escuchar');
+            if (btnAudio) {
+                infoAlb.insertBefore(nuevaNota, btnAudio);
+            } else {
+                infoAlb.appendChild(nuevaNota);
+            }
+        }
+        
+        clearInterval(timer);
+    }, 500);
+})();
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
