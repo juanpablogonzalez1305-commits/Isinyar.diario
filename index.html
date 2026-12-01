@@ -21944,6 +21944,86 @@ var calendarioEfemerides = {
     }, 500);
 })();
 </script>
+                         <script>
+(function(){
+  // ===== FARMACIAS DE TURNO: se edita solo esta parte cada mes =====
+  var ANIO = 2026;
+  var MES = 12;               // 12 = diciembre
+  var NOMBRE_MES = 'Diciembre';
+  var FARMACIAS = {
+     1:'Pilar',      2:'Geder',      3:'Brahim',     4:'San Isidro', 5:'Santa Rita',
+     6:'9 de Julio', 7:'Nobel',      8:'Libertad',   9:'San José',  10:'Central',
+    11:'Martínez',  12:'Hygueia',   13:'Turi',      14:'San Martín',15:'Cóndor',
+    16:'Pilar',     17:'Geder',     18:'Brahim',    19:'San Isidro',20:'Santa Rita',
+    21:'9 de Julio',22:'Nobel',     23:'Libertad',  24:'San José',  25:'Central',
+    26:'Martínez',  27:'Hygueia',   28:'Turi',      29:'San Martín',30:'Cóndor',
+    31:'Pilar'
+  };
+  // ================================================================
+
+  function armar(){
+    var cal = document.querySelector('.cal');
+    if(!cal) return false;
+    if(cal.getAttribute('data-mes') === String(ANIO) + '-' + MES) return true;
+
+    var dias = [], meta = null;
+    var hijos = [].slice.call(cal.children);
+    for(var i = 0; i < hijos.length; i++){
+      if(hijos[i].classList.contains('dia')) dias.push(hijos[i]);
+      else if(hijos[i].classList.contains('meta')) meta = hijos[i];
+    }
+    if(dias.length < 7) return false;
+
+    while(cal.firstChild){ cal.removeChild(cal.firstChild); }
+    for(var d = 0; d < 7; d++){ cal.appendChild(dias[d]); }
+
+    function vacia(){
+      var v = document.createElement('div');
+      v.className = 'cel v';
+      return v;
+    }
+    var primero = new Date(ANIO, MES - 1, 1).getDay();      // 0 = domingo
+    var huecos = (primero + 6) % 7;                          // lunes = 0
+    var cantidad = new Date(ANIO, MES, 0).getDate();         // días del mes
+    for(var h = 0; h < huecos; h++){ cal.appendChild(vacia()); }
+    for(var n = 1; n <= cantidad; n++){
+      var cel = document.createElement('div');
+      cel.className = 'cel';
+      cel.innerHTML = '<span class="n">' + n + '</span><span class="f">' + (FARMACIAS[n] || '') + '</span>';
+      cal.appendChild(cel);
+    }
+    var resto = (7 - ((huecos + cantidad) % 7)) % 7;
+    for(var r = 0; r < resto; r++){ cal.appendChild(vacia()); }
+    if(meta){ cal.appendChild(meta); }
+    cal.setAttribute('data-mes', String(ANIO) + '-' + MES);
+
+    // Título: "Farmacias de turno · Diciembre 2026"
+    var resumenes = document.querySelectorAll('summary');
+    for(var s = 0; s < resumenes.length; s++){
+      if(resumenes[s].textContent.indexOf('Farmacias de turno') > -1){
+        var nodos = resumenes[s].childNodes;
+        for(var z = 0; z < nodos.length; z++){
+          if(nodos[z].nodeType === 3 && nodos[z].nodeValue.indexOf('Farmacias de turno') > -1){
+            nodos[z].nodeValue = 'Farmacias de turno · ' + NOMBRE_MES + ' ' + ANIO;
+            break;
+          }
+        }
+        break;
+      }
+    }
+    return true;
+  }
+
+  // Se arma al cargar y se vuelve a comprobar unos segundos (por si otro script lo toca)
+  armar();
+  var veces = 0;
+  var t = setInterval(function(){
+    veces++;
+    armar();
+    if(veces > 10) clearInterval(t);
+  }, 800);
+})();
+                         </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
