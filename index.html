@@ -15591,8 +15591,7 @@ if(primeraNota2) sec.insertBefore(d2, primeraNota2); else sec.appendChild(d2);
             
             // 1. Cambiamos el título
             var titulo = caja.querySelector('summary');
-            if(titulo) titulo.innerHTML = titulo.innerHTML.replace(/Octubre 2026/g, 'Noviembre 2026');
-            
+if(titulo) titulo.innerHTML = titulo.innerHTML.replace(/(Septiembre|Octubre|Noviembre) 2026/g, 'Diciembre 2026');            
             var grillaVieja = caja.querySelector('.scroll') || caja.querySelector('div[style*="overflow"]');
             
             if(grillaVieja) {
