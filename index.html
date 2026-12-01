@@ -21814,20 +21814,23 @@ var calendarioEfemerides = {
   }, 500);
 })();
   </script>
-      <script>
+     <script>
 (function(){
     var intentos = 0;
     var timer = setInterval(function(){
         intentos++;
         
         var infoAlb = document.getElementById('info-albarracin');
-        
         if(!infoAlb) {
             if(intentos > 40) clearInterval(timer);
             return;
         }
         
-        if(document.getElementById('nota-solidaridad-siempre')) { clearInterval(timer); return; }
+        // Si la nota ya existe (la que hicimos antes), la borramos para crearla de nuevo
+        var notaVieja = document.getElementById('nota-solidaridad-siempre');
+        if(notaVieja) {
+            notaVieja.remove();
+        }
 
         var nuevaNota = document.createElement('div');
         nuevaNota.id = 'nota-solidaridad-siempre';
@@ -21841,24 +21844,27 @@ var calendarioEfemerides = {
         
         H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">Bajo esta premisa, el Concejal Prof. Miguel Albarracín junto con su grupo de trabajo se hizo presente una vez más para asistir a familias luleñas que requerían de esfuerzo, cariño y solidaridad. En esta oportunidad, las tareas de albañilería y electricidad llegaron a dos familias vecinas de la ciudad, todo realizado con muchas ganas, amor por el prójimo y un marcado sentido de comunidad.</p>';
         
-        // FOTOS 1 Y 2
+        // FOTO 1 Y 2
         H += '<img class="marco" src="img/poda1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Tareas de poda y ayuda">';
         H += '<img class="marco" src="img/poda2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Tareas de poda y ayuda">';
         
+        // FOTO 3 (AQUÍ ESTÁ BRIANA)
+        H += '<img class="marco" src="img/Briana1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Ayuda a Briana">';
+        
         H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">Lo que se hace con amor siempre tiene buenos resultados. Así lo demuestran estas jornadas, donde la felicidad de poder colaborar (como en el caso de Briana) es la mayor recompensa. La vida es buena cuando uno es feliz, pero es mucho mejor cuando los demás son felices por causa nuestra.</p>';
-              // FOTOS 3 Y 4
+              // FOTO 4 Y 5
         H += '<img class="marco" src="img/arreglocasa1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Tareas de albañilería">';
         H += '<img class="marco" src="img/arreglocasa2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Tareas de albañilería">';
         
         H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">Esta labor no es nueva. Desde sus inicios como Director de la Juventud hasta su actual rol como Presidente del Concejo Deliberante, la vocación de servicio ha sido el motor de su gestión. Porque, como decía la Madre Teresa de Calcuta: <em>"Yo hago lo que tú no puedes, y tú haces lo que yo no puedo. Juntos podemos hacer grandes cosas"</em>.</p>';
         
-        // FOTOS 5 Y 6
+        // FOTO 6 Y 7
         H += '<img class="marco" src="img/arreglocasa3.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Mejoras en el hogar">';
         H += '<img class="marco" src="img/arreglocasa5.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Mejoras en el hogar">';
 
         nuevaNota.innerHTML = H;
 
-        // Insertar justo después de la biografía (si existe) o al principio de todo
+        // Volvemos a insertarla en el mismo lugar (después de la biografía)
         var biografia = document.getElementById('bio-miguel-cabecera');
         
         if (biografia && biografia.parentNode) {
