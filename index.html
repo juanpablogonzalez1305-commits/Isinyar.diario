@@ -20405,50 +20405,46 @@ document.addEventListener('click', function(e) {
     }, 500);
 })();
 </script>
-  <script>
-// CALENDARIO AUTOMÁTICO DE EFEMÉRIDES COMPLETO
+<script>
+// CALENDARIO AUTOMÁTICO DE EFEMÉRIDES (Del 2 al 8 de Diciembre)
 var calendarioEfemerides = {
-    "11-24": [
-        { titulo: "24 de Noviembre: Día del Vino Argentino", texto: "Se celebra en homenaje a la bebida nacional por excelencia, destacando su historia, su producción y su importancia cultural y económica para el país." },
-        { titulo: "24 de Noviembre: Día del Trabajador de la Educación", texto: "Una jornada para reconocer la labor de docentes, auxiliares y todo el personal que hace posible el funcionamiento diario de las escuelas en Argentina." },
-        { titulo: "24 de Noviembre: Fallecimiento de Freddie Mercury (1991)", texto: "Se recuerda al icónico vocalista de la banda Queen, una de las voces más grandes de la historia del rock y un símbolo de la lucha contra el SIDA." }
+    "12-02": [
+        { titulo: "2 de Diciembre: Día del Médico", texto: "En Argentina se conmemora en homenaje al doctor Juan José Montes de Oca, pionero de la medicina en el país." },
+        { titulo: "2 de Diciembre: Nacimiento de Osvaldo Pugliese (1905)", texto: "Nace en Buenos Aires el pianista y director de orquesta, una de las figuras más influyentes del tango." },
+        { titulo: "2 de Diciembre: Día Mundial para la Abolición de la Esclavitud", texto: "Establecido por la ONU para erradicar las formas modernas de esclavitud y la trata de personas." }
     ],
-    "11-25": [
-        { titulo: "25 de Noviembre: Día Internacional de la Eliminación de la Violencia contra la Mujer", texto: "Establecido por la ONU para denunciar la violencia que se ejerce sobre las mujeres en todo el mundo y reclamar políticas para su erradicación." },
-        { titulo: "25 de Noviembre: Fallecimiento de Diego Maradona (2020)", texto: "Se conmemora el fallecimiento del '10', el astro del fútbol argentino y mundial, ídolo máximo e indiscutido de nuestro país." },
-        { titulo: "25 de Noviembre: Día del Trabajador Previsional", texto: "Se destaca la tarea de los profesionales que trabajan en la administración de los sistemas de jubilaciones y pensiones." }
+    "12-03": [
+        { titulo: "3 de Diciembre: Día del Médico en Argentina", texto: "Una jornada para reconocer la labor de los profesionales de la salud, oficializada por decreto en 1956." },
+        { titulo: "3 de Diciembre: Día Internacional de las Personas con Discapacidad", texto: "Declarado por la ONU para promover los derechos y el bienestar de las personas con discapacidad." },
+        { titulo: "3 de Diciembre: Fallecimiento de Enrique Cadícamo (1999)", texto: "Muere en Buenos Aires el poeta y compositor de tango, autor de clásicos como 'Los mareados' y 'Nostalgias'." }
     ],
-    "11-26": [
-        { titulo: "26 de Noviembre: Día del Químico", texto: "Se celebra en Argentina en homenaje al doctor Enrique Herrero Ducloux, primer doctor en química del país y pionero en la enseñanza de esta ciencia." },
-        { titulo: "26 de Noviembre: Nacimiento de Charles Schulz (1922)", texto: "Nace el historietista estadounidense creador de la tira cómica 'Peanuts', inmortalizando a personajes como Charlie Brown y Snoopy." },
-        { titulo: "26 de Noviembre: Día Mundial del Olivo", texto: "Declarado por la UNESCO para proteger un árbol emblemático que representa la paz, la sabiduría y la armonía entre los pueblos." }
+    "12-04": [
+        { titulo: "4 de Diciembre: Día de la Publicidad", texto: "Se celebra en conmemoración del Congreso de Publicidad realizado en Buenos Aires en 1936." },
+        { titulo: "4 de Diciembre: Día Nacional del Obrero Minero", texto: "Se conmemora la fundación de la Asociación Obrera Minera Argentina en 1953." },
+        { titulo: "4 de Diciembre: Inauguración de la Basílica de Luján (1910)", texto: "Se inaugura el santuario de la Virgen de Luján, patrona de Argentina, en la provincia de Buenos Aires." }
     ],
-    "11-27": [
-        { titulo: "27 de Noviembre: Día del Trabajador Previsional", texto: "Se celebra en memoria de la creación de la Secretaría de Trabajo y Previsión en 1943, a cargo del entonces coronel Juan Domingo Perón, un hito en la historia de los derechos laborales en Argentina." },
-        { titulo: "27 de Noviembre: Nacimiento de Facundo Quiroga (1788)", texto: "Nace en La Rioja el caudillo federal Juan Facundo Quiroga, apodado 'el Tigre de los Llanos', una figura central en las guerras civiles argentinas de la primera mitad del siglo XIX." },
-        { titulo: "27 de Noviembre: Fundación de Quilmes Atlético Club (1887)", texto: "Un grupo de vecinos ingleses funda el Quilmes Rovers Athletic Club, el decano del fútbol argentino, que sigue siendo un pilar del deporte nacional." }
+    "12-05": [
+        { titulo: "5 de Diciembre: Día Nacional del Ciclista", texto: "En homenaje a Remigio Saavedra, quien en 1981 viajó en bicicleta desde Mendoza a Buenos Aires." },
+        { titulo: "5 de Diciembre: Día Internacional de los Voluntarios", texto: "Establecido por la ONU para reconocer la labor de quienes trabajan por el bien común de forma desinteresada." },
+        { titulo: "5 de Diciembre: Disolución de la Junta Militar (1983)", texto: "Se disuelve la Junta Militar que gobernó durante la dictadura, marcando el camino a la democracia." }
     ],
-    "11-28": [
-        { titulo: "28 de Noviembre: Día del Maestro Rural", texto: "Una jornada para reconocer la labor invaluable de los docentes que llevan la educación a los rincones más alejados de nuestra patria, garantizando el derecho a aprender en igualdad de condiciones." },
-        { titulo: "28 de Noviembre: Nacimiento de 'Gato' Barbieri (1932)", texto: "Nace en Rosario el saxofonista Leandro 'Gato' Barbieri, una de las figuras más influyentes del jazz argentino, reconocido internacionalmente por su estilo potente y expresivo." },
-        { titulo: "28 de Noviembre: Nacimiento de Lucía Puenzo (1976)", texto: "Nace en Buenos Aires la cineasta, guionista y escritora argentina, reconocida por su mirada sensible y por abordar temas sociales y de identidad en filmes como 'XXY' y 'Wakolda'." }
+    "12-06": [
+        { titulo: "6 de Diciembre: Día del Gaucho", texto: "Se celebra en homenaje a la publicación del poema 'El gaucho Martín Fierro' de José Hernández en 1872." },
+        { titulo: "6 de Diciembre: Día Nacional del Productor de Radio y Televisión", texto: "En conmemoración del nacimiento de Paloma Efron, pionera de la radio y la televisión argentina." },
+        { titulo: "6 de Diciembre: Primer Balón de Oro de Lionel Messi (2009)", texto: "El astro argentino obtiene su primer Balón de Oro, iniciando una era de dominio en el fútbol mundial." }
     ],
-    "11-29": [
-        { titulo: "29 de Noviembre: Día Internacional de las Defensoras de los Derechos Humanos", texto: "Se reconoce la labor incansable de las mujeres que, en todo el mundo, luchan por la justicia, la igualdad y la protección de los derechos fundamentales, muchas veces enfrentando grandes riesgos." },
-        { titulo: "29 de Noviembre: Nacimiento de Juan Alberto Badía (1946)", texto: "Nace en Ramos Mejía una de las figuras más queridas de la radio y la televisión argentina, recordado por su calidez y por programas emblemáticos como 'Badía y compañía'." },
-        { titulo: "29 de Noviembre: Se publica 'Almendra' (1969)", texto: "Sale a la luz el primer álbum de la banda liderada por Luis Alberto Spinetta. Un disco que marcó un antes y un después en el rock argentino, abriendo nuevas búsquedas artísticas y sonoras." }
+    "12-07": [
+        { titulo: "7 de Diciembre: Día no laborable con fines turísticos", texto: "Jornada no laborable que, junto al feriado del 8, busca fomentar el turismo interno." },
+        { titulo: "7 de Diciembre: Nacimiento de Alberto Castillo (1914)", texto: "Nace en Buenos Aires el cantante de tango y actor, apodado 'el cantor de los cien barrios porteños'." },
+        { titulo: "7 de Diciembre: Fallecimiento de María Rosa Gallo (2004)", texto: "Muere la actriz argentina, ganadora de cinco premios Martín Fierro y una de las grandes figuras del teatro y la TV." }
     ],
-    "11-30": [
-        { titulo: "30 de Noviembre: Día Nacional del Mate", texto: "Instituido por ley en 2015, se celebra en homenaje al nacimiento de Andrés Guacurarí y Artigas, para promover el reconocimiento de nuestras costumbres y de la infusión que nos une como argentinos." },
-        { titulo: "30 de Noviembre: Día Nacional del Teatro", texto: "Se conmemora la inauguración del primer espacio teatral de Buenos Aires, el Teatro de La Ranchería, en 1783. Una fecha para celebrar la trascendencia del teatro en la vida cultural y espiritual del país." }
-    ],
-    "12-01": [
-        { titulo: "1 de Diciembre: Día Mundial de la Lucha contra el SIDA", texto: "Una jornada para concientizar sobre la prevención del VIH, apoyar a las personas que viven con el virus y recordar a quienes fallecieron por enfermedades relacionadas." },
-        { titulo: "1 de Diciembre: Día del Ama de Casa", texto: "Se reconoce la labor no remunerada y fundamental que realizan millones de personas en sus hogares, cuidando y sosteniendo a sus familias. La fecha fue establecida en 1958 por la Liga de Amas de Casa." },
-        { titulo: "1 de Diciembre: Inauguración de la Línea A de Subte (1913)", texto: "Se inaugura en Buenos Aires la primera línea de subterráneos de Argentina y de Latinoamérica, un hito en la historia del transporte público de nuestra región." }
+    "12-08": [
+        { titulo: "8 de Diciembre: Día de la Inmaculada Concepción", texto: "Feriado nacional en homenaje a la Virgen María, una de las fechas más importantes del calendario católico." },
+        { titulo: "8 de Diciembre: Día del Armado del Arbolito de Navidad", texto: "En los hogares argentinos, esta fecha marca el inicio de las celebraciones navideñas." },
+        { titulo: "8 de Diciembre: Nacimiento de Jim Morrison (1943)", texto: "Nace el líder y vocalista de la banda The Doors, una de las figuras más icónicas del rock." }
     ]
 };
-  </script>
+</script>
   <script>
 (function(){
     var intentos = 0;
