@@ -22053,6 +22053,63 @@ var calendarioEfemerides = {
     }, 500);
 })();
 </script>
+                    <script>
+(function(){
+  var PRIORIDAD = 20261202; // fecha de la nota (año-mes-día): la más nueva queda arriba
+  function prioDe(el){
+    if(!el || !el.getAttribute) return 0;
+    return parseInt(el.getAttribute('data-prioridad') || '0', 10);
+  }
+
+  var intentos = 0;
+  var creadaEn = 0;
+  var d = null;
+  var timer = setInterval(function(){
+    intentos++;
+    var sec = document.getElementById('noticias');
+    if(!sec) { if(intentos > 40) clearInterval(timer); return; }
+
+    if(!d){
+      if(document.getElementById('nota-fabiana-franco')) { clearInterval(timer); return; }
+      // Esperamos a que las demás notas estén cargadas
+      if(!document.getElementById('nota-desmalezamiento-gelsi') && intentos <= 30) return;
+
+      d = document.createElement('details');
+      d.className = 'pieza lectura-limpia';
+      d.id = 'nota-fabiana-franco';
+      d.setAttribute('data-prioridad', String(PRIORIDAD));
+
+      var FOTO = 'width:100%; border: 3px solid #c9a243; border-radius: 8px; margin:18px 0; display: block; padding: 4px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.15);';
+
+      var H = '';
+      H += '<summary class="rel" style="border-bottom: 2px solid #c9a243; padding-bottom: 10px;">Lules ya tiene candidata a intendenta por La Libertad Avanza: Fabiana Franco</summary>';
+      H += '<div class="cuerpo-in">';
+      H += '<p class="meta">2 de Diciembre de 2026 · Política · Lules</p>';
+      H += '<p><strong>La Libertad Avanza confirmó que la odontóloga Fabiana Franco será su candidata a intendenta de Lules de cara a las elecciones de 2027. El anuncio fue realizado por la propia dirigente a través de sus redes sociales.</strong></p>';
+
+      H += '<img class="marco" src="img/fabianafranco.jpg" style="' + FOTO + '" alt="Fabiana Franco, candidata a intendenta de Lules por La Libertad Avanza">';
+
+      H += '<p>En su mensaje, Franco agradeció a Lisandro Catalán y a todo el equipo de La Libertad Avanza por confiarle la enorme responsabilidad de representar al espacio como candidata a intendenta de Lules. Y añadió: “Vamos a dejar todo para transformar nuestro municipio. Esta vez es en serio”.</p>';
+      H += '<p>La candidatura se inscribe en el armado electoral que La Libertad Avanza impulsa en Tucumán de cara a 2027, con Lisandro Catalán como principal referente del espacio en la disputa por la gobernación. Catalán respaldó públicamente a Franco con un mensaje en sus redes sociales: “Vamos con todo, Fabiana. Lo mejor está por venir”.</p>';
+      H += '<p>De este modo, La Libertad Avanza comienza a definir su propuesta electoral en el municipio, en un año previo a los comicios en los que se renovarán las autoridades provinciales y municipales.</p>';
+      H += '<p>Descubrir Lules seguirá informando, con el mismo criterio de respeto y equilibrio, sobre las candidaturas y las propuestas de los distintos espacios políticos de nuestra ciudad.</p>';
+      H += '<p style="font-size: 12px; color: #6b5a33; text-align: right; margin-top: 15px; font-style: italic;">Fuente: publicación de Fabiana Franco en redes sociales. Descubrir Lules | Noticias.</p>';
+
+      H += '<button type="button" class="btn-voz-nota" style="display:block; width:100%; background:#fdf9ef; color:#171310; border: 1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.15);">🔊 Escuchar en voz alta</button>';
+      H += '</div>';
+      d.innerHTML = H;
+      creadaEn = intentos;
+    }
+
+    var primera = sec.querySelector('details.pieza');
+    if(primera !== d && prioDe(primera) <= PRIORIDAD){
+      if(primera && primera.parentNode){ primera.parentNode.insertBefore(d, primera); }
+      else { sec.appendChild(d); }
+    }
+    if(intentos - creadaEn >= 20) clearInterval(timer);
+  }, 500);
+})();
+  </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
