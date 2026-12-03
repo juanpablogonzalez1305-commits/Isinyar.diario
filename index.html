@@ -22111,7 +22111,7 @@ var calendarioEfemerides = {
   }, 500);
 })();
   </script>
-  <script>
+<script>
 (function(){
     var intentos = 0;
     var timer = setInterval(function(){
@@ -22120,16 +22120,17 @@ var calendarioEfemerides = {
         var sec = document.getElementById('noticias');
         if(!sec) return;
         
-        if(document.getElementById('nota-discapacidad-hcd')) { clearInterval(timer); return; }
+        if(document.getElementById('nota-discapacidad-hcd-v2')) { clearInterval(timer); return; }
 
         var d = document.createElement('details');
-        // Clase mágica para pantalla limpia
         d.className = 'pieza lectura-limpia';
-        d.id = 'nota-discapacidad-hcd';
+        d.id = 'nota-discapacidad-hcd-v2';
+        
+        // ACÁ ESTÁ LA MAGIA PARA QUE QUEDE PRIMERA
+        d.setAttribute('data-prioridad', '202612031');
 
         var H = '';
         
-        // TÍTULO CON LA FECHA Y EL ROL
         H += '<summary class="rel" style="border-bottom: 2px solid #c9a243; padding-bottom: 10px;">3 de Diciembre · El Presidente del HCD, Miguel Albarracín, reflexionó en el Día Internacional de las Personas con Discapacidad</summary>';
         H += '<div class="cuerpo-in">';
         
@@ -22137,11 +22138,11 @@ var calendarioEfemerides = {
         
         H += '<p><strong>En el marco del Día Internacional de las Personas con Discapacidad, el Presidente del Honorable Concejo Deliberante, Prof. Miguel Albarracín, compartió un mensaje de profunda reflexión sobre la importancia de construir una sociedad más inclusiva, donde todas las personas tengan las mismas oportunidades, puedan desarrollar sus capacidades y participar plenamente en la vida social.</strong></p>';
         
-        // LA FOTO
         H += '<img class="marco" src="img/discapacidad.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Día Internacional de las Personas con Discapacidad">';
         
         H += '<p>La inclusión se construye todos los días, eliminando barreras, respetando las diferencias y promoviendo la igualdad de derechos.</p>';
-              H += '<p>Que nunca nos falten la empatía, el respeto y el compromiso para construir una ciudad donde todos tengan su lugar y las mismas oportunidades.</p>';
+      
+            H += '<p>Que nunca nos falten la empatía, el respeto y el compromiso para construir una ciudad donde todos tengan su lugar y las mismas oportunidades.</p>';
         
         H += '<p style="text-align: center; font-weight: bold; color: #8a6a35; font-size: 1.1rem; margin: 20px 0;">"La discapacidad no define a una persona. Las barreras son las que debemos transformar". 💙</p>';
         
@@ -22149,15 +22150,14 @@ var calendarioEfemerides = {
         
         H += '<p style="font-size: 12px; color: #6b5a33; text-align: right; margin-top: 15px; font-style: italic;">Descubrir Lules | Sociedad e Inclusión.</p>';
         
-        // BOTÓN DE ESCUCHAR
         H += '<button type="button" class="btn-voz-discapacidad" style="display:block; width:100%; background:#fdf9ef; color:#171310; border: 1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.15);">🔊 Escuchar en voz alta</button>';
         
         H += '</div>';
 
         d.innerHTML = H;
         
-        // ACÁ ESTÁ LA MAGIA PARA QUE SE CLAVE PRIMERO EN NOTICIAS (arriba de Fabiana Franco)
-        sec.prepend(d);
+        // Lo agregamos a la sección para que el sistema lo ordene
+        sec.appendChild(d);
 
         // Lógica de lectura en voz alta (Voz latina)
         setTimeout(function(){
@@ -22228,27 +22228,17 @@ var calendarioEfemerides = {
             });
         }, 500);
         
+        // Le damos un segundo al sistema para que lea la prioridad y ordene todo
+        setTimeout(function() {
+            if (typeof window.ordenarNoticiasPorPrioridad === 'function') {
+                window.ordenarNoticiasPorPrioridad();
+            }
+        }, 1000);
+
         clearInterval(timer);
     }, 500);
 })();
 </script>
-    <script>
-// ACOMODADOR DE TÍTULOS (Para que las notas no queden arriba del título)
-setTimeout(function() {
-    var sec = document.getElementById('noticias');
-    if (!sec) return;
-    
-    // Buscamos el título "Sección" y "Noticias"
-    var pOver = sec.querySelector('p.over');
-    var h2Tit = sec.querySelector('h2.tit');
-    
-    // Si los encontramos, los movemos al primer lugar de la sección
-    if (pOver && h2Tit) {
-        sec.prepend(h2Tit);
-        sec.prepend(pOver);
-    }
-}, 1500); // Espera 1.5 segundos a que carguen todas las notas y acomoda
-  </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
