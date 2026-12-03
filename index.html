@@ -22112,7 +22112,6 @@ var calendarioEfemerides = {
 })();
   </script>
 
-
 <script>
 (function(){
     var intentos = 0;
@@ -22122,14 +22121,14 @@ var calendarioEfemerides = {
         var sec = document.getElementById('noticias');
         if(!sec) return;
         
-        if(document.getElementById('nota-discapacidad-hcd-v2')) { clearInterval(timer); return; }
+        if(document.getElementById('nota-discapacidad-top')) { clearInterval(timer); return; }
 
         var d = document.createElement('details');
         d.className = 'pieza lectura-limpia';
-        d.id = 'nota-discapacidad-hcd-v2';
+        d.id = 'nota-discapacidad-top';
         
-        // ACÁ ESTÁ LA MAGIA PARA QUE QUEDE PRIMERA
-        d.setAttribute('data-prioridad', '202612031');
+        // EL NÚMERO MÁGICO: Le ponemos el máximo para que gane a todas
+        d.setAttribute('data-prioridad', '99999999');
 
         var H = '';
         
@@ -22157,8 +22156,23 @@ var calendarioEfemerides = {
 
         d.innerHTML = H;
         
-        // Lo agregamos a la sección para que el sistema lo ordene
-        sec.appendChild(d);
+        // ACÁ APLICAMOS LA LÓGICA EXACTA DE SU CAPTURA
+        var primera = sec.querySelector('details.pieza');
+        
+        // Si hay una primera nota, insertamos la nuestra justo antes
+        if (primera) {
+            primera.parentNode.insertBefore(d, primera);
+        } else {
+            sec.appendChild(d);
+        }
+
+        // Y nos aseguramos de que el título de "Noticias" quede arriba de todo
+        var pOver = sec.querySelector('p.over');
+        var h2Tit = sec.querySelector('h2.tit');
+        if (pOver && h2Tit) {
+            sec.prepend(h2Tit);
+            sec.prepend(pOver);
+        }
 
         // Lógica de lectura en voz alta (Voz latina)
         setTimeout(function(){
@@ -22229,13 +22243,6 @@ var calendarioEfemerides = {
             });
         }, 500);
         
-        // Le damos un segundo al sistema para que lea la prioridad y ordene todo
-        setTimeout(function() {
-            if (typeof window.ordenarNoticiasPorPrioridad === 'function') {
-                window.ordenarNoticiasPorPrioridad();
-            }
-        }, 1000);
-
         clearInterval(timer);
     }, 500);
 })();
