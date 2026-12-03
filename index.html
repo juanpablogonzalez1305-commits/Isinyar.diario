@@ -22232,6 +22232,23 @@ var calendarioEfemerides = {
     }, 500);
 })();
 </script>
+    <script>
+// ACOMODADOR DE TÍTULOS (Para que las notas no queden arriba del título)
+setTimeout(function() {
+    var sec = document.getElementById('noticias');
+    if (!sec) return;
+    
+    // Buscamos el título "Sección" y "Noticias"
+    var pOver = sec.querySelector('p.over');
+    var h2Tit = sec.querySelector('h2.tit');
+    
+    // Si los encontramos, los movemos al primer lugar de la sección
+    if (pOver && h2Tit) {
+        sec.prepend(h2Tit);
+        sec.prepend(pOver);
+    }
+}, 1500); // Espera 1.5 segundos a que carguen todas las notas y acomoda
+  </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
