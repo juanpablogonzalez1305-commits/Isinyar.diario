@@ -22269,6 +22269,148 @@ var calendarioEfemerides = {
   }, 500);
 })();
   </script>
+      <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var sec = document.getElementById('noticias');
+        if(!sec) return;
+        
+        if(document.getElementById('nota-basilica-lujan')) { clearInterval(timer); return; }
+
+        var d = document.createElement('details');
+        d.className = 'pieza lectura-limpia';
+        d.id = 'nota-basilica-lujan';
+        
+        // Prioridad altísima para que quede primera
+        d.setAttribute('data-prioridad', '202612049'); 
+
+        var H = '';
+        
+        H += '<summary class="rel" style="border-bottom: 2px solid #c9a243; padding-bottom: 10px;">4 de Diciembre · A 116 años de la inauguración de la Basílica de Nuestra Señora de Luján</summary>';
+        H += '<div class="cuerpo-in">';
+        
+        H += '<p class="meta">4 de Diciembre de 2026 · Fe y Cultura · Argentina</p>';
+        
+        H += '<p><strong>Este 4 de diciembre se cumplen 116 años de un acontecimiento fundamental para la historia religiosa argentina: la inauguración y bendición oficial de la actual Basílica Nacional de Nuestra Señora de Luján, en la provincia de Buenos Aires.</strong></p>';
+        
+        // FOTO 1
+        H += '<img class="marco" src="img/basilica1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Basílica de Luján">';
+        
+        H += '<p>La historia de este imponente santuario está profundamente vinculada con la figura del sacerdote vicentino Jorge María Salvaire, principal impulsor del proyecto. Su propósito fue levantar un gran templo que estuviera a la altura de la devoción popular hacia la Virgen de Luján, cuya imagen es venerada desde el siglo XVII.</p>';
+        
+        H += '<p>La construcción comenzó formalmente el 6 de mayo de 1890, bajo la dirección del arquitecto francés Uldéric Courtois, con la colaboración de otros profesionales. El proyecto adoptó el estilo neogótico, inspirado en las grandes catedrales europeas, con una arquitectura monumental que con el paso de los años se convertiría en una de las postales religiosas más reconocidas del país.</p>';
+          H += '<p>El 4 de diciembre de 1910, cuando todavía faltaba completar las torres que hoy caracterizan su fachada, se realizó la ceremonia de inauguración y bendición oficial del templo. Aquel acontecimiento marcó un momento decisivo en la historia del santuario y en el desarrollo de una obra que había sido sostenida durante años por el esfuerzo de sus impulsores y las contribuciones de numerosos fieles.</p>';
+        
+        // FOTO 2
+        H += '<img class="marco" src="img/basilica2.webp" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Historia de la Basílica">';
+        
+        H += '<p>La construcción continuó durante las décadas siguientes y quedó concluida en 1935. En tanto, el 15 de noviembre de 1930, el papa Pío XI le concedió el título de Basílica Menor, reconocimiento que reafirmó su importancia dentro de la Iglesia católica.</p>';
+        
+        H += '<p>En la actualidad, la Basílica de Nuestra Señora de Luján constituye uno de los principales centros de peregrinación de la Argentina. Allí, miles de personas llegan cada año para expresar sus agradecimientos, renovar promesas y elevar sus oraciones ante la imagen de la Virgen, Patrona de la Nación.</p>';
+        
+        H += '<p>A 116 años de aquella histórica jornada, la Basílica continúa siendo mucho más que una extraordinaria obra arquitectónica: es un lugar donde la historia, la cultura y la fe popular se encuentran, y donde generaciones de argentinos mantienen viva una de las devociones más arraigadas de nuestro país.</p>';
+        
+        H += '<p style="font-size: 12px; color: #6b5a33; text-align: right; margin-top: 15px; font-style: italic;">Descubrir Lules | Historia, cultura y memoria.</p>';
+        
+        // BOTÓN DE ESCUCHAR
+        H += '<button type="button" class="btn-voz-basilica" style="display:block; width:100%; background:#fdf9ef; color:#171310; border: 1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.15);">🔊 Escuchar en voz alta</button>';
+        
+        H += '</div>';
+
+        d.innerHTML = H;
+        
+        // Lógica de inserción: Busca la primera y se clava arriba
+        var primera = sec.querySelector('details.pieza');
+        if (primera) {
+            primera.parentNode.insertBefore(d, primera);
+        } else {
+            sec.appendChild(d);
+        }
+
+        // Asegura que el título de "Noticias" quede arriba
+        var pOver = sec.querySelector('p.over');
+        var h2Tit = sec.querySelector('h2.tit');
+        if (pOver && h2Tit) {
+            sec.prepend(h2Tit);
+            sec.prepend(pOver);
+        }
+
+        // Lógica de lectura en voz alta (Voz latina)
+        setTimeout(function(){
+            var b = d.querySelector('.btn-voz-basilica');
+            if(!b) return;
+            
+            b.addEventListener('click', function(){
+                var s = window.speechSynthesis;
+                if(!s) return;
+                
+                if(window._basilicaLeyendo){
+                    s.cancel();
+                    window._basilicaLeyendo = false;
+                    b.innerHTML = '🔊 Escuchar en voz alta';
+                    return;
+                }
+
+                var cue = d.querySelector('.cuerpo-in');
+                var bloques = [];
+                cue.querySelectorAll('p').forEach(function(el){
+                    var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                    if(!t) return;
+                    bloques.push({txt: t, pausa: 300});
+                });
+
+                if(!bloques.length) return;
+                
+                window._basilicaLeyendo = true;
+                b.innerHTML = '⏸️ Pausar lectura';
+                s.cancel();
+                
+                var idx = 0;
+                function hablar(){
+                    if(!window._basilicaLeyendo) return;
+                    if(idx >= bloques.length){
+                        window._basilicaLeyendo = false;
+                        b.innerHTML = '🔊 Escuchar en voz alta';
+                        return;
+                    }
+                    
+                    var item = bloques[idx];
+                    var u = new SpeechSynthesisUtterance(item.txt);
+                    
+                    var voces = s.getVoices();
+                    var vozLatina = null;
+                    for (var i = 0; i < voces.length; i++) {
+                        if (voces[i].lang.includes('es-AR') || voces[i].lang.includes('es-MX') || voces[i].lang.includes('es-US')) {
+                            vozLatina = voces[i]; break;
+                        }
+                    }
+                    if (!vozLatina) {
+                        for (var j = 0; j < voces.length; j++) {
+                            if (voces[j].lang.includes('es') && !voces[j].lang.includes('es-ES')) {
+                                vozLatina = voces[j]; break;
+                            }
+                        }
+                    }
+                    
+                    u.lang = 'es-AR';
+                    if (vozLatina) { u.voice = vozLatina; }
+                    u.rate = .92;
+                    
+                    u.onend = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    u.onerror = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    s.speak(u);
+                }
+                setTimeout(function(){ s.resume(); hablar(); }, 300);
+            });
+        }, 500);
+        
+        clearInterval(timer);
+    }, 500);
+})();
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
