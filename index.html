@@ -22247,6 +22247,28 @@ var calendarioEfemerides = {
     }, 500);
 })();
 </script>
+    <script>
+(function(){
+  // ===== NOTAS OCULTAS: ids de las notas que no se muestran =====
+  // Para ocultar otra, agregue su id entre comillas. Para volver a mostrarla, borre su línea.
+  var OCULTAS = [
+    'nota-kelo'
+  ];
+  function ocultar(){
+    for(var i = 0; i < OCULTAS.length; i++){
+      var n = document.getElementById(OCULTAS[i]);
+      if(n){ n.style.setProperty('display', 'none', 'important'); }
+    }
+  }
+  ocultar();
+  var veces = 0;
+  var t = setInterval(function(){
+    veces++;
+    ocultar();
+    if(veces > 60) clearInterval(t);
+  }, 500);
+})();
+  </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
