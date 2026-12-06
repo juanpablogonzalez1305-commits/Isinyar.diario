@@ -23228,6 +23228,70 @@ H += '</div></div>';
     }, 500);
 })();
 </script>
+                       <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var infoAlb = document.getElementById('info-albarracin');
+        if(!infoAlb) {
+            if(intentos > 40) clearInterval(timer);
+            return;
+        }
+        
+        if(document.getElementById('nota-apoyo-escolar')) { clearInterval(timer); return; }
+
+        var nuevaNota = document.createElement('div');
+        nuevaNota.id = 'nota-apoyo-escolar';
+        nuevaNota.style.cssText = 'border: 2px solid #c9a243; border-radius: 8px; padding: 15px; margin-bottom: 20px; background: #fffdf8;';
+
+        var H = '';
+        
+        H += '<h4 style="font-family: Fraunces, serif; color: #171310; font-size: 1.15rem; margin: 0 0 15px 0; font-weight: 900; text-align: center;">Compromiso con el Futuro: Clases de apoyo escolar en Ingenio Viejo y La Reducción</h4>';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>La educación es la herramienta más poderosa para transformar vidas, y la gestión del Concejal Prof. Miguel Albarracín lo sabe muy bien.</strong> En un esfuerzo por acompañar a los estudiantes de nuestra comunidad, el equipo de trabajo puso en marcha un espacio de clases de apoyo escolar para niveles primario y secundario en los barrios Ingenio Viejo y La Reducción.</p>';
+        
+        H += '<img class="marco" src="img/apoyo1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Clases de apoyo escolar">';
+          H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">Esta iniciativa nace desde la convicción de que ningún chico debe quedar atrás. A través de la dedicación de los docentes y el acompañamiento del grupo, se busca reforzar los conocimientos, despejar dudas y brindar un espacio de estudio seguro y contenido para quienes más lo necesitan.</p>';
+        
+        H += '<img class="marco" src="img/apoyo2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Estudiantes en las clases de apoyo">';
+        
+        H += '<p style="margin-bottom: 15px; font-size: 1rem; line-height: 1.6;"><strong>Un acompañamiento integral:</strong> Esta propuesta se suma a todas las acciones que la gestión viene desarrollando, demostrando una vez más que el compromiso del Prof. Miguel Albarracín con la educación va más allá de las palabras. Es un acompañamiento constante que busca tender puentes y darle a cada niño y joven las herramientas para que puedan alcanzar sus sueños.</p>';
+
+        nuevaNota.innerHTML = H;
+
+        // Insertar debajo de la nota del Instituto San Isidro
+        var notaAnterior = document.getElementById('nota-mantenimiento-instituto');
+        
+        if (notaAnterior && notaAnterior.parentNode) {
+            notaAnterior.insertAdjacentElement('afterend', nuevaNota);
+        } else {
+            // Si no la encuentra, la busca por el texto
+            var todasLasTarjetas = infoAlb.querySelectorAll('div');
+            var tarjetaInstituto = null;
+            for (var i = 0; i < todasLasTarjetas.length; i++) {
+                if (todasLasTarjetas[i].innerText.includes('Instituto San Isidro')) {
+                    tarjetaInstituto = todasLasTarjetas[i];
+                    break; 
+                }
+            }
+            if (tarjetaInstituto && tarjetaInstituto.parentNode) {
+                tarjetaInstituto.insertAdjacentElement('afterend', nuevaNota);
+            } else {
+                var btnAudio = infoAlb.querySelector('.btn-escuchar');
+                if (btnAudio) {
+                    infoAlb.insertBefore(nuevaNota, btnAudio);
+                } else {
+                    infoAlb.appendChild(nuevaNota);
+                }
+            }
+        }
+        
+        clearInterval(timer);
+    }, 500);
+})();
+  </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
