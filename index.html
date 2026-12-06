@@ -22835,6 +22835,63 @@ H += '</div></div>';
     }, 500);
 })();
 </script>
+                         <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var infoAlb = document.getElementById('info-albarracin');
+        if(!infoAlb) {
+            if(intentos > 40) clearInterval(timer);
+            return;
+        }
+        
+        if(document.getElementById('nota-barrio-pilar-2020')) { clearInterval(timer); return; }
+
+        var nuevaNota = document.createElement('div');
+        nuevaNota.id = 'nota-barrio-pilar-2020';
+        nuevaNota.style.cssText = 'border: 2px solid #c9a243; border-radius: 8px; padding: 15px; margin-bottom: 20px; background: #fffdf8;';
+
+        var H = '';
+        
+        H += '<h4 style="font-family: Fraunces, serif; color: #171310; font-size: 1.15rem; margin: 0 0 15px 0; font-weight: 900; text-align: center;">2020: Empatía y compromiso, un llamado a cuidar entre todos el Barrio Pilar</h4>';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>A veces, los cambios más profundos comienzan con pequeñas acciones en nuestro entorno más cercano.</strong> Bajo la premisa de que la empatía y los valores sociales y culturales son los que condicionan la forma de vida de una comunidad, la gestión del Concejal Miguel Albarracín, junto a Carlos Gallia, llevó adelante una fuerte tarea de concientización y mejora en el Barrio Pilar.</p>';
+        
+        H += '<img class="marco" src="img/plaza1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Mejoras en el Barrio Pilar">';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">El llamado fue claro: <em>"Queridos vecinos, contribuyamos cada uno y nos comprometamos a cuidar nuestro barrio"</em>. Y las acciones no se hicieron esperar. Se realizaron trabajos de desmalezamiento, mejoras en la placita, creación de canteros florales, cordones pintados y la colocación de tachos de basura con los colores correspondientes para el reciclaje. Además, se instaló el alumbrado total en la plaza.</p>';
+                                   H += '<img class="marco" src="img/plaza2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Plaza del Barrio Pilar">';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>Un compromiso que se extiende:</strong> En paralelo, se informó a la comunidad que todos los viernes de 9 a 12 de la mañana, un camión recolector recorrerá el Barrio Pilar, Almirante Brown y El Oratorio, realizando operativos de descacharrado y recolección de residuos micro-basurales.</p>';
+        
+        H += '<img class="marco" src="img/plaza3.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Trabajos de mantenimiento">';
+        H += '<img class="marco" src="img/plaza4.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Compromiso con el barrio">';
+        
+        H += '<p style="margin-bottom: 15px; font-size: 1rem; line-height: 1.6;">El trabajo continúa, porque el objetivo es un Lules mejor para todos. La próxima etapa incluirá la calle principal del Barrio Almirante Brown y el Barrio El Oratorio. Una vez más, el Grupo de Trabajo del Prof. Miguel Albarracín demuestra que el compromiso y el amor por la ciudad se construyen día a día, entre todos.</p>';
+
+        nuevaNota.innerHTML = H;
+
+        // Insertar debajo de la nota de la Capacitación Policial
+        var notaAnterior = document.getElementById('nota-formacion-policia-2019');
+        
+        if (notaAnterior && notaAnterior.parentNode) {
+            notaAnterior.insertAdjacentElement('afterend', nuevaNota);
+        } else {
+            // Si no la encuentra, lo pone al final de todo antes del botón de audio
+            var btnAudio = infoAlb.querySelector('.btn-escuchar');
+            if (btnAudio) {
+                infoAlb.insertBefore(nuevaNota, btnAudio);
+            } else {
+                infoAlb.appendChild(nuevaNota);
+            }
+        }
+        
+        clearInterval(timer);
+    }, 500);
+})();
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
