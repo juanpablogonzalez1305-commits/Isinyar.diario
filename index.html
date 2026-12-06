@@ -22411,7 +22411,7 @@ var calendarioEfemerides = {
     }, 500);
 })();
 </script>
-  <script>
+<script>
 (function(){
     var intentos = 0;
     var timer = setInterval(function(){
@@ -22423,7 +22423,9 @@ var calendarioEfemerides = {
             return;
         }
         
-        if(document.getElementById('nota-liga-mollar-lisandro')) { clearInterval(timer); return; }
+        // Si ya existe la nota, la borramos para crearla de nuevo
+        var notaVieja = document.getElementById('nota-liga-mollar-lisandro');
+        if(notaVieja) notaVieja.remove();
 
         var nuevaNota = document.createElement('div');
         nuevaNota.id = 'nota-liga-mollar-lisandro';
@@ -22437,16 +22439,13 @@ var calendarioEfemerides = {
         
         H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>Un encuentro mágico en El Rincón - El Mollar:</strong> La liga se hizo presente en la localidad de El Rincón, donde se vivió otra jornada inolvidable junto a los niños. Risas, abrazos y mucho amor fueron el centro de un día en el que, tras meses de campañas solidarias, se entregó lo recolectado en ropa y juguetes, colmando de alegría a todos los pequeños presentes.</p>';
         
-        // FOTO 1 Y 2
         H += '<img class="marco" src="img/mollar1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Encuentro en El Mollar">';
         H += '<img class="marco" src="img/mollar2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Liga de personajes en El Mollar">';
-            H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>Un motivo para celebrar:</strong> Pero las victorias más grandes son las de la vida. Estamos muy felices por nuestro nuevo amigo Lisandro, quien hoy cantó victoria tras recibir su última quimioterapia y ser dado de alta. Un verdadero ejemplo de fe, fortaleza y amor.</p>';
+              H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>Un motivo para celebrar:</strong> Pero las victorias más grandes son las de la vida. Estamos muy felices por nuestro nuevo amigo Lisandro, quien hoy cantó victoria tras recibir su última quimioterapia y ser dado de alta. Un verdadero ejemplo de fe, fortaleza y amor.</p>';
         
-        // FOTO 3 Y 4
         H += '<img class="marco" src="img/lisandro1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Lisandro, ejemplo de vida">';
         H += '<img class="marco" src="img/lisandro2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Celebración por la salud de Lisandro">';
         
-        // VIDEO DE YOUTUBE EN MARCO DORADO
         H += '<div style="border: 3px solid #c9a243; border-radius: 8px; padding: 4px; background: #fff; margin-top: 20px; margin-bottom: 15px;">';
         H += '<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 4px;">';
         H += '<iframe src="https://www.youtube.com/embed/Fn_-Sj_n5rI" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" frameborder="0" allowfullscreen></iframe>';
@@ -22458,13 +22457,23 @@ var calendarioEfemerides = {
 
         nuevaNota.innerHTML = H;
 
-        // Buscamos la nota anterior de la liga para insertar justo debajo
-        var notaLigaAnterior = document.getElementById('nota-liga-solidaria');
-        
-        if (notaLigaAnterior && notaLigaAnterior.parentNode) {
-            notaLigaAnterior.insertAdjacentElement('afterend', nuevaNota);
+        // --- LA MAGIA PARA ENCONTRAR EL LUGAR EXACTO ---
+        // Buscamos todas las tarjetas y vemos cuál tiene el texto "Liga de Personajes"
+        var todasLasTarjetas = infoAlb.querySelectorAll('div');
+        var tarjetaLiga = null;
+
+        for (var i = 0; i < todasLasTarjetas.length; i++) {
+            if (todasLasTarjetas[i].innerText.includes('Liga de Personajes Animados Solidarios')) {
+                tarjetaLiga = todasLasTarjetas[i];
+                break; 
+            }
+        }
+
+        // Insertamos justo debajo de esa tarjeta
+        if (tarjetaLiga && tarjetaLiga.parentNode) {
+            tarjetaLiga.insertAdjacentElement('afterend', nuevaNota);
         } else {
-            // Si no la encuentra, lo pone al final de todo antes del botón de audio
+            // Si no la encuentra, lo pone antes del botón de audio
             var btnAudio = infoAlb.querySelector('.btn-escuchar');
             if (btnAudio) {
                 infoAlb.insertBefore(nuevaNota, btnAudio);
