@@ -22545,6 +22545,58 @@ var calendarioEfemerides = {
     }, 500);
 })();
 </script>
+  <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var infoAlb = document.getElementById('info-albarracin');
+        if(!infoAlb) {
+            if(intentos > 40) clearInterval(timer);
+            return;
+        }
+        
+        if(document.getElementById('nota-liga-reyes-sangre')) { clearInterval(timer); return; }
+
+        var nuevaNota = document.createElement('div');
+        nuevaNota.id = 'nota-liga-reyes-sangre';
+        nuevaNota.style.cssText = 'border: 2px solid #c9a243; border-radius: 8px; padding: 15px; margin-bottom: 20px; background: #fffdf8;';
+
+        var H = '';
+        
+        H += '<h4 style="font-family: Fraunces, serif; color: #171310; font-size: 1.15rem; margin: 0 0 15px 0; font-weight: 900; text-align: center;">Magia, Sonrisas y Solidaridad: El compromiso que no se detiene</h4>';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>El día que la oficina se llenó de magia:</strong> Un miércoles 30 de diciembre, la oficina del Concejal Miguel Albarracín se transformó en un espacio de ilusión. Junto a su grupo de trabajo, los Reyes Magos y decenas de personajes de la liga, se vivió una jornada inolvidable con la llegada de los Reyes. El Concejo se colmó de niños que, junto a sus padres y respetando los protocolos, se acercaron a dejar sus cartitas y a recibir uno de los miles de juguetes y golosinas que se repartieron en ese maravilloso día.</p>';
+        
+        H += '<img class="marco" src="img/oficina1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Llegada de los Reyes Magos">';
+        H += '<img class="marco" src="img/oficina2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Festejo en la oficina">';
+              H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>Solidaridad que corre por las venas:</strong> Pero la labor de la Liga no se detiene en las fiestas. También dijeron presente en la campaña de donación de sangre junto a "Sofi hasta la médula", una iniciativa vital que demuestra que el compromiso de la Liga va más allá de las sonrisas; se trata de salvar vidas y apoyar causas fundamentales para nuestra comunidad.</p>';
+        
+        H += '<img class="marco" src="img/sofia1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Campaña de donación de sangre">';
+        H += '<img class="marco" src="img/sofia2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Liga de personajes en la campaña">';
+        H += '<img class="marco" src="img/sofia3.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Apoyo a Sofi hasta la médula">';
+
+        nuevaNota.innerHTML = H;
+
+        // Insertar debajo de la nota anterior (la del hospital)
+        var notaAnterior = document.getElementById('nota-liga-hospitales-fiestas');
+        
+        if (notaAnterior && notaAnterior.parentNode) {
+            notaAnterior.insertAdjacentElement('afterend', nuevaNota);
+        } else {
+            var btnAudio = infoAlb.querySelector('.btn-escuchar');
+            if (btnAudio) {
+                infoAlb.insertBefore(nuevaNota, btnAudio);
+            } else {
+                infoAlb.appendChild(nuevaNota);
+            }
+        }
+        
+        clearInterval(timer);
+    }, 500);
+})();
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
