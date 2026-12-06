@@ -23747,6 +23747,48 @@ H += '</div></div>';
     }, 500);
 })();
 </script>
+    <script>
+(function(){
+  var IMAGEN = 'img/basura1.png';
+
+  function armar(){
+    var resumenes = document.querySelectorAll('#guia summary');
+    for(var i = 0; i < resumenes.length; i++){
+      var resumen = resumenes[i];
+      var texto = resumen.textContent.toLowerCase();
+      // Busca el botón "Feriados y recolección de residuos" (o "de basura")
+      if(texto.indexOf('feriado') === -1 || texto.indexOf('recolecci') === -1) continue;
+      var det = resumen.parentElement;
+      if(det.getAttribute('data-limpio') === IMAGEN) return true;
+
+      // Borra todo lo que hay adentro, menos el título del botón
+      var hijos = [].slice.call(det.children);
+      for(var j = 0; j < hijos.length; j++){
+        if(hijos[j] !== resumen){ det.removeChild(hijos[j]); }
+      }
+
+      // Pone solo el flyer, con el marco dorado (al tocarlo se abre en grande)
+      var cuerpo = document.createElement('div');
+      cuerpo.className = 'cuerpo-in';
+      cuerpo.innerHTML = '<a href="' + IMAGEN + '" target="_blank" rel="noopener">' +
+        '<img src="' + IMAGEN + '" alt="Recolección de residuos" style="width:100%; display:block; border:3px solid #c9a243; border-radius:8px; padding:4px; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.15);">' +
+        '</a>';
+      det.appendChild(cuerpo);
+      det.setAttribute('data-limpio', IMAGEN);
+      return true;
+    }
+    return false;
+  }
+
+  armar();
+  var veces = 0;
+  var t = setInterval(function(){
+    veces++;
+    armar();
+    if(veces > 40) clearInterval(t); // vuelve a comprobar unos segundos, por si otro código lo toca
+  }, 500);
+})();
+  </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
