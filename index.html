@@ -22597,6 +22597,63 @@ var calendarioEfemerides = {
     }, 500);
 })();
 </script>
+ <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var infoAlb = document.getElementById('info-albarracin');
+        if(!infoAlb) {
+            if(intentos > 40) clearInterval(timer);
+            return;
+        }
+        
+        if(document.getElementById('nota-liga-octavio-avellaneda')) { clearInterval(timer); return; }
+
+        var nuevaNota = document.createElement('div');
+        nuevaNota.id = 'nota-liga-octavio-avellaneda';
+        nuevaNota.style.cssText = 'border: 2px solid #c9a243; border-radius: 8px; padding: 15px; margin-bottom: 20px; background: #fffdf8;';
+
+        var H = '';
+        
+        H += '<h4 style="font-family: Fraunces, serif; color: #171310; font-size: 1.15rem; margin: 0 0 15px 0; font-weight: 900; text-align: center;">Un rayo de luz en los momentos difíciles: Acompañamiento y Sonrisas</h4>';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>Inmensa alegría en el Hospital del Niño Jesús:</strong> La solidaridad se hizo presente en el alta médica del pequeño Octavio, un niño que perdió a sus padres hace apenas una semana en el trágico accidente de la rotonda de San Cayetano. En un momento tan difícil, la Liga de Personajes Animados Solidarios, junto al Concejal Miguel Albarracín y el gran corazón de "Spiderman Solidario", se acercaron para brindarle contención, regalos y sonrisas.</p>';
+        
+        H += '<img class="marco" src="img/silla1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Acompañamiento a Octavio">';
+        H += '<img class="marco" src="img/silla2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Spiderman Solidario y Octavio">';
+          H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">Gracias totales a esta maravillosa gente por estar siempre donde hace falta, llevando una palabra de aliento y una sonrisa en los momentos más duros. ¡Bendiciones totales!</p>';
+        
+        H += '<img class="marco" src="img/silla3.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Regalos y sonrisas para Octavio">';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>Llevando alegría al Hospital Avellaneda (2024):</strong> La misión de la Liga no se detiene. En el año 2024, la visita al Hospital Avellaneda fue otra muestra de que la magia y el amor por el prójimo son el motor de este equipo. Acompañar a los pacientes, compartir un momento de distracción y llevar esperanza son las herramientas que transforman un día gris en una jornada inolvidable.</p>';
+        
+        H += '<img class="marco" src="img/avellaneda1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Visita al Hospital Avellaneda">';
+        H += '<img class="marco" src="img/avellaneda2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Liga solidaria en el Avellaneda">';
+        H += '<img class="marco" src="img/avellaneda3.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Acompañamiento en el Hospital Avellaneda">';
+
+        nuevaNota.innerHTML = H;
+
+        // Insertar debajo de la nota anterior (Reyes y Sangre)
+        var notaAnterior = document.getElementById('nota-liga-reyes-sangre');
+        
+        if (notaAnterior && notaAnterior.parentNode) {
+            notaAnterior.insertAdjacentElement('afterend', nuevaNota);
+        } else {
+            // Si no la encuentra, lo pone al final de todo antes del botón de audio
+            var btnAudio = infoAlb.querySelector('.btn-escuchar');
+            if (btnAudio) {
+                infoAlb.insertBefore(nuevaNota, btnAudio);
+            } else {
+                infoAlb.appendChild(nuevaNota);
+            }
+        }
+        
+        clearInterval(timer);
+    }, 500);
+})();
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
