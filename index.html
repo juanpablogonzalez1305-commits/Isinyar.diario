@@ -23019,6 +23019,83 @@ H += '</div></div>';
     }, 500);
 })();
 </script>
+  <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var infoAlb = document.getElementById('info-albarracin');
+        if(!infoAlb) {
+            if(intentos > 40) clearInterval(timer);
+            return;
+        }
+        
+        if(document.getElementById('nota-talleres-2021')) { clearInterval(timer); return; }
+
+        var nuevaNota = document.createElement('div');
+        nuevaNota.id = 'nota-talleres-2021';
+        nuevaNota.style.cssText = 'border: 2px solid #c9a243; border-radius: 8px; padding: 15px; margin-bottom: 20px; background: #fffdf8;';
+
+        var H = '';
+        
+        H += '<h4 style="font-family: Fraunces, serif; color: #171310; font-size: 1.15rem; margin: 0 0 15px 0; font-weight: 900; text-align: center;">2021: Talleres gratuitos para la comunidad, dictados por profesionales del equipo</h4>';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>El conocimiento compartido es una de las herramientas más valiosas para transformar una comunidad.</strong> En el año 2021, el Grupo de Trabajo del Prof. Miguel Albarracín llevó adelante una serie de talleres totalmente gratuitos en los barrios Pilar, Ingenio Viejo y La Reducción.</p>';
+        
+        H += '<img class="marco" src="img/taller1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Talleres comunitarios 2021">';
+        H += '<img class="marco" src="img/taller2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Talleres gratuitos en los barrios">';
+          H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">Lo que hizo única a esta propuesta fue su origen: los talleres fueron dictados íntegramente por profesionales que forman parte del propio equipo de trabajo. Profesores y especialistas que, con vocación y generosidad, pusieron su experiencia y formación al servicio de los vecinos, sin intermediarios y de forma completamente abierta a la comunidad.</p>';
+        
+        H += '<img class="marco" src="img/taller3.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Profesionales del equipo dictando talleres">';
+        H += '<img class="marco" src="img/taller4.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Participantes de los talleres">';
+        H += '<img class="marco" src="img/taller5.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Talleres en La Reducción">';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>Un compromiso integral:</strong> Esta iniciativa refleja la mirada de una gestión que no solo asiste, sino que también busca empoderar y capacitar a los luleños. Porque cuando un equipo de trabajo se involucra de lleno en la formación de su comunidad, los resultados se multiplican y el sentido de pertenencia se fortalece.</p>';
+        
+        H += '<img class="marco" src="img/taller6.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Talleres en Ingenio Viejo">';
+        H += '<img class="marco" src="img/taller7.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Capacitación gratuita">';
+        H += '<img class="marco" src="img/taller8.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Talleres abiertos a la comunidad">';
+        H += '<img class="marco" src="img/taller9.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Aprendizaje comunitario">';
+        H += '<img class="marco" src="img/taller10.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Talleristas y vecinos">';
+        H += '<img class="marco" src="img/taller11.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Participación comunitaria">';
+        H += '<img class="marco" src="img/taller12.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Cierre de los talleres 2021">';
+
+        H += '<p style="margin-bottom: 15px; font-size: 1rem; line-height: 1.6;">Una vez más, el Prof. Miguel Albarracín y su grupo demostraron que la solidaridad y la educación son los pilares fundamentales para construir un Lules mejor.</p>';
+
+        nuevaNota.innerHTML = H;
+
+        // Insertar debajo de la nota del Roperito (2021)
+        var notaAnterior = document.getElementById('nota-roperito-2021');
+        
+        if (notaAnterior && notaAnterior.parentNode) {
+            notaAnterior.insertAdjacentElement('afterend', nuevaNota);
+        } else {
+            // Si no la encuentra, busca cualquier tarjeta que diga "Roperito" para ponerla después
+            var todasLasTarjetas = infoAlb.querySelectorAll('div');
+            var tarjetaRoperito = null;
+            for (var i = 0; i < todasLasTarjetas.length; i++) {
+                if (todasLasTarjetas[i].innerText.includes('Roperito')) {
+                    tarjetaRoperito = todasLasTarjetas[i];
+                    break; 
+                }
+            }
+            if (tarjetaRoperito && tarjetaRoperito.parentNode) {
+                tarjetaRoperito.insertAdjacentElement('afterend', nuevaNota);
+            } else {
+                var btnAudio = infoAlb.querySelector('.btn-escuchar');
+                if (btnAudio) {
+                    infoAlb.insertBefore(nuevaNota, btnAudio);
+                } else {
+                    infoAlb.appendChild(nuevaNota);
+                }
+            }
+        }
+        
+        clearInterval(timer);
+    }, 500);
+})();
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
