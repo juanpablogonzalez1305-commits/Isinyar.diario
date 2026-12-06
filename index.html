@@ -23422,6 +23422,82 @@ H += '</div></div>';
     }, 500);
 })();
 </script>
+        <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var infoAlb = document.getElementById('info-albarracin');
+        if(!infoAlb) {
+            if(intentos > 40) clearInterval(timer);
+            return;
+        }
+        
+        if(document.getElementById('nota-pesebre-2018')) { clearInterval(timer); return; }
+
+        var nuevaNota = document.createElement('div');
+        nuevaNota.id = 'nota-pesebre-2018';
+        nuevaNota.style.cssText = 'border: 2px solid #c9a243; border-radius: 8px; padding: 15px; margin-bottom: 20px; background: #fffdf8;';
+
+        var H = '';
+        
+        H += '<h4 style="font-family: Fraunces, serif; color: #171310; font-size: 1.15rem; margin: 0 0 15px 0; font-weight: 900; text-align: center;">2018: El Pesebre Viviente, una tradición que nació desde la comunidad</h4>';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>La magia de la Navidad cobra un significado especial cuando es la propia comunidad la que la construye.</strong> En el año 2018, mucho antes de asumir como Concejal, el actual Director de la Juventud, Prof. Miguel Albarracín, junto a su incansable grupo de trabajo, llevaron adelante la organización de un emotivo Pesebre Viviente.</p>';
+        
+        H += '<img class="marco" src="img/pesebre1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Pesebre Viviente 2018">';
+        H += '<img class="marco" src="img/pesebre2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Representación del Pesebre">';
+              H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">Esta actividad fue mucho más que una representación: fue el resultado de semanas de dedicación, donde vecinos, jóvenes y familias enteras trabajaron codo a codo para dar vida a esta hermosa tradición. La puesta en escena no solo mostró el talento local, sino que también fue un espacio de encuentro, de fe y de comunión para todos los luleños.</p>';
+        
+        H += '<img class="marco" src="img/pesebre3.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Comunidad en el Pesebre Viviente">';
+        H += '<img class="marco" src="img/pesebre4.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Vecinos participando del Pesebre">';
+        
+        H += '<p style="margin-bottom: 15px; font-size: 1rem; line-height: 1.6;"><strong>Un trabajo territorial que deja huellas:</strong> Esta iniciativa, realizada en sus inicios en la función pública, refleja a la perfección la esencia de su gestión: estar presente, incentivar la participación y fomentar los valores comunitarios. Un pesebre hecho a pulmón, con el corazón puesto en la comunidad.</p>';
+
+        nuevaNota.innerHTML = H;
+
+        // --- BÚSQUEDA DE LA REINA DE 2017 PARA INSERTAR DEBAJO ---
+        var todasLasTarjetas = infoAlb.querySelectorAll('div');
+        var tarjetaReina = null;
+
+        for (var i = 0; i < todasLasTarjetas.length; i++) {
+            // Buscamos el texto que identifica la nota de la Reina 2017
+            if (todasLasTarjetas[i].innerText.includes('Reina de los Estudiantes')) {
+                tarjetaReina = todasLasTarjetas[i];
+                break; 
+            }
+        }
+
+        // Insertamos la nueva nota justo DEBAJO de la Reina
+        if (tarjetaReina && tarjetaReina.parentNode) {
+            tarjetaReina.insertAdjacentElement('afterend', nuevaNota);
+        } else {
+            // Si no la encuentra, busca "Reyes Magos" para ponerla ANTES
+            var tarjetaReyes = null;
+            for (var j = 0; j < todasLasTarjetas.length; j++) {
+                if (todasLasTarjetas[j].innerText.includes('Reyes Magos')) {
+                    tarjetaReyes = todasLasTarjetas[j];
+                    break; 
+                }
+            }
+            if (tarjetaReyes && tarjetaReyes.parentNode) {
+                tarjetaReyes.insertAdjacentElement('beforebegin', nuevaNota);
+            } else {
+                // Si no encuentra nada, lo pone al final antes del botón de audio
+                var btnAudio = infoAlb.querySelector('.btn-escuchar');
+                if (btnAudio) {
+                    infoAlb.insertBefore(nuevaNota, btnAudio);
+                } else {
+                    infoAlb.appendChild(nuevaNota);
+                }
+            }
+        }
+        
+        clearInterval(timer);
+    }, 500);
+})();
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
