@@ -22714,7 +22714,7 @@ H += '</div></div>';
     }, 500);
 })();
 </script>
-                    <script>
+<script>
 (function(){
     var intentos = 0;
     var timer = setInterval(function(){
@@ -22742,7 +22742,7 @@ H += '</div></div>';
         
         H += '<img class="marco" src="img/casilla1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Reconstrucción de la casilla">';
         H += '<img class="marco" src="img/casilla2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Trabajo a pulmón">';
-          H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">Con palas, cemento y muchísimo corazón, se trabajó en el contrapiso y en la construcción de una casilla nueva. Esta jornada, realizada íntegramente a pulmón y con el acompañamiento de Carlos Gallia, es la prueba de que los cambios más profundos no siempre son los más grandes, sino los que se hacen con amor.</p>';
+              H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">Con palas, cemento y muchísimo corazón, se trabajó en el contrapiso y en la construcción de una casilla nueva. Esta jornada, realizada íntegramente a pulmón y con el acompañamiento de Carlos Gallia, es la prueba de que los cambios más profundos no siempre son los más grandes, sino los que se hacen con amor.</p>';
         
         H += '<img class="marco" src="img/casilla3.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Contrapiso y casilla nueva">';
         H += '<img class="marco" src="img/casilla4.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Esfuerzo comunitario">';
@@ -22751,20 +22751,23 @@ H += '</div></div>';
 
         nuevaNota.innerHTML = H;
 
-        // Buscamos la nota del Playón de 2020 para insertar justo antes
-        var notaPlayon = null;
+        // --- BÚSQUEDA DEL PLAYÓN ---
+        // Buscamos la tarjeta que contenga el texto del Playón
         var todasLasTarjetas = infoAlb.querySelectorAll('div');
+        var tarjetaPlayon = null;
+
         for (var i = 0; i < todasLasTarjetas.length; i++) {
-            if (todasLasTarjetas[i].innerText.includes('Playón Polideportivo Madre Teresa de Calcuta')) {
-                notaPlayon = todasLasTarjetas[i];
-                break;
+            if (todasLasTarjetas[i].innerText.includes('Playón') || todasLasTarjetas[i].innerText.includes('Polideportivo')) {
+                tarjetaPlayon = todasLasTarjetas[i];
+                break; 
             }
         }
-        
-        if (notaPlayon && notaPlayon.parentNode) {
-            notaPlayon.insertAdjacentElement('beforebegin', nuevaNota);
+
+        // Insertamos la nueva nota justo ANTES del Playón
+        if (tarjetaPlayon && tarjetaPlayon.parentNode) {
+            tarjetaPlayon.insertAdjacentElement('beforebegin', nuevaNota);
         } else {
-            // Si no la encuentra, lo pone antes del botón de audio
+            // Si no encuentra el Playón, lo pone al final antes del botón de audio
             var btnAudio = infoAlb.querySelector('.btn-escuchar');
             if (btnAudio) {
                 infoAlb.insertBefore(nuevaNota, btnAudio);
