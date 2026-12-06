@@ -23854,6 +23854,76 @@ H += '</div></div>';
     }, 500);
 })();
 </script>
+            <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var infoAlb = document.getElementById('info-albarracin');
+        if(!infoAlb) {
+            if(intentos > 40) clearInterval(timer);
+            return;
+        }
+        
+        if(document.getElementById('nota-historia-mia-2020')) { clearInterval(timer); return; }
+
+        var nuevaNota = document.createElement('div');
+        nuevaNota.id = 'nota-historia-mia-2020';
+        nuevaNota.style.cssText = 'border: 2px solid #c9a243; border-radius: 8px; padding: 15px; margin-bottom: 20px; background: #fffdf8;';
+
+        var H = '';
+        
+        H += '<h4 style="font-family: Fraunces, serif; color: #171310; font-size: 1.15rem; margin: 0 0 15px 0; font-weight: 900; text-align: center;">La historia de Mía: Solidaridad, amor y un final feliz</h4>';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>Hay historias que comienzan con una necesidad, pero terminan llenas de amor y esperanza.</strong> En abril de 2020, el Concejal Miguel Albarracín, junto a su equipo y acompañado por el amigo Tito Córdoba, visitaron a Mía. La pequeña necesitaba cambiar de manera urgente su férula ortopédica para corregir la postura de su miembro inferior, ya que la que tenía le quedaba chica.</p>';
+        
+        H += '<img class="marco" src="img/ayuda1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Visita a Mía en abril de 2020">';
+              H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">Frente a esta situación, el Grupo de Trabajo, junto a amigos y vecinos de Lules, no dudó un segundo y se activó de inmediato. Con mucho amor y trabajo en equipo, organizaron una rifa a beneficio de Mía. Gracias a la solidaridad de todos, se recaudaron $16.000, un dinero que fue entregado en mano a sus padres para que pudieran tramitar la adquisición de la nueva férula.</p>';
+        
+        H += '<img class="marco" src="img/ayuda2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Entrega de lo recaudado a la familia de Mía">';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>De la necesidad a la superación:</strong> Hoy en día, Mía pasó a ser una parte importantísima de la Liga de Personajes Animados Solidarios. Se sumó como una superheroína más, una "súper abejita" 🐝 que llena de amor con sus mensajes, bailes y fotos.</p>';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">Finalmente, el lunes 16 de noviembre, a Mía le llegó su nueva férula. La felicidad de sus padres fue tan grande que lo primero que hicieron fue llamar al Concejal para invitarlo a su casa y compartir juntos esa dicha. Fueron ellos quienes pidieron contar esta historia para mostrar los resultados de esa tirada solidaria de la que todos fuimos parte.</p>';
+        
+        H += '<img class="marco" src="img/ayuda3.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Mía con su nueva férula">';
+        
+        H += '<p style="margin-bottom: 15px; font-size: 1rem; line-height: 1.6;">Mía siguió recibiendo amor y regalos (¡un súper monito 🐵 llegó junto al Concejal!). Hoy Mía tiene su férula, hoy esta bella historia tuvo un final feliz y el comienzo de algo nuevo. <strong>Porque para eso está nuestro Concejal, para eso estamos nosotros, su equipo. Y vamos a seguir con esa sintonía, porque quien no nació para servir, no sirve para vivir.</strong> 🤍💫</p>';
+
+        nuevaNota.innerHTML = H;
+
+        // Insertar debajo de la nota del Día del Niño Virtual (2020)
+        var notaAnterior = document.getElementById('nota-dia-nino-virtual');
+        
+        if (notaAnterior && notaAnterior.parentNode) {
+            notaAnterior.insertAdjacentElement('afterend', nuevaNota);
+        } else {
+            // Si no la encuentra, la busca por el texto
+            var todasLasTarjetas = infoAlb.querySelectorAll('div');
+            var tarjetaNino = null;
+            for (var i = 0; i < todasLasTarjetas.length; i++) {
+                if (todasLasTarjetas[i].innerText.includes('Día del Niño')) {
+                    tarjetaNino = todasLasTarjetas[i];
+                    break; 
+                }
+            }
+            if (tarjetaNino && tarjetaNino.parentNode) {
+                tarjetaNino.insertAdjacentElement('afterend', nuevaNota);
+            } else {
+                var btnAudio = infoAlb.querySelector('.btn-escuchar');
+                if (btnAudio) {
+                    infoAlb.insertBefore(nuevaNota, btnAudio);
+                } else {
+                    infoAlb.appendChild(nuevaNota);
+                }
+            }
+        }
+        
+        clearInterval(timer);
+    }, 500);
+})();
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
