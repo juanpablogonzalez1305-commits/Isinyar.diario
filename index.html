@@ -23626,6 +23626,67 @@ H += '</div></div>';
     }, 500);
 })();
 </script>
+  <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var infoAlb = document.getElementById('info-albarracin');
+        if(!infoAlb) {
+            if(intentos > 40) clearInterval(timer);
+            return;
+        }
+        
+        if(document.getElementById('nota-poda-2021')) { clearInterval(timer); return; }
+
+        var nuevaNota = document.createElement('div');
+        nuevaNota.id = 'nota-poda-2021';
+        nuevaNota.style.cssText = 'border: 2px solid #c9a243; border-radius: 8px; padding: 15px; margin-bottom: 20px; background: #fffdf8;';
+
+        var H = '';
+        
+        H += '<h4 style="font-family: Fraunces, serif; color: #171310; font-size: 1.15rem; margin: 0 0 15px 0; font-weight: 900; text-align: center;">2021: Poda responsable, un compromiso con la seguridad y el medio ambiente</h4>';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>Cuidar el entorno urbano y garantizar la seguridad de los vecinos es una tarea que requiere responsabilidad y conocimiento técnico.</strong> En ese marco, el Grupo de Trabajo del Concejal Prof. Miguel Albarracín llevó adelante una política de poda estratégica, con el objetivo de colaborar con aquellos vecinos que solicitan la remoción o el mantenimiento de árboles en sus veredas.</p>';
+        
+        H += '<img class="marco" src="img/corte1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Poda responsable en Lules">';
+          H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">Esta tarea se realiza bajo estrictos protocolos técnicos. La intervención se lleva a cabo únicamente cuando el árbol, en su crecimiento integral, afecta inmuebles o interfiere en instalaciones aéreas de servicios públicos esenciales. Asimismo, la poda es racional y necesaria cuando la planta, por vejez, deformación o enfermedad, pone en peligro la seguridad de las personas, los bienes o la vida de otros árboles circundantes.</p>';
+        
+        H += '<img class="marco" src="img/corte2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Tareas de poda estratégica">';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>"Nobleza obliga":</strong> Desde el equipo de trabajo se expresaron con total transparencia: se piden disculpas a aquellos vecinos cuyos pedidos no se pueden llevar a cabo porque no se ajustan a los protocolos vigentes. Esta postura refleja un profundo respeto por el medio ambiente y la convicción de que el cuidado del arbolado público es una responsabilidad compartida que debe equilibrar la necesidad humana con la preservación de la naturaleza.</p>';
+        
+        H += '<img class="marco" src="img/corte3.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Compromiso con el medio ambiente">';
+
+        nuevaNota.innerHTML = H;
+
+        // Insertar ARRIBA de la nota de la Conferencia 2022
+        var todasLasTarjetas = infoAlb.querySelectorAll('div');
+        var tarjetaConferencia = null;
+
+        for (var i = 0; i < todasLasTarjetas.length; i++) {
+            if (todasLasTarjetas[i].innerText.includes('No fabriques fantasías')) {
+                tarjetaConferencia = todasLasTarjetas[i];
+                break; 
+            }
+        }
+
+        if (tarjetaConferencia && tarjetaConferencia.parentNode) {
+            tarjetaConferencia.insertAdjacentElement('beforebegin', nuevaNota);
+        } else {
+            var btnAudio = infoAlb.querySelector('.btn-escuchar');
+            if (btnAudio) {
+                infoAlb.insertBefore(nuevaNota, btnAudio);
+            } else {
+                infoAlb.appendChild(nuevaNota);
+            }
+        }
+        
+        clearInterval(timer);
+    }, 500);
+})();
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
