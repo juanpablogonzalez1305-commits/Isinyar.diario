@@ -20407,42 +20407,62 @@ document.addEventListener('click', function(e) {
 })();
 </script>
 <script>
-// CALENDARIO AUTOMÁTICO DE EFEMÉRIDES (Del 2 al 8 de Diciembre)
+// CALENDARIO AUTOMÁTICO DE EFEMÉRIDES (Del 9 al 19 de Diciembre)
 var calendarioEfemerides = {
-    "12-02": [
-        { titulo: "2 de Diciembre: Día del Médico", texto: "En Argentina se conmemora en homenaje al doctor Juan José Montes de Oca, pionero de la medicina en el país." },
-        { titulo: "2 de Diciembre: Nacimiento de Osvaldo Pugliese (1905)", texto: "Nace en Buenos Aires el pianista y director de orquesta, una de las figuras más influyentes del tango." },
-        { titulo: "2 de Diciembre: Día Mundial para la Abolición de la Esclavitud", texto: "Establecido por la ONU para erradicar las formas modernas de esclavitud y la trata de personas." }
+    "12-09": [
+        { titulo: "9 de Diciembre: Día Internacional de la Dignidad de las Personas con Discapacidad", texto: "Una jornada para reafirmar los derechos y la inclusión de las personas con discapacidad en todos los ámbitos de la sociedad." },
+        { titulo: "9 de Diciembre: Día del Trabajador de la Carne", texto: "Se celebra en Argentina en homenaje a los trabajadores de la industria frigorífica y cárnica." },
+        { titulo: "9 de Diciembre: Nacimiento de Lía Crucet (1951)", texto: "Nace la cantante y actriz argentina, reconocida como una de las grandes figuras de la música tropical." }
     ],
-    "12-03": [
-        { titulo: "3 de Diciembre: Día del Médico en Argentina", texto: "Una jornada para reconocer la labor de los profesionales de la salud, oficializada por decreto en 1956." },
-        { titulo: "3 de Diciembre: Día Internacional de las Personas con Discapacidad", texto: "Declarado por la ONU para promover los derechos y el bienestar de las personas con discapacidad." },
-        { titulo: "3 de Diciembre: Fallecimiento de Enrique Cadícamo (1999)", texto: "Muere en Buenos Aires el poeta y compositor de tango, autor de clásicos como 'Los mareados' y 'Nostalgias'." }
+    "12-10": [
+        { titulo: "10 de Diciembre: Día Internacional de los Derechos Humanos", texto: "Se conmemora la adopción de la Declaración Universal de los Derechos Humanos por la ONU en 1948." },
+        { titulo: "10 de Diciembre: Día del Trabajador de la Carne (Argentina)", texto: "Una jornada para homenajear a los trabajadores de la industria frigorífica y cárnica." },
+        { titulo: "10 de Diciembre: Fallecimiento de Alfred Nobel (1896)", texto: "Muere el inventor sueco, creador de los Premios Nobel, quien dejó su fortuna para premiar a los que contribuyen al bienestar de la humanidad." }
     ],
-    "12-04": [
-        { titulo: "4 de Diciembre: Día de la Publicidad", texto: "Se celebra en conmemoración del Congreso de Publicidad realizado en Buenos Aires en 1936." },
-        { titulo: "4 de Diciembre: Día Nacional del Obrero Minero", texto: "Se conmemora la fundación de la Asociación Obrera Minera Argentina en 1953." },
-        { titulo: "4 de Diciembre: Inauguración de la Basílica de Luján (1910)", texto: "Se inaugura el santuario de la Virgen de Luján, patrona de Argentina, en la provincia de Buenos Aires." }
+    "12-11": [
+        { titulo: "11 de Diciembre: Día Nacional del Tango", texto: "Se celebra en homenaje al nacimiento de Carlos Gardel y Julio de Caro, dos grandes figuras que marcaron la historia del tango." },
+        { titulo: "11 de Diciembre: Día Internacional de las Montañas", texto: "Establecido por la ONU para promover el desarrollo sostenible en las regiones montañosas y la conservación de sus ecosistemas." },
+        { titulo: "11 de Diciembre: Nacimiento de Carlos Gardel (1890)", texto: "Se recuerda al Zorzal Criollo, el máximo exponente del tango, cuya voz y carisma conquistaron al mundo." }
     ],
-    "12-05": [
-        { titulo: "5 de Diciembre: Día Nacional del Ciclista", texto: "En homenaje a Remigio Saavedra, quien en 1981 viajó en bicicleta desde Mendoza a Buenos Aires." },
-        { titulo: "5 de Diciembre: Día Internacional de los Voluntarios", texto: "Establecido por la ONU para reconocer la labor de quienes trabajan por el bien común de forma desinteresada." },
-        { titulo: "5 de Diciembre: Disolución de la Junta Militar (1983)", texto: "Se disuelve la Junta Militar que gobernó durante la dictadura, marcando el camino a la democracia." }
+    "12-12": [
+        { titulo: "12 de Diciembre: Día de la Virgen de Guadalupe", texto: "Se celebra a la patrona de México y de América Latina, una de las advocaciones marianas más veneradas en el mundo." },
+        { titulo: "12 de Diciembre: Día Nacional de la Danza", texto: "En homenaje al nacimiento de Mariquita Sánchez de Thompson, pionera de la danza en Argentina." },
+        { titulo: "12 de Diciembre: Fallecimiento de Frank Sinatra (1998)", texto: "Se recuerda a 'La Voz', uno de los cantantes más populares e influyentes del siglo XX." }
     ],
-    "12-06": [
-        { titulo: "6 de Diciembre: Día del Gaucho", texto: "Se celebra en homenaje a la publicación del poema 'El gaucho Martín Fierro' de José Hernández en 1872." },
-        { titulo: "6 de Diciembre: Día Nacional del Productor de Radio y Televisión", texto: "En conmemoración del nacimiento de Paloma Efron, pionera de la radio y la televisión argentina." },
-        { titulo: "6 de Diciembre: Primer Balón de Oro de Lionel Messi (2009)", texto: "El astro argentino obtiene su primer Balón de Oro, iniciando una era de dominio en el fútbol mundial." }
+    "12-13": [
+        { titulo: "13 de Diciembre: Día Nacional del Petróleo", texto: "Se conmemora la fundación de YPF en 1922, un hito en la historia energética de Argentina." },
+        { titulo: "13 de Diciembre: Día Mundial del Violín", texto: "Se homenajea a uno de los instrumentos más emblemáticos de la música clásica." },
+        { titulo: "13 de Diciembre: Nacimiento de Raúl Soldi (1905)", texto: "Nace el artista argentino, reconocido por sus pinturas y murales de gran sensibilidad y colorido." }
     ],
-    "12-07": [
-        { titulo: "7 de Diciembre: Día no laborable con fines turísticos", texto: "Jornada no laborable que, junto al feriado del 8, busca fomentar el turismo interno." },
-        { titulo: "7 de Diciembre: Nacimiento de Alberto Castillo (1914)", texto: "Nace en Buenos Aires el cantante de tango y actor, apodado 'el cantor de los cien barrios porteños'." },
-        { titulo: "7 de Diciembre: Fallecimiento de María Rosa Gallo (2004)", texto: "Muere la actriz argentina, ganadora de cinco premios Martín Fierro y una de las grandes figuras del teatro y la TV." }
+    "12-14": [
+        { titulo: "14 de Diciembre: Día Nacional del Cervecero", texto: "Se homenajea a los trabajadores que elaboran la cerveza artesanal e industrial en Argentina." },
+        { titulo: "14 de Diciembre: Día Internacional del Mono", texto: "Una fecha para tomar conciencia sobre la protección de los monos y sus hábitats." },
+        { titulo: "14 de Diciembre: Fallecimiento de Jorge Luis Borges (1986)", texto: "Muere en Ginebra uno de los escritores más importantes de la literatura universal, autor de 'Ficciones' y 'El Aleph'." }
     ],
-    "12-08": [
-        { titulo: "8 de Diciembre: Día de la Inmaculada Concepción", texto: "Feriado nacional en homenaje a la Virgen María, una de las fechas más importantes del calendario católico." },
-        { titulo: "8 de Diciembre: Día del Armado del Arbolito de Navidad", texto: "En los hogares argentinos, esta fecha marca el inicio de las celebraciones navideñas." },
-        { titulo: "8 de Diciembre: Nacimiento de Jim Morrison (1943)", texto: "Nace el líder y vocalista de la banda The Doors, una de las figuras más icónicas del rock." }
+    "12-15": [
+        { titulo: "15 de Diciembre: Día Internacional del Té", texto: "Establecido por la ONU para reconocer la importancia del té como bebida y su aporte al desarrollo sostenible." },
+        { titulo: "15 de Diciembre: Día del Camionero", texto: "Se conmemora en Argentina la creación del primer sindicato de camioneros en 1967." },
+        { titulo: "15 de Diciembre: Nacimiento de Carlos Saúl Menem (1930)", texto: "Nace en Anillaco el expresidente de Argentina, quien gobernó entre 1989 y 1999." }
+    ],
+    "12-16": [
+        { titulo: "16 de Diciembre: Día del Carnaval en Argentina", texto: "Se celebra en homenaje a la declaración del carnaval como Patrimonio Cultural de la Humanidad." },
+        { titulo: "16 de Diciembre: Nacimiento de Arthur C. Clarke (1917)", texto: "Nace el escritor británico, autor de '2001: Odisea del Espacio', uno de los grandes referentes de la ciencia ficción." },
+        { titulo: "16 de Diciembre: Fallecimiento de Norberto Napolitano 'Pappo' (2005)", texto: "Se recuerda al guitarrista argentino, una leyenda del rock nacional." }
+    ],
+    "12-17": [
+        { titulo: "17 de Diciembre: Día del Contador Público", texto: "Se conmemora la creación del Colegio de Contadores de Buenos Aires en 1896, un hito para la profesión." },
+        { titulo: "17 de Diciembre: Día Nacional del Cine", texto: "En homenaje al estreno de la primera película sonora argentina, 'Argentina, 1985'." },
+        { titulo: "17 de Diciembre: Nacimiento de Simón Bolívar (1783)", texto: "Nace el libertador de América, una figura clave en la independencia de varios países sudamericanos." }
+    ],
+    "12-18": [
+        { titulo: "18 de Diciembre: Día del Musulmán", texto: "Se celebra en Argentina en homenaje a la comunidad islámica y su aporte a la diversidad cultural." },
+        { titulo: "18 de Diciembre: Día Internacional del Migrante", texto: "Establecido por la ONU para proteger los derechos de los migrantes y celebrar su contribución a las sociedades." },
+        { titulo: "18 de Diciembre: Fallecimiento de Alicia Alonso (2019)", texto: "Muere la bailarina cubana, una de las figuras más importantes del ballet clásico a nivel mundial." }
+    ],
+    "12-19": [
+        { titulo: "19 de Diciembre: Día del Abogado en Argentina", texto: "Se conmemora la creación del Colegio de Abogados de Buenos Aires en 1810, un hito para la profesión." },
+        { titulo: "19 de Diciembre: Nacimiento de Edith Piaf (1915)", texto: "Nace en Francia la icónica cantante, conocida como 'El Gorrión de París', una de las voces más inolvidables del siglo XX." },
+        { titulo: "19 de Diciembre: Día Nacional del Trabajador de la Carne", texto: "Una jornada para homenajear a los trabajadores de la industria frigorífica y cárnica." }
     ]
 };
 </script>
