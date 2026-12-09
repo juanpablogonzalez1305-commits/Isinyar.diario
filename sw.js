@@ -1,4 +1,4 @@
-const CACHE_NAME = 'descubrir-v76';
+const CACHE_NAME = 'descubrir-v77';
 
 self.addEventListener('install', event => {
   self.skipWaiting();
