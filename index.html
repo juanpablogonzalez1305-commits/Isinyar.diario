@@ -24186,6 +24186,65 @@ H += '</div></div>';
     }, 500);
 })();
   </script>
+  <script>
+(function(){
+    var intentos = 0;
+    var d = null;
+    var timer = setInterval(function(){
+        intentos++;
+        var panel = document.getElementById('his-hemero');
+        if(!panel) { if(intentos > 40) clearInterval(timer); return; }
+
+        if(!d){
+            if(document.getElementById('nota-tano-tripolone')) { clearInterval(timer); return; }
+
+            d = document.createElement('details');
+            d.className = 'pieza';
+            d.id = 'nota-tano-tripolone';
+
+            var FOTO = 'width:100%; border: 2px solid #8a6a35; border-radius: 10px; margin:15px 0; display:block;';
+
+            var H = '';
+            H += '<summary class="rel deep">Don Tano Tripolone y la familia tuerca<span class="chev">▼</span></summary>';
+            H += '<div class="cuerpo-in">';
+            H += '<p class="meta">Archivo Hemeroteca · Historia, cultura y memoria</p>';
+            H += '<p><strong>Hubo una época en la que las calles de Lules se llenaban de motores, entusiasmo y pasión por el automovilismo. Una historia que comenzó con un grupo de vecinos y con un hombre que contagió a todo un pueblo su amor por los fierros: don Tano Tripolone.</strong></p>';
+            H += '<img class="marco" src="img/tano2.jpg" style="' + FOTO + '" alt="Don Tano Tripolone y el automovilismo en Lules">';
+            H += '<p>Mecánico de profesión, Tano construyó su propio automóvil de competición, un auto rojo con el que participaba en distintas pruebas, incluso en Salta y Jujuy. Sus seguidores viajaban para acompañarlo y alentar a su representante.</p>';
+            H += '<p>De aquellas charlas de taller, de café y de amistad nació una idea: crear una institución dedicada al automovilismo. En 1958, José Díaz Falcao, Zarino Gozzo, Enrique Escobar, don Tano y otros vecinos impulsaron la creación del Lules Auto Club.</p>';
+            H += '<p>Con autorización municipal, se proyectó un circuito callejero de diez cuadras, que fue bautizado Juan Manuel Fangio, en homenaje al quíntuple campeón mundial argentino.</p>';
+            H += '<p>Pero había un desafío: cerrar las calles para organizar las competencias. La solución fue tan ingeniosa como comunitaria. Los ingenios de la zona donaron bolsas usadas de azúcar, y las esposas e hijas de los colaboradores las descosieron y unieron para fabricar grandes cortinas que rodeaban el circuito.</p>';
+            H += '<p>Así, con esfuerzo y solidaridad, llegó la primera carrera, en 1959. Lules tenía su propio club, su circuito y un representante al que acompañaba con orgullo.</p>';
+            H += '<p>También hubo competencias de motociclismo y participaron corredores de distintas provincias. El pueblo vivía una verdadera fiesta deportiva.</p>';
+            H += '<img class="marco" src="img/tano3.png" style="' + FOTO + '" alt="Recuerdo del Lules Auto Club">';
+            H += '<p>Sin embargo, aquella experiencia tuvo una vida breve. Después de un accidente ocurrido durante la última competencia, el 19 de septiembre de 1960, la Municipalidad prohibió las carreras dentro de la ciudad. En total, se habían realizado solamente dos competencias automovilísticas.</p>';
+            H += '<p>El recuerdo también guarda el sueño inconcluso de Alberto Soria, conocido como Vicuña, discípulo de Tano, que había comenzado a construir su propio automóvil.</p>';
+            H += '<p>El Lules Auto Club dejó una huella que va más allá de las carreras: fue el ejemplo de una comunidad que se organizó, trabajó y se animó a soñar.</p>';
+            H += '<p>Hoy, al recordar a don Tano Tripolone y a todos aquellos vecinos, recuperamos una parte de nuestra historia.</p>';
+            H += '<p><strong>Porque hubo un tiempo en que Lules también rugía al ritmo de los motores.</strong></p>';
+            H += '<p style="font-size:12px; color:#6b5a33; text-align:right; font-style:italic;">Descubrir Lules. Historia, cultura y memoria.</p>';
+            H += '<button type="button" class="btn-voz-tano" style="display:block; width:100%; background:#fdf9ef; color:#171310; border:1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer;">🔊 Escuchar en voz alta</button>';
+            H += '</div>';
+            d.innerHTML = H;
+
+            d.querySelector('.btn-voz-tano').addEventListener('click', function(){
+                var s = window.speechSynthesis;
+                if(!s) return;
+                if(s.speaking) { s.cancel(); return; }
+                d.querySelectorAll('.cuerpo-in p').forEach(function(p){
+                    var u = new SpeechSynthesisUtterance(p.textContent);
+                    u.lang = 'es-AR';
+                    u.rate = .92;
+                    s.speak(u);
+                });
+            });
+        }
+
+        if(panel.lastElementChild !== d) panel.appendChild(d);
+        if(intentos > 30) clearInterval(timer);
+    }, 500);
+})();
+              </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
