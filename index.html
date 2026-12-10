@@ -24380,6 +24380,153 @@ H += '</div></div>';
     }, 500);
 })();
 </script>
+  <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var sec = document.getElementById('noticias');
+        if(!sec) return;
+        
+        if(document.getElementById('nota-presupuesto-final')) { clearInterval(timer); return; }
+
+        var d = document.createElement('details');
+        d.className = 'pieza lectura-limpia';
+        d.id = 'nota-presupuesto-final';
+        
+        // Prioridad para que quede primera
+        d.setAttribute('data-prioridad', '202612102'); 
+
+        var H = '';
+        
+        // TÍTULO CON FECHA Y NOMBRE DEL LEGISLADOR
+        H += '<summary class="rel" style="border-bottom: 2px solid #c9a243; padding-bottom: 10px;">10 de Diciembre de 2026 · El Legislador Carlos Gallia participó de la Sesión por el Presupuesto 2027</summary>';
+        H += '<div class="cuerpo-in">';
+        
+        H += '<p class="meta">10 de Diciembre de 2026 · Política · Tucumán</p>';
+        
+        H += '<p><strong>En una importante Sesión Ordinaria en la Honorable Legislatura de Tucumán, se aprobó la Ley de Leyes: el Presupuesto General de Gastos y Cálculo de Recursos para el ejercicio 2027.</strong> Una herramienta fundamental para dar previsibilidad y sostener el crecimiento de la provincia. Gran parte de la mañana estuvo dedicada a este debate clave.</p>';
+        
+        // FOTO 1
+        H += '<img class="marco" src="img/sesion1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Sesión Ordinaria en la Legislatura">';
+            H += '<p><strong>Los ejes centrales del Presupuesto 2027 aprobado:</strong></p>';
+        
+        H += '<p><strong>• Equilibrio financiero y responsabilidad fiscal:</strong> Se proyectaron recursos por $7,35 billones y gastos por un monto similar, logrando un resultado financiero superavitario de más de $304 millones. Las cuentas ordenadas son la base para gobernar con seriedad.</p>';
+        
+        H += '<p><strong>• Variables macroeconómicas realistas:</strong> El cálculo se elaboró contemplando las pautas nacionales para 2027: una inflación proyectada del 18%, un crecimiento del PBI del 4% y un tipo de cambio estimado en $1.847,6.</p>';
+        
+        // FOTO 2
+        H += '<img class="marco" src="img/sesion2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Debate del Presupuesto 2027">';
+        
+        H += '<p><strong>• Inversión y origen de los fondos:</strong> La estructura contempla $4,83 billones de origen nacional, $2,32 billones de recaudación tributaria provincial y un fuerte impulso a los recursos de capital por más de $190.274 millones (un incremento superior al 80% respecto al ejercicio anterior) para sostener obras e infraestructura.</p>';
+        
+        H += '<p><strong>• Prioridad en los servicios esenciales:</strong> Este presupuesto garantiza los recursos necesarios para áreas sensibles e indelegables como Educación, Salud Pública y Seguridad, asegurando la operatividad de toda la administración provincial.</p>';
+        
+        // FOTO 3
+        H += '<img class="marco" src="img/sesion3.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Aprobación del Presupuesto 2027">';
+        
+        H += '<p><strong>Otros temas importantes de la jornada:</strong> Además de la ley madre, se avanzó con leyes clave para acompañar al sector productivo (prórroga de alícuota 0% en Ingresos Brutos para pequeños productores cañeros y Emergencia Agropecuaria para el sector limonero y citrícola). También se extendieron las emergencias Hídrica, Social y del Sistema Eléctrico hasta 2027, se prorrogaron fideicomisos con municipios, se aprobaron expropiaciones para urbanización de barrios en Famaillá, y se trataron proyectos vinculados a Salud Pública, Cultura, Ciencia y Tecnología.</p>';
+        
+        H += '<p>El compromiso es seguir trabajando para construir un Tucumán con más oportunidades, previsibilidad y desarrollo para todos.</p>';
+        
+        H += '<p style="font-size: 12px; color: #6b5a33; text-align: right; margin-top: 15px; font-style: italic;">Descubrir Lules | Política y economía.</p>';
+        
+        H += '<button type="button" class="btn-voz-presupuesto" style="display:block; width:100%; background:#fdf9ef; color:#171310; border: 1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.15);">🔊 Escuchar en voz alta</button>';
+        
+        H += '</div>';
+
+        d.innerHTML = H;
+        
+        // Insertar primero en noticias
+        var primera = sec.querySelector('details.pieza');
+        if (primera) {
+            primera.parentNode.insertBefore(d, primera);
+        } else {
+            sec.appendChild(d);
+        }
+
+        // Asegurar que el título quede arriba
+        var pOver = sec.querySelector('p.over');
+        var h2Tit = sec.querySelector('h2.tit');
+        if (pOver && h2Tit) {
+            sec.prepend(h2Tit);
+            sec.prepend(pOver);
+        }
+
+        // Lógica de audio
+        setTimeout(function(){
+            var b = d.querySelector('.btn-voz-presupuesto');
+            if(!b) return;
+            
+            b.addEventListener('click', function(){
+                var s = window.speechSynthesis;
+                if(!s) return;
+                
+                if(window._presupuestoLeyendo){
+                    s.cancel();
+                    window._presupuestoLeyendo = false;
+                    b.innerHTML = '🔊 Escuchar en voz alta';
+                    return;
+                }
+
+                var cue = d.querySelector('.cuerpo-in');
+                var bloques = [];
+                cue.querySelectorAll('p').forEach(function(el){
+                    var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                    if(!t) return;
+                    bloques.push({txt: t, pausa: 300});
+                });
+
+                if(!bloques.length) return;
+                
+                window._presupuestoLeyendo = true;
+                b.innerHTML = '⏸️ Pausar lectura';
+                s.cancel();
+                
+                var idx = 0;
+                function hablar(){
+                    if(!window._presupuestoLeyendo) return;
+                    if(idx >= bloques.length){
+                        window._presupuestoLeyendo = false;
+                        b.innerHTML = '🔊 Escuchar en voz alta';
+                        return;
+                    }
+                    
+                    var item = bloques[idx];
+                    var u = new SpeechSynthesisUtterance(item.txt);
+                    
+                    var voces = s.getVoices();
+                    var vozLatina = null;
+                    for (var i = 0; i < voces.length; i++) {
+                        if (voces[i].lang.includes('es-AR') || voces[i].lang.includes('es-MX') || voces[i].lang.includes('es-US')) {
+                            vozLatina = voces[i]; break;
+                        }
+                    }
+                    if (!vozLatina) {
+                        for (var j = 0; j < voces.length; j++) {
+                            if (voces[j].lang.includes('es') && !voces[j].lang.includes('es-ES')) {
+                                vozLatina = voces[j]; break;
+                            }
+                        }
+                    }
+                    
+                    u.lang = 'es-AR';
+                    if (vozLatina) { u.voice = vozLatina; }
+                    u.rate = .92;
+                    
+                    u.onend = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    u.onerror = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    s.speak(u);
+                }
+                setTimeout(function(){ s.resume(); hablar(); }, 300);
+            });
+        }, 500);
+
+        clearInterval(timer);
+    }, 500);
+})();
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
