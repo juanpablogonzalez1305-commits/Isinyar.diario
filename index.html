@@ -24664,6 +24664,142 @@ H += '</div></div>';
     }, 500);
 })();
 </script>
+ <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var sec = document.getElementById('noticias');
+        if(!sec) return;
+        
+        if(document.getElementById('nota-tafi-best-tourism')) { clearInterval(timer); return; }
+
+        var d = document.createElement('details');
+        d.className = 'pieza lectura-limpia';
+        d.id = 'nota-tafi-best-tourism';
+        
+        // Prioridad un poquito menor que la de Arancibia para que quede debajo
+        d.setAttribute('data-prioridad', '202612110'); 
+
+        var H = '';
+        
+        H += '<summary class="rel" style="border-bottom: 2px solid #c9a243; padding-bottom: 10px;">11 de Diciembre · Orgullo Tucumano: Tafí del Valle deslumbró al mundo y llegó a la final de los "Best Tourism Villages"</summary>';
+        H += '<div class="cuerpo-in">';
+        
+        H += '<p class="meta">11 de Diciembre de 2026 · Turismo · Tucumán</p>';
+        
+        H += '<p><strong>Tucumán tiene un motivo enorme para celebrar y sentirse orgulloso.</strong> Tafí del Valle, la joya de nuestros Valles Calchaquíes, volvió a posicionarse en el escenario internacional al alcanzar la instancia final de la sexta edición de los "Best Tourism Villages", el certamen impulsado por ONU Turismo que distingue a los mejores pueblos turísticos del mundo.</p>';
+        
+        H += '<img class="marco" src="img/elmollar1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Tafí del Valle">';
+          H += '<p>En esta edición, el certamen reunió a 268 destinos de 65 países, y nuestra villa turística integró el selecto grupo de ocho destinos argentinos que llegaron a la final. Aunque el galardón principal quedó en manos de Puerto Pirámides y El Trapiche, para Tucumán el solo hecho de estar en esa instancia representa un reconocimiento enorme al trabajo de preservación de su patrimonio y al desarrollo del turismo rural sostenible.</p>';
+        
+        H += '<img class="marco" src="img/elmollar2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Paisajes de Tafí del Valle">';
+        
+        H += '<p><strong>Una joya que enamora al mundo:</strong> Ubicada a casi 2.000 metros sobre el nivel del mar, Tafí del Valle deslumbra con su geografía de contrastes: cerros, yungas, ríos y el imponente dique La Angostura, custodiados por el Cerro Ñuñorco. Pero su verdadero tesoro es su patrimonio vivo: las estancias jesuíticas, los menhires milenarios de El Mollar, la Ruta del Artesano con sus telares ancestrales y una gastronomía que conquista paladares con sus quesos artesanales y empanadas.</p>';
+        
+        H += '<img class="marco" src="img/elmollar4.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Cultura y tradición en Tafí">';
+        
+        H += '<p><strong>Un orgullo que trasciende:</strong> Como destacaron las autoridades tucumanas, llegar a esta instancia "nos dice que vamos por buen camino". Tafí del Valle no solo compitió cuerpo a cuerpo con los mejores lugares del mundo, sino que consolidó un trabajo articulado entre el municipio, el sector privado y la comunidad. Hoy, más que nunca, Tucumán late con fuerza y se muestra al mundo con la frente en alto.</p>';
+        
+        H += '<img class="marco" src="img/elmollar5.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Tafí del Valle, finalista mundial">';
+        
+        H += '<p style="font-size: 12px; color: #6b5a33; text-align: right; margin-top: 15px; font-style: italic;">Descubrir Lules | Turismo y orgullo provincial.</p>';
+        
+        H += '<button type="button" class="btn-voz-tafi" style="display:block; width:100%; background:#fdf9ef; color:#171310; border: 1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.15);">🔊 Escuchar en voz alta</button>';
+        
+        H += '</div>';
+
+        d.innerHTML = H;
+        
+        // Insertar DEBAJO de la nota del Concejal Arancibia
+        var notaArancibia = document.getElementById('nota-arancibia-san-rafael');
+        
+        if (notaArancibia && notaArancibia.parentNode) {
+            notaArancibia.insertAdjacentElement('afterend', d);
+        } else {
+            // Si no la encuentra, lo pone al final antes del botón de audio
+            var btnAudio = sec.querySelector('.btn-escuchar');
+            if (btnAudio) {
+                sec.insertBefore(d, btnAudio);
+            } else {
+                sec.appendChild(d);
+            }
+        }
+
+        // Lógica de audio
+        setTimeout(function(){
+            var b = d.querySelector('.btn-voz-tafi');
+            if(!b) return;
+            
+            b.addEventListener('click', function(){
+                var s = window.speechSynthesis;
+                if(!s) return;
+                
+                if(window._tafiLeyendo){
+                    s.cancel();
+                    window._tafiLeyendo = false;
+                    b.innerHTML = '🔊 Escuchar en voz alta';
+                    return;
+                }
+
+                var cue = d.querySelector('.cuerpo-in');
+                var bloques = [];
+                cue.querySelectorAll('p').forEach(function(el){
+                    var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                    if(!t) return;
+                    bloques.push({txt: t, pausa: 300});
+                });
+
+                if(!bloques.length) return;
+                
+                window._tafiLeyendo = true;
+                b.innerHTML = '⏸️ Pausar lectura';
+                s.cancel();
+                
+                var idx = 0;
+                function hablar(){
+                    if(!window._tafiLeyendo) return;
+                    if(idx >= bloques.length){
+                        window._tafiLeyendo = false;
+                        b.innerHTML = '🔊 Escuchar en voz alta';
+                        return;
+                    }
+                    
+                    var item = bloques[idx];
+                    var u = new SpeechSynthesisUtterance(item.txt);
+                    
+                    var voces = s.getVoices();
+                    var vozLatina = null;
+                    for (var i = 0; i < voces.length; i++) {
+                        if (voces[i].lang.includes('es-AR') || voces[i].lang.includes('es-MX') || voces[i].lang.includes('es-US')) {
+                            vozLatina = voces[i]; break;
+                        }
+                    }
+                    if (!vozLatina) {
+                        for (var j = 0; j < voces.length; j++) {
+                            if (voces[j].lang.includes('es') && !voces[j].lang.includes('es-ES')) {
+                                vozLatina = voces[j]; break;
+                            }
+                        }
+                    }
+                    
+                    u.lang = 'es-AR';
+                    if (vozLatina) { u.voice = vozLatina; }
+                    u.rate = .92;
+                    
+                    u.onend = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    u.onerror = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    s.speak(u);
+                }
+                setTimeout(function(){ s.resume(); hablar(); }, 300);
+            });
+        }, 500);
+
+        clearInterval(timer);
+    }, 500);
+})();
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
