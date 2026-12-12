@@ -24802,6 +24802,145 @@ H += '</div></div>';
     }, 500);
 })();
 </script>
+  <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var sec = document.getElementById('noticias');
+        if(!sec) return;
+        
+        if(document.getElementById('nota-pileta-seoc')) { clearInterval(timer); return; }
+
+        var d = document.createElement('details');
+        d.className = 'pieza lectura-limpia';
+        d.id = 'nota-pileta-seoc';
+        
+        // Prioridad para que quede primera
+        d.setAttribute('data-prioridad', '202612121'); 
+
+        var H = '';
+        
+        H += '<summary class="rel" style="border-bottom: 2px solid #c9a243; padding-bottom: 10px;">12 de Diciembre · El verano ya se vive en Lules: SEOC habilitó su temporada de pileta</summary>';
+        H += '<div class="cuerpo-in">';
+        
+        H += '<p class="meta">12 de Diciembre de 2026 · Sociedad · Lules</p>';
+        
+        H += '<p><strong>Con la llegada de los días de calor, el Complejo Deportivo de SEOC, ubicado en Hipólito Yrigoyen 700, puso en marcha su esperada temporada de pileta.</strong></p>';
+        
+        // FOTO 1
+        H += '<img class="marco" src="img/seoc1.webp" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Pileta de SEOC Lules">';
+        
+        H += '<p>Según informó la institución, la temporada dio inicio el pasado 4 de diciembre. Durante este mes, las instalaciones funcionan exclusivamente los sábados, domingos y feriados. Sin embargo, a partir de enero, el complejo abrirá sus puertas todos los días para que grandes y chicos puedan disfrutar del verano.</p>';
+        
+        // FOTO 2
+        H += '<img class="marco" src="img/seoc2.webp" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Complejo de SEOC en verano">';
+        
+        H += '<p>Se trata de una propuesta ideal para compartir momentos al aire libre, disfrutar en familia y combatir las altas temperaturas en nuestra ciudad.</p>';
+        
+        // FOTO 3
+        H += '<img class="marco" src="img/seoc3.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Temporada de pileta 2026 en Lules">';
+        
+        H += '<p style="background: #fdf9ef; border: 1px solid #c9a243; padding: 15px; border-radius: 8px; margin-top: 20px;"><strong>Información para los vecinos:</strong> Para conocer los precios, las condiciones de ingreso y realizar consultas, los interesados pueden comunicarse directamente con SEOC a través de su WhatsApp al <strong>381 454-7232</strong>.</p>';
+        
+        H += '<p style="font-size: 12px; color: #6b5a33; text-align: right; margin-top: 15px; font-style: italic;">Descubrir Lules | Información útil.</p>';
+        
+        H += '<button type="button" class="btn-voz-seoc" style="display:block; width:100%; background:#fdf9ef; color:#171310; border: 1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.15);">🔊 Escuchar en voz alta</button>';
+        
+        H += '</div>';
+
+        d.innerHTML = H;
+        
+        // Insertar primero en noticias
+        var primera = sec.querySelector('details.pieza');
+        if (primera) {
+            primera.parentNode.insertBefore(d, primera);
+        } else {
+            sec.appendChild(d);
+        }
+
+        // Asegurar que el título quede arriba
+        var pOver = sec.querySelector('p.over');
+        var h2Tit = sec.querySelector('h2.tit');
+        if (pOver && h2Tit) {
+            sec.prepend(h2Tit);
+            sec.prepend(pOver);
+        }
+
+        // Lógica de audio
+        setTimeout(function(){
+            var b = d.querySelector('.btn-voz-seoc');
+            if(!b) return;
+            
+            b.addEventListener('click', function(){
+                var s = window.speechSynthesis;
+                if(!s) return;
+                
+                if(window._seocLeyendo){
+                    s.cancel();
+                    window._seocLeyendo = false;
+                    b.innerHTML = '🔊 Escuchar en voz alta';
+                    return;
+                }
+
+                var cue = d.querySelector('.cuerpo-in');
+                var bloques = [];
+                cue.querySelectorAll('p').forEach(function(el){
+                    var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                    if(!t) return;
+                    bloques.push({txt: t, pausa: 300});
+                });
+
+                if(!bloques.length) return;
+                
+                window._seocLeyendo = true;
+                b.innerHTML = '⏸️ Pausar lectura';
+                s.cancel();
+                
+                var idx = 0;
+                function hablar(){
+                    if(!window._seocLeyendo) return;
+                    if(idx >= bloques.length){
+                        window._seocLeyendo = false;
+                        b.innerHTML = '🔊 Escuchar en voz alta';
+                        return;
+                    }
+                    
+                    var item = bloques[idx];
+                    var u = new SpeechSynthesisUtterance(item.txt);
+                    
+                    var voces = s.getVoices();
+                    var vozLatina = null;
+                    for (var i = 0; i < voces.length; i++) {
+                        if (voces[i].lang.includes('es-AR') || voces[i].lang.includes('es-MX') || voces[i].lang.includes('es-US')) {
+                            vozLatina = voces[i]; break;
+                        }
+                    }
+                    if (!vozLatina) {
+                        for (var j = 0; j < voces.length; j++) {
+                            if (voces[j].lang.includes('es') && !voces[j].lang.includes('es-ES')) {
+                                vozLatina = voces[j]; break;
+                            }
+                        }
+                    }
+                    
+                    u.lang = 'es-AR';
+                    if (vozLatina) { u.voice = vozLatina; }
+                    u.rate = .92;
+                    
+                    u.onend = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    u.onerror = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    s.speak(u);
+                }
+                setTimeout(function(){ s.resume(); hablar(); }, 300);
+            });
+        }, 500);
+
+        clearInterval(timer);
+    }, 500);
+})();
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
