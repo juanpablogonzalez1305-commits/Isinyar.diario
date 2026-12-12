@@ -25075,59 +25075,7 @@ H += '</div></div>';
     }, 500);
 })();
 </script>
-<script>
-(function(){
-    var intentos = 0;
-    var timer = setInterval(function(){
-        intentos++;
-        
-        var infoAlb = document.getElementById('info-albarracin');
-        if(!infoAlb) {
-            if(intentos > 40) clearInterval(timer);
-            return;
-        }
-        
-        if(document.getElementById('video-solidaridad-catbox-v2')) { clearInterval(timer); return; }
 
-        var videoContainer = document.createElement('div');
-        videoContainer.id = 'video-solidaridad-catbox-v2';
-        videoContainer.style.cssText = 'margin-top: 20px; margin-bottom: 20px; display: flex; justify-content: center;';
-
-        var H = '';
-        
-        // Marco dorado centrado
-        H += '<div style="border: 3px solid #c9a243; border-radius: 8px; padding: 4px; background: #fff; max-width: 400px; width: 100%; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">';
-        
-        // Probamos con la etiqueta <video> y un enlace directo (sin object-fit para que no se corte)
-        H += '<video controls playsinline style="width: 100%; border-radius: 4px; display: block;">';
-        H += '<source src="https://files.catbox.moe/k1q0ed.mp4" type="video/mp4">';
-        H += '</video>';
-        
-        H += '</div>';
-
-        videoContainer.innerHTML = H;
-
-        // Buscar la nota de solidaridad para insertar el video
-        var todasLasTarjetas = infoAlb.querySelectorAll('div');
-        var tarjetaSolidaridad = null;
-
-        for (var i = 0; i < todasLasTarjetas.length; i++) {
-            if (todasLasTarjetas[i].innerText.includes('Compromiso de Siempre: Solidaridad y Trabajo en Comunidad')) {
-                tarjetaSolidaridad = todasLasTarjetas[i];
-                break; 
-            }
-        }
-
-        if (tarjetaSolidaridad) {
-            tarjetaSolidaridad.appendChild(videoContainer);
-        } else {
-            infoAlb.insertAdjacentElement('afterbegin', videoContainer);
-        }
-        
-        clearInterval(timer);
-    }, 500);
-})();
-</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
