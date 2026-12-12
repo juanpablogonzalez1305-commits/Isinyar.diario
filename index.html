@@ -25075,6 +25075,63 @@ H += '</div></div>';
     }, 500);
 })();
                             </script>
+  <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var infoAlb = document.getElementById('info-albarracin');
+        if(!infoAlb) {
+            if(intentos > 40) clearInterval(timer);
+            return;
+        }
+        
+        if(document.getElementById('video-solidaridad-siempre')) { clearInterval(timer); return; }
+
+        // Creamos el contenedor del video
+        var videoContainer = document.createElement('div');
+        videoContainer.id = 'video-solidaridad-siempre';
+        videoContainer.style.cssText = 'margin-top: 20px; margin-bottom: 20px; text-align: center;';
+
+        var H = '';
+        
+        // Armamos el marco dorado con el video adentro
+        H += '<div style="border: 3px solid #c9a243; border-radius: 8px; padding: 4px; background: #fff; max-width: 400px; margin: 0 auto; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">';
+        
+        // El reproductor de YouTube para Shorts (mantiene la proporción vertical)
+        H += '<div style="position: relative; padding-bottom: 177.77%; height: 0; overflow: hidden; border-radius: 4px;">';
+        H += '<iframe src="https://www.youtube.com/embed/4KRJeMNlgd8" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" frameborder="0" allowfullscreen></iframe>';
+        H += '</div>';
+        
+        H += '</div>';
+
+        videoContainer.innerHTML = H;
+
+        // --- LÓGICA PARA INSERTARLO AL FINAL DE LA NOTA DE SOLIDARIDAD ---
+        var todasLasTarjetas = infoAlb.querySelectorAll('div');
+        var tarjetaSolidaridad = null;
+
+        // Buscamos la tarjeta por el texto de su título
+        for (var i = 0; i < todasLasTarjetas.length; i++) {
+            if (todasLasTarjetas[i].innerText.includes('Compromiso de Siempre: Solidaridad y Trabajo en Comunidad')) {
+                tarjetaSolidaridad = todasLasTarjetas[i];
+                break; 
+            }
+        }
+
+        // Si la encontramos, lo metemos justo al final de esa tarjeta
+        if (tarjetaSolidaridad) {
+            tarjetaSolidaridad.appendChild(videoContainer);
+        } else {
+            // Si no la encuentra, lo pone al principio de todo (por si acaso)
+            infoAlb.insertAdjacentElement('afterbegin', videoContainer);
+        }
+        
+        clearInterval(timer);
+    }, 500);
+})();
+  </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
