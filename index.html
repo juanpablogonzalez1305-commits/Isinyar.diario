@@ -25075,7 +25075,59 @@ H += '</div></div>';
     }, 500);
 })();
 </script>
+<script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var infoAlb = document.getElementById('info-albarracin');
+        if(!infoAlb) {
+            if(intentos > 40) clearInterval(timer);
+            return;
+        }
+        
+        if(document.getElementById('video-liga-mision')) { clearInterval(timer); return; }
 
+        var videoContainer = document.createElement('div');
+        videoContainer.id = 'video-liga-mision';
+        videoContainer.style.cssText = 'margin-top: 20px; margin-bottom: 20px; display: flex; justify-content: center;';
+
+        var H = '';
+        
+        // Marco dorado con proporción vertical 9:16
+        H += '<div style="border: 3px solid #c9a243; border-radius: 8px; padding: 4px; background: #fff; max-width: 350px; width: 100%; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">';
+        
+        // Reproductor de YouTube en formato vertical
+        H += '<div style="position: relative; padding-bottom: 177.78%; height: 0; overflow: hidden; border-radius: 4px;">';
+        H += '<iframe src="https://www.youtube.com/embed/gPOQbrb5VIk" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" frameborder="0" allowfullscreen></iframe>';
+        H += '</div>';
+        
+        H += '</div>';
+
+        videoContainer.innerHTML = H;
+
+        // Buscar la nota exacta para insertar el video
+        var todasLasTarjetas = infoAlb.querySelectorAll('div');
+        var tarjetaLiga = null;
+
+        for (var i = 0; i < todasLasTarjetas.length; i++) {
+            if (todasLasTarjetas[i].innerText.includes('Una misión de amor y esperanza')) {
+                tarjetaLiga = todasLasTarjetas[i];
+                break; 
+            }
+        }
+
+        if (tarjetaLiga) {
+            tarjetaLiga.appendChild(videoContainer);
+        } else {
+            infoAlb.insertAdjacentElement('afterbegin', videoContainer);
+        }
+        
+        clearInterval(timer);
+    }, 500);
+})();
+  </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
