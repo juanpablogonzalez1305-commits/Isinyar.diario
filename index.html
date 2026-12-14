@@ -25287,6 +25287,157 @@ H += '</div></div>';
     }, 500);
 })();
   </script>
+  <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var sec = document.getElementById('noticias');
+        if(!sec) return;
+        
+        if(document.getElementById('nota-alerta-amarilla-14')) { clearInterval(timer); return; }
+
+        var d = document.createElement('details');
+        d.className = 'pieza lectura-limpia';
+        d.id = 'nota-alerta-amarilla-14';
+        
+        // Prioridad para que quede primera
+        d.setAttribute('data-prioridad', '202612141'); 
+
+        var H = '';
+        
+        H += '<summary class="rel" style="border-bottom: 2px solid #c9a243; padding-bottom: 10px;">14 de Diciembre · Alerta amarilla por tormentas en Tucumán: cómo sigue el tiempo en Lules</summary>';
+        H += '<div class="cuerpo-in">';
+        
+        H += '<p class="meta">14 de Diciembre de 2026 · Clima · Lules</p>';
+        
+        H += '<p><strong>El inicio de esta semana llega marcado por la inestabilidad climática en toda la provincia.</strong> El Servicio Meteorológico Nacional (SMN) ratificó el alerta amarilla por tormentas fuertes para este lunes 14 de diciembre, un fenómeno que incluye precipitaciones persistentes, ocasional caída de granizo y ráfagas de viento que podrían superar los 70 km/h.</p>';
+        
+        // FOTO 1
+        H += '<img class="marco" src="img/rayos.avif" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Alerta por tormentas en Tucumán">';
+        
+        H += '<p>En Lules y sus alrededores, la jornada se presentará mayormente nublada, húmeda y con un marcado descenso de la temperatura en comparación con los días previos: la máxima estimada rondará entre los 24 °C y 26 °C.</p>';
+        
+        H += '<p><strong>El impacto del temporal en la provincia</strong></p>';
+        
+        H += '<p>Las condiciones adversas comenzaron a sentirse con fuerza desde la tarde del domingo, golpeando principalmente al sur tucumano. En localidades como Concepción, La Cocha y Tafí del Valle se reportaron caída de árboles, postes del tendido eléctrico y anegamientos temporarios.</p>';
+        
+        // FOTO 2
+        H += '<img class="marco" src="img/tormenta.jpeg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Daños por el temporal">';
+        
+        H += '<p>En ese contexto, se produjo una tragedia en La Cocha, donde un joven de 18 años perdió la vida tras ser alcanzado por un rayo mientras se refugiaba debajo de un árbol en una cancha de fútbol, un hecho que reaviva el llamado de las autoridades a extremar los cuidados ante la actividad eléctrica.</p>';
+        
+        H += '<p><strong>Recomendaciones para los vecinos de Lules</strong></p>';
+        
+        H += '<p>Ante la continuidad del alerta durante las próximas horas, se sugiere a la comunidad luleña tener en cuenta las siguientes medidas preventivas:</p>';
+        
+        H += '<ul style="margin-bottom: 15px; padding-left: 20px; font-size: 1rem; line-height: 1.6;">';
+        H += '<li>Evitar refugiarse bajo árboles o postes de luz durante las descargas eléctricas.</li>';
+        H += '<li>No sacar la basura ni dejar objetos sueltos en balcones o patios que puedan obstruir desagües o volarse con el viento.</li>';
+        H += '<li>Circular con máxima precaución por la Ruta Provincial 301 y los accesos a la ciudad debido a la calzada resbaladiza y la posible reducción de visibilidad.</li>';
+        H += '<li>Mantenerse alejado de zonas ribereñas o sectores propensos a acumular agua ante chaparrones intensos en cortos períodos de tiempo.</li>';
+        H += '</ul>';
+        
+        H += '<p style="background: #fdf9ef; border: 1px solid #c9a243; padding: 15px; border-radius: 8px; margin-top: 20px;"><strong>¿Cómo está tu barrio?</strong> Si registraste acumulación de agua, ramas caídas o inconvenientes con el servicio eléctrico en algún sector de Lules, envianos tu reporte o foto a través de nuestras redes sociales (Descubrir Lules) para mantener informada a toda la comunidad.</p>';
+        
+        H += '<p style="font-size: 12px; color: #6b5a33; text-align: right; margin-top: 15px; font-style: italic;">Descubrir Lules | Información y servicio.</p>';
+        
+        H += '<button type="button" class="btn-voz-alerta" style="display:block; width:100%; background:#fdf9ef; color:#171310; border: 1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.15);">🔊 Escuchar en voz alta</button>';
+        
+        H += '</div>';
+
+        d.innerHTML = H;
+        
+        // Insertar primero en noticias
+        var primera = sec.querySelector('details.pieza');
+        if (primera) {
+            primera.parentNode.insertBefore(d, primera);
+        } else {
+            sec.appendChild(d);
+        }
+
+        // Asegurar que el título quede arriba
+        var pOver = sec.querySelector('p.over');
+        var h2Tit = sec.querySelector('h2.tit');
+        if (pOver && h2Tit) {
+            sec.prepend(h2Tit);
+            sec.prepend(pOver);
+        }
+
+        // Lógica de audio
+        setTimeout(function(){
+            var b = d.querySelector('.btn-voz-alerta');
+            if(!b) return;
+            
+            b.addEventListener('click', function(){
+                var s = window.speechSynthesis;
+                if(!s) return;
+                
+                if(window._alertaLeyendo){
+                    s.cancel();
+                    window._alertaLeyendo = false;
+                    b.innerHTML = '🔊 Escuchar en voz alta';
+                    return;
+                }
+
+                var cue = d.querySelector('.cuerpo-in');
+                var bloques = [];
+                cue.querySelectorAll('p, li').forEach(function(el){
+                    var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                    if(!t) return;
+                    bloques.push({txt: t, pausa: 300});
+                });
+
+                if(!bloques.length) return;
+                
+                window._alertaLeyendo = true;
+                b.innerHTML = '⏸️ Pausar lectura';
+                s.cancel();
+                
+                var idx = 0;
+                function hablar(){
+                    if(!window._alertaLeyendo) return;
+                    if(idx >= bloques.length){
+                        window._alertaLeyendo = false;
+                        b.innerHTML = '🔊 Escuchar en voz alta';
+                        return;
+                    }
+                    
+                    var item = bloques[idx];
+                    var u = new SpeechSynthesisUtterance(item.txt);
+                    
+                    var voces = s.getVoices();
+                    var vozLatina = null;
+                    for (var i = 0; i < voces.length; i++) {
+                        if (voces[i].lang.includes('es-AR') || voces[i].lang.includes('es-MX') || voces[i].lang.includes('es-US')) {
+                            vozLatina = voces[i]; break;
+                        }
+                    }
+                    if (!vozLatina) {
+                        for (var j = 0; j < voces.length; j++) {
+                            if (voces[j].lang.includes('es') && !voces[j].lang.includes('es-ES')) {
+                                vozLatina = voces[j]; break;
+                            }
+                        }
+                    }
+                    
+                    u.lang = 'es-AR';
+                    if (vozLatina) { u.voice = vozLatina; }
+                    u.rate = .92;
+                    
+                    u.onend = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    u.onerror = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    s.speak(u);
+                }
+                setTimeout(function(){ s.resume(); hablar(); }, 300);
+            });
+        }, 500);
+
+        clearInterval(timer);
+    }, 500);
+})();
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
