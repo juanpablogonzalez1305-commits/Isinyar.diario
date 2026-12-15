@@ -25730,6 +25730,41 @@ H += '</div></div>';
     setInterval(cargar, 300000);
 })();
 </script>
+ <style>
+    summary.btn-oscuro {
+        background: #15110d !important;
+        border: 2px solid #c9a243 !important;
+        color: #ffd87a !important;
+        text-shadow: none !important;
+        box-shadow: 0 4px 0 #4a2c11, 0 8px 15px rgba(0,0,0,0.6) !important;
+    }
+    summary.btn-oscuro .chev {
+        color: #c9a243 !important;
+    }
+    summary.btn-oscuro:active {
+        transform: translateY(4px);
+        box-shadow: 0 1px 0 #4a2c11, 0 4px 8px rgba(0,0,0,0.6) !important;
+    }
+    details[open] > summary.btn-oscuro {
+        box-shadow: 0 1px 0 #4a2c11, 0 4px 8px rgba(0,0,0,0.6) !important;
+    }
+</style>
+<script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        var resumenes = document.querySelectorAll('details.pieza > summary');
+        for(var i = 0; i < resumenes.length; i++){
+            var t = resumenes[i].textContent;
+            if(t.indexOf('Pronóstico del tiempo') > -1 || t.indexOf('Farmacias de turno') > -1 || t.indexOf('Comercios adheridos') > -1){
+                resumenes[i].classList.add('btn-oscuro');
+            }
+        }
+        if(intentos > 60) clearInterval(timer);
+    }, 500);
+})();
+</script> 
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
