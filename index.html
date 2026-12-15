@@ -25631,6 +25631,105 @@ H += '</div></div>';
     }, 500);
 })();
   </script>
+  <script>
+(function(){
+    if(document.getElementById('btn-dolar')) return;
+
+    var st = document.createElement('style');
+    st.textContent =
+        '#btn-dolar{position:fixed;right:14px;bottom:84px;z-index:99998;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 12px;border-radius:14px;background:#15110d;color:#e8c26a;border:2px solid #c9a243;box-shadow:0 3px 0 #4a2c11,0 6px 12px rgba(0,0,0,.55);font-family:Arial,sans-serif;cursor:pointer;line-height:1.1;}' +
+        '#btn-dolar .d-t{font-size:9px;letter-spacing:.14em;font-weight:800;color:#c9a243;}' +
+        '#btn-dolar .d-v{font-size:15px;font-weight:900;color:#fff;}' +
+        '#panel-dolar{position:fixed;right:14px;bottom:136px;z-index:99998;width:240px;max-height:70vh;overflow-y:auto;display:none;background:#fdf9ef;color:#171310;border:3px solid #c9a243;border-radius:10px;padding:10px 12px;box-shadow:0 8px 18px rgba(0,0,0,.5);font-family:Arial,sans-serif;font-size:13px;}' +
+        '#panel-dolar .d-h{font-weight:900;font-size:13px;text-align:center;margin-bottom:6px;color:#8a6a35;letter-spacing:.06em;}' +
+        '#panel-dolar table{width:100%;border-collapse:collapse;}' +
+        '#panel-dolar td,#panel-dolar th{padding:3px 2px;text-align:right;border-bottom:1px solid #e6d9b5;}' +
+        '#panel-dolar td:first-child,#panel-dolar th:first-child{text-align:left;font-weight:700;}' +
+        '#panel-dolar th{font-size:10px;color:#6b5a33;}' +
+        '#panel-dolar .d-f{font-size:10px;color:#6b5a33;font-style:italic;text-align:center;margin-top:6px;}';
+    document.head.appendChild(st);
+
+    var btn = document.createElement('div');
+    btn.id = 'btn-dolar';
+    btn.innerHTML = '<span class="d-t">DÓLAR BLUE</span><span class="d-v">$ ...</span>';
+    document.body.appendChild(btn);
+
+    var panel = document.createElement('div');
+    panel.id = 'panel-dolar';
+    panel.innerHTML = '<div class="d-h">COTIZACIÓN DEL DÓLAR</div><div id="dolar-tabla">Cargando...</div>';
+    document.body.appendChild(panel);
+
+    btn.addEventListener('click', function(){
+        panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
+        cargar();
+    });
+
+    function f(n){
+        if(n === null || n === undefined || isNaN(n)) return '-';
+        return '$ ' + Number(n).toLocaleString('es-AR', {maximumFractionDigits: 0});
+    }
+
+    function pintar(datos, fecha, fuente){
+        var orden = [['oficial','Oficial'],['blue','Blue'],['tarjeta','Tarjeta'],['mep','MEP'],['ccl','CCL'],['mayorista','Mayorista'],['cripto','Cripto']];
+        var t = '<table><tr><th></th><th>Compra</th><th>Venta</th></tr>';
+        orden.forEach(function(o){
+            var x = datos[o[0]];
+            if(x) t += '<tr><td>' + o[1] + '</td><td>' + f(x.c) + '</td><td>' + f(x.v) + '</td></tr>';
+        });
+        t += '</table>';
+        var hora = '';
+        try {
+            var dt = new Date(fecha);
+            if(!isNaN(dt.getTime())) hora = 'Actualizado ' + dt.toLocaleString('es-AR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) + ' · ';
+        } catch(e) {}
+        t += '<div class="d-f">' + hora + 'Datos: ' + fuente + '</div>';
+        document.getElementById('dolar-tabla').innerHTML = t;
+        if(datos.blue) btn.querySelector('.d-v').textContent = f(datos.blue.v);
+    }
+
+    function desdeDolarApi(){
+        return fetch('https://dolarapi.com/v1/dolares').then(function(r){
+            if(!r.ok) throw new Error('dolarapi');
+            return r.json();
+        }).then(function(arr){
+            var m = {oficial:'oficial', blue:'blue', bolsa:'mep', contadoconliqui:'ccl', tarjeta:'tarjeta', mayorista:'mayorista', cripto:'cripto'};
+            var datos = {};
+            var fecha = '';
+            arr.forEach(function(x){
+                if(m[x.casa]) {
+                    datos[m[x.casa]] = {c: x.compra, v: x.venta};
+                    if(x.fechaActualizacion && x.fechaActualizacion > fecha) fecha = x.fechaActualizacion;
+                }
+            });
+            if(!datos.blue && !datos.oficial) throw new Error('vacio');
+            pintar(datos, fecha, 'DolarApi.com');
+        });
+    }
+
+    function desdeBluelytics(){
+        return fetch('https://api.bluelytics.com.ar/v2/latest').then(function(r){
+            if(!r.ok) throw new Error('bluelytics');
+            return r.json();
+        }).then(function(j){
+            var datos = {};
+            if(j.oficial) datos.oficial = {c: j.oficial.value_buy, v: j.oficial.value_sell};
+            if(j.blue) datos.blue = {c: j.blue.value_buy, v: j.blue.value_sell};
+            pintar(datos, j.last_update, 'Bluelytics');
+        });
+    }
+
+    function cargar(){
+        desdeDolarApi().catch(function(){
+            return desdeBluelytics();
+        }).catch(function(){
+            document.getElementById('dolar-tabla').textContent = 'Cotización no disponible en este momento.';
+        });
+    }
+
+    cargar();
+    setInterval(cargar, 300000);
+})();
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
