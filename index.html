@@ -25438,6 +25438,61 @@ H += '</div></div>';
     }, 500);
 })();
 </script>
+  <script>
+(function(){
+    var intentos = 0;
+    var d = null;
+    var timer = setInterval(function(){
+        intentos++;
+        var panel = document.getElementById('his-hemero');
+        var tano = document.getElementById('nota-tano-tripolone');
+        if(!panel || !tano) { if(intentos > 40) clearInterval(timer); return; }
+
+        if(!d){
+            if(document.getElementById('nota-deportistas-lules')) { clearInterval(timer); return; }
+
+            d = document.createElement('details');
+            d.className = 'pieza';
+            d.id = 'nota-deportistas-lules';
+
+            var H = '';
+            H += '<summary class="rel deep">Deportistas de Lules que merecen ser recordados<span class="chev">▼</span></summary>';
+            H += '<div class="cuerpo-in">';
+            H += '<p class="meta">Archivo Hemeroteca · Historia, cultura y memoria</p>';
+            H += '<p><strong>Lules tiene una historia deportiva que merece ser recordada. A lo largo del tiempo, hombres y mujeres de nuestro pueblo se destacaron en distintas disciplinas, llevando el nombre de nuestra ciudad mucho más allá de sus fronteras.</strong></p>';
+            H += '<p>En el boxeo, uno de los grandes protagonistas fue José Manzano, campeón tucumano de peso pesado. Muy querido por su simpatía y reconocido por su trayectoria, llegó a protagonizar un recordado combate en el mítico Luna Park de Buenos Aires, frente al boxeador Schiavonno.</p>';
+            H += '<p>También se destacó José Madozzo, quien alcanzó el título de campeón panamericano en la categoría mínima, llevando a Lules a lo más alto del boxeo continental.</p>';
+            H += '<p>En atletismo, Máximo Guerra dejó una huella extraordinaria. Durante los primeros años de la década del cincuenta se destacó en pruebas de velocidad y resistencia. Su rendimiento lo llevó a integrar la representación argentina en los primeros Juegos Panamericanos, disputados en Buenos Aires en 1951, donde obtuvo una medalla de plata como integrante de la posta cuatro por cuatrocientos metros.</p>';
+            H += '<p>Su nombre quedó además ligado a récords tucumanos que permanecieron vigentes durante décadas.</p>';
+            H += '<p>Y si hablamos de ciclismo, Lules guarda una tradición que comenzó hace casi un siglo. Entre sus pioneros se recuerdan Domingo Yamicelli, Valentín Guillermo López y el Colorado Santana. También sobresalió Segundo Antonio Carrizo, campeón tucumano de resistencia en dos años consecutivos.</p>';
+            H += '<p>Después llegó una extensa generación de ciclistas que dejó su marca en las pistas de la provincia: Bulfrano, Sanagua, Gregorio Villalobo, los hermanos Prado, el Negro Palacios, Lara, Villagra, Olivares, Saire, los Toledo, Fernando Masud y tantos otros.</p>';
+            H += '<p>Cada nombre representa esfuerzo, sacrificio y pasión por el deporte.</p>';
+            H += '<p>Hoy, desde Descubrir Lules, recuperamos estas historias para que las nuevas generaciones conozcan a quienes hicieron grande la memoria deportiva de nuestro pueblo.</p>';
+            H += '<p><strong>Porque Lules también tiene campeones. Y sus hazañas merecen permanecer en la historia.</strong></p>';
+            H += '<p style="font-size:12px; color:#6b5a33; text-align:right; font-style:italic;">Descubrir Lules. Historia, cultura y memoria.</p>';
+            H += '<div style="max-width:320px; margin:20px auto; border:4px double #c9a243; border-radius:10px; padding:5px; background:#fff;"><iframe src="https://www.youtube.com/embed/Ig5qzOyoq-4" title="Deportistas de Lules que merecen ser recordados" style="width:100%; aspect-ratio:9/16; border:0; border-radius:6px; display:block;" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+            H += '<button type="button" class="btn-voz-deportistas" style="display:block; width:100%; background:#fdf9ef; color:#171310; border:1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer;">🔊 Escuchar en voz alta</button>';
+            H += '</div>';
+            d.innerHTML = H;
+
+            d.querySelector('.btn-voz-deportistas').addEventListener('click', function(){
+                var s = window.speechSynthesis;
+                if(!s) return;
+                if(s.speaking) { s.cancel(); return; }
+                d.querySelectorAll('.cuerpo-in p').forEach(function(p){
+                    var u = new SpeechSynthesisUtterance(p.textContent);
+                    u.lang = 'es-AR';
+                    u.rate = .92;
+                    s.speak(u);
+                });
+            });
+        }
+
+        if(tano.nextElementSibling !== d) tano.insertAdjacentElement('afterend', d);
+        if(intentos > 40) clearInterval(timer);
+    }, 500);
+})();
+  </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
