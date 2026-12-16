@@ -25765,7 +25765,134 @@ H += '</div></div>';
     }, 500);
 })();
 </script> 
+<script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var infoAlb = document.getElementById('info-albarracin');
+        if(!infoAlb) {
+            if(intentos > 40) clearInterval(timer);
+            return;
+        }
+        
+        if(document.getElementById('nota-colectivo-solidario')) { clearInterval(timer); return; }
 
+        var nuevaNota = document.createElement('div');
+        nuevaNota.id = 'nota-colectivo-solidario';
+        nuevaNota.style.cssText = 'border: 2px solid #c9a243; border-radius: 8px; padding: 15px; margin-bottom: 20px; background: #fffdf8;';
+
+        var H = '';
+        
+        H += '<h4 style="font-family: Fraunces, serif; color: #171310; font-size: 1.15rem; margin: 0 0 15px 0; font-weight: 900; text-align: center;">El sueño hecho realidad: La Liga ya tiene su Colectivo Solidario</h4>';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6; font-style: italic; text-align: center; color: #8a6a35;">"Toda siembra tiene su cosecha, todo esfuerzo su recompensa y los sueños pueden hacerse realidad".</p>';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">Y este colectivo es el fiel reflejo de ello. Hoy deja de ser un anhelo, un deseo o un sueño, para convertirse en una hermosa realidad que nuestro Profe, nuestro amigo, nuestro Concejal Miguel Albarracín comparte con su gente y su grupo.</p>';
+        
+        H += '<img class="marco" src="img/colectivo1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Colectivo Solidario de la Liga">';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">Después de un arduo y largo trabajo cargado de mucho esfuerzo, la Liga de Personajes Animados Solidarios ya cuenta con su colectivo. Un fruto que se comparte con quienes estuvieron y están al lado, colaborando y siendo aporte para tan lindo resultado.</p>';
+        
+        H += '<img class="marco" src="img/colectivo2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="El colectivo de la Liga">';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>El colectivo de la Liga, el colectivo SOLIDARIO</strong>, visitará los lugares menos imaginados para llevar alegría, paz, amor y una tonelada de energía positiva. Irá cargado de gente, familia y amigos que quieren sumar, hacer y contagiar, donde seguro se vivirán historias que quedarán grabadas en el corazón, como las que ya venimos escribiendo.</p>';
+        
+        H += '<img class="marco" src="img/colectivo3.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="El colectivo solidario en las calles">';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>Todo gracias a su esfuerzo, Profesor Miguel Albarracín</strong>, a su dedicación y amor por el grupo y por las ganas de ayudar. Su grupo está aquí y seguirán al pie del cañón para apoyarlo en sus sueños y compartir juntos la alegría de haberlos concretado.</p>';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6; background: #fdf9ef; border: 1px solid #c9a243; padding: 10px; border-radius: 6px;"><strong>Agradecimiento especial</strong> a nuestros compañeros y colaboradores de lujo, fundamentales en estos días: el señor Tito Córdoba, Sergio Berrondo, Exequiel Laparra, Fernando Milla, Héctor Galván y Ariel Iramain, y a todas aquellas personas que se sumaron a apoyar desinteresadamente.</p>';
+        
+        H += '<p style="margin-bottom: 15px; font-size: 1rem; line-height: 1.6; text-align: center; font-weight: bold; color: #8a6a35;">¡Uno de miles, vamos por más!</p>';
+
+        nuevaNota.innerHTML = H;
+
+        // Insertar DEBAJO de la nota "Una misión de amor y esperanza"
+        var todasLasTarjetas = infoAlb.querySelectorAll('div');
+        var tarjetaAnterior = null;
+
+        for (var i = 0; i < todasLasTarjetas.length; i++) {
+            if (todasLasTarjetas[i].innerText.includes('Una misión de amor y esperanza')) {
+                tarjetaAnterior = todasLasTarjetas[i];
+                break; 
+            }
+        }
+
+        if (tarjetaAnterior && tarjetaAnterior.parentNode) {
+            tarjetaAnterior.insertAdjacentElement('afterend', nuevaNota);
+        } else {
+            var btnAudio = infoAlb.querySelector('.btn-escuchar');
+            if (btnAudio) {
+                infoAlb.insertBefore(nuevaNota, btnAudio);
+            } else {
+                infoAlb.appendChild(nuevaNota);
+            }
+        }
+        
+        clearInterval(timer);
+    }, 500);
+})();
+  </script>
+  <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var infoAlb = document.getElementById('info-albarracin');
+        if(!infoAlb) {
+            if(intentos > 40) clearInterval(timer);
+            return;
+        }
+        
+        if(document.getElementById('nota-mes-cultural-libros')) { clearInterval(timer); return; }
+
+        var nuevaNota = document.createElement('div');
+        nuevaNota.id = 'nota-mes-cultural-libros';
+        nuevaNota.style.cssText = 'border: 2px solid #c9a243; border-radius: 8px; padding: 15px; margin-bottom: 20px; background: #fffdf8;';
+
+        var H = '';
+        
+        H += '<h4 style="font-family: Fraunces, serif; color: #171310; font-size: 1.15rem; margin: 0 0 15px 0; font-weight: 900; text-align: center;">El Mes Cultural de la Liga: Los libros que regalan sonrisas</h4>';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;"><strong>Las imágenes hablan por sí solas.</strong> El mundo de los libros es un laberinto maravilloso, y el Concejal Miguel Albarracín lo sabe. Por eso, en el Mes Cultural de la Liga, los regala a todos los chicos que participan.</p>';
+        
+        H += '<img class="marco" src="img/libros.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Entrega de libros en el Mes Cultural">';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">La propuesta es simple y hermosa: solo tenés que enviar tu video al WhatsApp de la radio leyendo un texto, y ya ganaste tu libro. Una iniciativa que combina la creatividad, la lectura y la alegría de recibir un regalo especial.</p>';
+        
+        H += '<p style="margin-bottom: 15px; font-size: 1rem; line-height: 1.6; text-align: center; font-weight: bold; color: #8a6a35;">Muchas felicidades a nuestro gran amigo, un placer conocerte. 🥰🥰</p>';
+
+        nuevaNota.innerHTML = H;
+
+        // Insertar ARRIBA de la nota de la Reina de los Estudiantes (2017)
+        var todasLasTarjetas = infoAlb.querySelectorAll('div');
+        var tarjetaReina = null;
+
+        for (var i = 0; i < todasLasTarjetas.length; i++) {
+            if (todasLasTarjetas[i].innerText.includes('Reina de los Estudiantes')) {
+                tarjetaReina = todasLasTarjetas[i];
+                break; 
+            }
+        }
+
+        if (tarjetaReina && tarjetaReina.parentNode) {
+            tarjetaReina.insertAdjacentElement('beforebegin', nuevaNota);
+        } else {
+            var btnAudio = infoAlb.querySelector('.btn-escuchar');
+            if (btnAudio) {
+                infoAlb.insertBefore(nuevaNota, btnAudio);
+            } else {
+                infoAlb.appendChild(nuevaNota);
+            }
+        }
+        
+        clearInterval(timer);
+    }, 500);
+})();
+  </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
