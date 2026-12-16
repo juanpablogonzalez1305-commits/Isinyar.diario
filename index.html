@@ -25905,7 +25905,9 @@ H += '</div></div>';
             return;
         }
         
-        if(document.getElementById('nota-egresados-escuela-130')) { clearInterval(timer); return; }
+        // Si ya existe, lo borramos para evitar duplicados
+        var notaVieja = document.getElementById('nota-egresados-escuela-130');
+        if(notaVieja) notaVieja.remove();
 
         var nuevaNota = document.createElement('div');
         nuevaNota.id = 'nota-egresados-escuela-130';
@@ -25931,26 +25933,34 @@ H += '</div></div>';
 
         nuevaNota.innerHTML = H;
 
-        // BUSCADOR A PRUEBA DE FALLOS
+        // --- BÚSQUEDA DE LA NOTA DEL BARRIO PILAR ---
         var todasLasTarjetas = infoAlb.querySelectorAll('div');
-        var tarjetaNino = null;
+        var tarjetaPilar = null;
 
         for (var i = 0; i < todasLasTarjetas.length; i++) {
-            // Buscamos por el título exacto que pusimos en la nota del Día del Niño Virtual
-            if (todasLasTarjetas[i].innerText.includes('El Día del Niño "Virtual"')) {
-                tarjetaNino = todasLasTarjetas[i];
+            // Buscamos la tarjeta que contenga "Empatía y compromiso" o "Barrio Pilar"
+            if (todasLasTarjetas[i].innerText.includes('Empatía y compromiso')) {
+                tarjetaPilar = todasLasTarjetas[i];
                 break; 
             }
         }
 
-        if (tarjetaNino && tarjetaNino.parentNode) {
-            tarjetaNino.insertAdjacentElement('beforebegin', nuevaNota);
+        // Insertamos justo ANTES de esa tarjeta (que es lo mismo que después de "Menos ruidos, más luces")
+        if (tarjetaPilar && tarjetaPilar.parentNode) {
+            tarjetaPilar.insertAdjacentElement('beforebegin', nuevaNota);
         } else {
-            // Si no la encuentra, lo ponemos al final antes del botón de audio
-            var btnAudio = infoAlb.querySelector('.btn-escuchar');
-            if (btnAudio) {
-                infoAlb.insertBefore(nuevaNota, btnAudio);
+            // Si no encuentra la del Barrio Pilar, busca la de "Menos ruidos" y la pone después
+            var tarjetaRuidos = null;
+            for (var j = 0; j < todasLasTarjetas.length; j++) {
+                if (todasLasTarjetas[j].innerText.includes('Menos ruidos')) {
+                    tarjetaRuidos = todasLasTarjetas[j];
+                    break; 
+                }
+            }
+            if (tarjetaRuidos && tarjetaRuidos.parentNode) {
+                tarjetaRuidos.insertAdjacentElement('afterend', nuevaNota);
             } else {
+                // Último recurso: al final
                 infoAlb.appendChild(nuevaNota);
             }
         }
