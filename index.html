@@ -25969,6 +25969,138 @@ H += '</div></div>';
     }, 500);
 })();
 </script>
+  <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var sec = document.getElementById('noticias');
+        if(!sec) return;
+        
+        if(document.getElementById('nota-panorama-16-dic')) { clearInterval(timer); return; }
+
+        var d = document.createElement('details');
+        d.className = 'pieza lectura-limpia';
+        d.id = 'nota-panorama-16-dic';
+        
+        // Prioridad para que quede primera
+        d.setAttribute('data-prioridad', '202612161'); 
+
+        var H = '';
+        
+        H += '<summary class="rel" style="border-bottom: 2px solid #c9a243; padding-bottom: 10px;">16 de Diciembre · Panorama Informativo: Aguinaldo, inflación, clima y agenda navideña en Lules</summary>';
+        H += '<div class="cuerpo-in">';
+        
+        H += '<p class="meta">16 de Diciembre de 2026 · Panorama Informativo · Lules</p>';
+        
+        H += '<p><strong>A continuación, se detallan los principales ejes de actualidad, economía y servicios para San Isidro de Lules y la provincia:</strong></p>';
+        
+        H += '<p><strong>• Inició el pago del aguinaldo para los estatales tucumanos:</strong> Comenzó hoy el cronograma de pago correspondiente a la segunda cuota del Sueldo Anual Complementario (SAC) para los trabajadores de la administración pública provincial. En esta primera jornada perciben sus haberes los agentes del Sistema Provincial de Salud (SIPROSA), Instituto Provincial de Vivienda y Desarrollo Urbano (IPV), Sociedad Aguas del Tucumán (SAT), ERSEPT, Estación Experimental Agroindustrial Obispo Colombres (EEAOC) e Instituto Provincial de Lucha contra el Alcoholismo (IPLA). El cronograma continuará mañana jueves con las áreas de Seguridad, Educación y Administración Central.</p>';
+        
+        H += '<p><strong>• Desaceleración de la inflación mensual en la provincia:</strong> De acuerdo con los últimos indicadores oficiales dados a conocer en la jornada de hoy, el índice de precios al consumidor en Tucumán registró un descenso y se ubicó en el 0,7 % mensual, marcando una baja significativa respecto al 2,1 % del período anterior. El comportamiento estuvo impulsado principalmente por la estabilidad en el rubro de alimentos y bebidas, que compensó las actualizaciones registradas en servicios y tarifas.</p>';
+        
+        H += '<p><strong>• Condiciones climáticas estables y ascenso de temperatura:</strong> Tras las precipitaciones registradas en las últimas jornadas, el Servicio Meteorológico Nacional (SMN) anticipa un miércoles con tiempo bueno y estable para San Isidro de Lules y toda el área metropolitana. Se prevé cielo algo a parcialmente nublado, sin probabilidad de lluvias y con registros térmicos que oscilarán entre los 18 °C de mínima y los 30 °C de máxima.</p>';
+        
+        H += '<p><strong>• Agenda navideña y actividades para las familias en Lules:</strong> La comunidad de San Isidro de Lules mantiene en marcha su cronograma especial de actividades con motivo de las fiestas de fin de año. Las propuestas abiertas a toda la comunidad incluyen los espacios de recepción de cartas y fotografías con Papá Noel, el tradicional desfile navideño por las calles de la ciudad y la puesta en escena del pesebre viviente.</p>';
+        
+        H += '<p style="font-size: 12px; color: #6b5a33; text-align: right; margin-top: 15px; font-style: italic;">Descubrir Lules | Panorama Informativo.</p>';
+        
+        H += '<button type="button" class="btn-voz-panorama16" style="display:block; width:100%; background:#fdf9ef; color:#171310; border: 1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.15);">🔊 Escuchar en voz alta</button>';
+        
+        H += '</div>';
+
+        d.innerHTML = H;
+        
+        // Insertar primero en noticias
+        var primera = sec.querySelector('details.pieza');
+        if (primera) {
+            primera.parentNode.insertBefore(d, primera);
+        } else {
+            sec.appendChild(d);
+        }
+
+        // Asegurar que el título quede arriba
+        var pOver = sec.querySelector('p.over');
+        var h2Tit = sec.querySelector('h2.tit');
+        if (pOver && h2Tit) {
+            sec.prepend(h2Tit);
+            sec.prepend(pOver);
+        }
+
+        // Lógica de audio
+        setTimeout(function(){
+            var b = d.querySelector('.btn-voz-panorama16');
+            if(!b) return;
+            
+            b.addEventListener('click', function(){
+                var s = window.speechSynthesis;
+                if(!s) return;
+                
+                if(window._panorama16Leyendo){
+                    s.cancel();
+                    window._panorama16Leyendo = false;
+                    b.innerHTML = '🔊 Escuchar en voz alta';
+                    return;
+                }
+
+                var cue = d.querySelector('.cuerpo-in');
+                var bloques = [];
+                cue.querySelectorAll('p').forEach(function(el){
+                    var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                    if(!t) return;
+                    bloques.push({txt: t, pausa: 300});
+                });
+
+                if(!bloques.length) return;
+                
+                window._panorama16Leyendo = true;
+                b.innerHTML = '⏸️ Pausar lectura';
+                s.cancel();
+                
+                var idx = 0;
+                function hablar(){
+                    if(!window._panorama16Leyendo) return;
+                    if(idx >= bloques.length){
+                        window._panorama16Leyendo = false;
+                        b.innerHTML = '🔊 Escuchar en voz alta';
+                        return;
+                    }
+                    
+                    var item = bloques[idx];
+                    var u = new SpeechSynthesisUtterance(item.txt);
+                    
+                    var voces = s.getVoices();
+                    var vozLatina = null;
+                    for (var i = 0; i < voces.length; i++) {
+                        if (voces[i].lang.includes('es-AR') || voces[i].lang.includes('es-MX') || voces[i].lang.includes('es-US')) {
+                            vozLatina = voces[i]; break;
+                        }
+                    }
+                    if (!vozLatina) {
+                        for (var j = 0; j < voces.length; j++) {
+                            if (voces[j].lang.includes('es') && !voces[j].lang.includes('es-ES')) {
+                                vozLatina = voces[j]; break;
+                            }
+                        }
+                    }
+                    
+                    u.lang = 'es-AR';
+                    if (vozLatina) { u.voice = vozLatina; }
+                    u.rate = .92;
+                    
+                    u.onend = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    u.onerror = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    s.speak(u);
+                }
+                setTimeout(function(){ s.resume(); hablar(); }, 300);
+            });
+        }, 500);
+
+        clearInterval(timer);
+    }, 500);
+})();
+  </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
