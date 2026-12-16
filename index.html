@@ -25893,7 +25893,7 @@ H += '</div></div>';
     }, 500);
 })();
   </script>
-  <script>
+<script>
 (function(){
     var intentos = 0;
     var timer = setInterval(function(){
@@ -25920,7 +25920,8 @@ H += '</div></div>';
         H += '<img class="marco" src="img/escuela1.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Egresados Escuela N° 130">';
         
         H += '<img class="marco" src="img/escuela2.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Entrega de regalos a egresados">';
-            H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">Con humildes regalitos para todos, el equipo de trabajo quiso premiar el esfuerzo, la dedicación y la constancia de los estudiantes que culminaron esta etapa tan importante de sus vidas. Un gesto que demuestra que el acompañamiento va más allá de las aulas.</p>';
+        
+        H += '<p style="margin-bottom: 12px; font-size: 1rem; line-height: 1.6;">Con humildes regalitos para todos, el equipo de trabajo quiso premiar el esfuerzo, la dedicación y la constancia de los estudiantes que culminaron esta etapa tan importante de sus vidas. Un gesto que demuestra que el acompañamiento va más allá de las aulas.</p>';
         
         H += '<img class="marco" src="img/escuela3.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Reconocimiento a los egresados 2020">';
         
@@ -25930,12 +25931,13 @@ H += '</div></div>';
 
         nuevaNota.innerHTML = H;
 
-        // Insertar ARRIBA de la nota del Día del Niño Virtual (2020)
+        // BUSCADOR A PRUEBA DE FALLOS
         var todasLasTarjetas = infoAlb.querySelectorAll('div');
         var tarjetaNino = null;
 
         for (var i = 0; i < todasLasTarjetas.length; i++) {
-            if (todasLasTarjetas[i].innerText.includes('Día del Niño Virtual')) {
+            // Buscamos por el título exacto que pusimos en la nota del Día del Niño Virtual
+            if (todasLasTarjetas[i].innerText.includes('El Día del Niño "Virtual"')) {
                 tarjetaNino = todasLasTarjetas[i];
                 break; 
             }
@@ -25944,6 +25946,7 @@ H += '</div></div>';
         if (tarjetaNino && tarjetaNino.parentNode) {
             tarjetaNino.insertAdjacentElement('beforebegin', nuevaNota);
         } else {
+            // Si no la encuentra, lo ponemos al final antes del botón de audio
             var btnAudio = infoAlb.querySelector('.btn-escuchar');
             if (btnAudio) {
                 infoAlb.insertBefore(nuevaNota, btnAudio);
