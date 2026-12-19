@@ -26233,6 +26233,158 @@ H += '</div></div>';
     }, 500);
 })();
 </script>
+  <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var sec = document.getElementById('noticias');
+        if(!sec) return;
+        
+        if(document.getElementById('nota-covid-perijove')) { clearInterval(timer); return; }
+
+        var d = document.createElement('details');
+        d.className = 'pieza lectura-limpia';
+        d.id = 'nota-covid-perijove';
+        
+        // Prioridad para que quede primera
+        d.setAttribute('data-prioridad', '202612191'); 
+
+        var H = '';
+        
+        H += '<summary class="rel" style="border-bottom: 2px solid #c9a243; padding-bottom: 10px;">19 de Diciembre · Salud confirma circulación comunitaria de una nueva subvariante de COVID en Tucumán</summary>';
+        H += '<div class="cuerpo-in">';
+        
+        H += '<p class="meta">19 de Diciembre de 2026 · Salud · Tucumán</p>';
+        
+        H += '<p><strong>El Ministerio de Salud Pública de Tucumán confirmó la circulación comunitaria de una nueva subvariante del coronavirus en la provincia</strong> y dispuso reforzar los controles sobre el uso obligatorio de barbijo en todos los establecimientos sanitarios, tanto públicos como privados.</p>';
+        
+        // FOTO
+        H += '<img class="marco" src="img/coronavirus.jpg" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Nueva subvariante de coronavirus en Tucumán">';
+        
+        H += '<p>Durante una conferencia de prensa en Casa de Gobierno, el titular de la cartera sanitaria, doctor Luis Medina Ruiz, informó que el Instituto Malbrán identificó en muestras locales el linaje PJ.2.1 —derivado de la familia Ómicron y conocido informalmente como "Covid canadiense" o "Perijove"—. Según explicó el funcionario, si bien las autoridades infieren que esta cepa representa entre el 80 % y el 85 % de los contagios actuales en el territorio tucumano, la situación epidemiológica se mantiene estable y bajo control.</p>';
+        
+        H += '<p><strong>Situación epidemiológica y síntomas</strong></p>';
+        
+        H += '<p>Desde Salud llevaron tranquilidad a la población y aclararon que no se registra un brote ni un aumento significativo de casos que amerite una alerta epidemiológica. Actualmente, el sistema público monitorea una curva estable de entre 4 y 15 casos diarios, sin incremento de internaciones críticas y sin fallecimientos por COVID-19 en la provincia desde noviembre de 2023.</p>';
+        
+        H += '<p>Los especialistas detallaron que la variante PJ.2.1 presenta una mayor capacidad de transmisión, pero no provoca cuadros de mayor gravedad. Los síntomas habituales corresponden a un cuadro respiratorio leve que suele resolverse en dos o tres días, e incluyen:</p>';
+        
+        H += '<ul style="margin-bottom: 15px; padding-left: 20px; font-size: 1rem; line-height: 1.6;">';
+        H += '<li>Dolor intenso de garganta y ronquera.</li>';
+        H += '<li>Resfrío, catarro y tos.</li>';
+        H += '<li>Fatiga o cansancio.</li>';
+        H += '<li>Estado febril leve y eventuales molestias digestivas.</li>';
+        H += '</ul>';
+        
+        H += '<p><strong>Medidas preventivas en centros de salud</strong></p>';
+        
+        H += '<p>Con el objetivo de proteger a los pacientes más vulnerables y al equipo médico ante la proximidad de las fiestas de fin de año, el Ministerio intensificará la fiscalización de las normativas vigentes:</p>';
+        
+        H += '<ul style="margin-bottom: 15px; padding-left: 20px; font-size: 1rem; line-height: 1.6;">';
+        H += '<li><strong>Uso obligatorio de barbijo:</strong> Rige para profesionales de la salud, personal administrativo, pacientes y visitas dentro de hospitales, sanatorios y centros de atención primaria, con especial énfasis en salas de internación, terapias intensivas y unidades coronarias.</li>';
+        H += '<li><strong>Refuerzo de vacunación:</strong> Se recomienda completar los esquemas con dosis de refuerzo a mayores de 60 años, embarazadas, personas inmunodeprimidas o con enfermedades crónicas cuya última aplicación haya superado el año.</li>';
+        H += '<li><strong>Cuidados generales:</strong> Mantener la ventilación cruzada en ambientes cerrados, el lavado frecuente de manos y evitar el contacto estrecho ante la presencia de síntomas respiratorios.</li>';
+        H += '</ul>';
+        
+        H += '<p style="font-size: 12px; color: #6b5a33; text-align: right; margin-top: 15px; font-style: italic;">Descubrir Lules | Salud e información.</p>';
+        
+        H += '<button type="button" class="btn-voz-covid" style="display:block; width:100%; background:#fdf9ef; color:#171310; border: 1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.15);">🔊 Escuchar en voz alta</button>';
+        
+        H += '</div>';
+
+        d.innerHTML = H;
+        
+        // Insertar primero en noticias
+        var primera = sec.querySelector('details.pieza');
+        if (primera) {
+            primera.parentNode.insertBefore(d, primera);
+        } else {
+            sec.appendChild(d);
+        }
+
+        // Asegurar que el título quede arriba
+        var pOver = sec.querySelector('p.over');
+        var h2Tit = sec.querySelector('h2.tit');
+        if (pOver && h2Tit) {
+            sec.prepend(h2Tit);
+            sec.prepend(pOver);
+        }
+
+        // Lógica de audio
+        setTimeout(function(){
+            var b = d.querySelector('.btn-voz-covid');
+            if(!b) return;
+            
+            b.addEventListener('click', function(){
+                var s = window.speechSynthesis;
+                if(!s) return;
+                
+                if(window._covidLeyendo){
+                    s.cancel();
+                    window._covidLeyendo = false;
+                    b.innerHTML = '🔊 Escuchar en voz alta';
+                    return;
+                }
+
+                var cue = d.querySelector('.cuerpo-in');
+                var bloques = [];
+                cue.querySelectorAll('p, li').forEach(function(el){
+                    var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                    if(!t) return;
+                    bloques.push({txt: t, pausa: 300});
+                });
+
+                if(!bloques.length) return;
+                
+                window._covidLeyendo = true;
+                b.innerHTML = '⏸️ Pausar lectura';
+                s.cancel();
+                
+                var idx = 0;
+                function hablar(){
+                    if(!window._covidLeyendo) return;
+                    if(idx >= bloques.length){
+                        window._covidLeyendo = false;
+                        b.innerHTML = '🔊 Escuchar en voz alta';
+                        return;
+                    }
+                    
+                    var item = bloques[idx];
+                    var u = new SpeechSynthesisUtterance(item.txt);
+                    
+                    var voces = s.getVoices();
+                    var vozLatina = null;
+                    for (var i = 0; i < voces.length; i++) {
+                        if (voces[i].lang.includes('es-AR') || voces[i].lang.includes('es-MX') || voces[i].lang.includes('es-US')) {
+                            vozLatina = voces[i]; break;
+                        }
+                    }
+                    if (!vozLatina) {
+                        for (var j = 0; j < voces.length; j++) {
+                            if (voces[j].lang.includes('es') && !voces[j].lang.includes('es-ES')) {
+                                vozLatina = voces[j]; break;
+                            }
+                        }
+                    }
+                    
+                    u.lang = 'es-AR';
+                    if (vozLatina) { u.voice = vozLatina; }
+                    u.rate = .92;
+                    
+                    u.onend = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    u.onerror = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    s.speak(u);
+                }
+                setTimeout(function(){ s.resume(); hablar(); }, 300);
+            });
+        }, 500);
+
+        clearInterval(timer);
+    }, 500);
+})();
+  </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
