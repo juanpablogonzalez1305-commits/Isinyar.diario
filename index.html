@@ -20413,59 +20413,65 @@ document.addEventListener('click', function(e) {
 })();
 </script>
 <script>
-// CALENDARIO AUTOMÁTICO DE EFEMÉRIDES (Diciembre - Corregido)
+// CALENDARIO AUTOMÁTICO DE EFEMÉRIDES (20 al 30 de Diciembre - Corregido)
 var calendarioEfemerides = {
     "12-20": [
-        { titulo: "20 de Diciembre: Día del Emprendedor", texto: "Una jornada para reconocer el esfuerzo y la creatividad de quienes apuestan por sus propios proyectos." },
-        { titulo: "20 de Diciembre: Solsticio de Verano", texto: "En el hemisferio sur comienza el verano, el día más largo del año y el inicio de una nueva estación." },
-        { titulo: "20 de Diciembre: Nacimiento de Rodolfo Walsh (1927)", texto: "Nace el escritor, periodista y dramaturgo argentino, autor de 'Operación Masacre' y referente del periodismo de investigación." }
+        { titulo: "20 de Diciembre: Día Internacional de la Solidaridad Humana", texto: "Establecido por la ONU para promover la solidaridad como valor fundamental en las relaciones internacionales." },
+        { titulo: "20 de Diciembre: Fallecimiento de Ramón Carrillo (1956)", texto: "Se recuerda al primer ministro de Salud de la Argentina, pionero de la salud pública y el sanitarismo en el país." },
+        { titulo: "20 de Diciembre: Renuncia de Fernando de la Rúa (2001)", texto: "En medio de una grave crisis económica y social, el presidente Fernando de la Rúa renunció a su cargo, marcando un hito en la historia argentina reciente." }
     ],
     "12-21": [
-        { titulo: "21 de Diciembre: Día Internacional del Cortometraje", texto: "Se celebra el formato más breve del cine, reconocido por su capacidad de contar historias poderosas en poco tiempo." },
-        { titulo: "21 de Diciembre: Fallecimiento de Frida Kahlo (1954)", texto: "Se recuerda a la pintora mexicana, un ícono del arte y la cultura latinoamericana." },
-        { titulo: "21 de Diciembre: Nacimiento de Rodolfo Walsh (1927)", texto: "Nace el escritor, periodista y dramaturgo argentino, autor de 'Operación Masacre' y referente del periodismo de investigación." }
+        { titulo: "21 de Diciembre: Nacimiento de Leda Valladares (1919)", texto: "Nace en Tucumán la cantora, compositora e investigadora del folklore argentino, una figura fundamental en la recopilación de la música popular del norte." },
+        { titulo: "21 de Diciembre: Fallecimiento de Federico Moura (1988)", texto: "Muere el cantante y líder de la banda Virus, uno de los músicos más influyentes del rock argentino de los años 80." },
+        { titulo: "21 de Diciembre: Solsticio de Verano", texto: "En el hemisferio sur comienza el verano, el día más largo del año y el inicio de una nueva estación." }
     ],
     "12-22": [
-        { titulo: "22 de Diciembre: Día de la Música", texto: "Se celebra en homenaje a Santa Cecilia, patrona de los músicos. Una fecha para reivindicar el arte musical y su poder para unir a las comunidades." },
-        { titulo: "22 de Diciembre: Día de la Flor Nacional", texto: "En honor al Ceibo, declarado flor nacional argentina en 1942. Una jornada que resalta la belleza de nuestra flora autóctona." },
-        { titulo: "22 de Diciembre: Nacimiento de Cecilia Grierson (1859)", texto: "Nace la primera médica argentina, un símbolo de la lucha por la igualdad y la educación en nuestro país." }
+        { titulo: "22 de Diciembre: Rosario Central gana su primer título (1971)", texto: "El equipo rosarino obtenía su primer campeonato de Primera División al vencer a San Lorenzo en la final del Nacional 1971." },
+        { titulo: "22 de Diciembre: Fallecimiento de Luca Prodan (1987)", texto: "Muere el músico italiano, vocalista y fundador de la banda Sumo, una de las más influyentes del rock argentino." },
+        { titulo: "22 de Diciembre: Adolfo Rodríguez Saá, presidente interino (2001)", texto: "La Asamblea Legislativa designa al gobernador de San Luis como presidente interino tras la renuncia de De la Rúa." }
     ],
     "12-23": [
-        { titulo: "23 de Diciembre: Día del Trabajador Previsional", texto: "Se celebra en memoria de la creación de la Secretaría de Trabajo y Previsión en 1943, un hito en los derechos laborales." },
-        { titulo: "23 de Diciembre: Día de la Defensa Civil", texto: "Se conmemora para reconocer la labor de los voluntarios y profesionales que trabajan en la protección de la comunidad ante emergencias." },
-        { titulo: "23 de Diciembre: Nacimiento de Facundo Quiroga (1788)", texto: "Nace en La Rioja el caudillo federal Juan Facundo Quiroga, apodado 'el Tigre de los Llanos'." }
+        { titulo: "23 de Diciembre: Rescate de los sobrevivientes de la Tragedia de los Andes (1972)", texto: "Se cumple un nuevo aniversario del rescate de los 16 sobrevivientes del vuelo 571 de la Fuerza Aérea Uruguaya, tras 73 días en la cordillera." },
+        { titulo: "23 de Diciembre: Fallecimiento de Enrique Santos Discépolo (1951)", texto: "Muere el compositor, actor y dramaturgo argentino, autor de tangos inmortales como 'Cambalache' y 'Yira yira'." },
+        { titulo: "23 de Diciembre: Sanción de la Ley de Punto Final (1986)", texto: "Se sanciona la ley que estableció la caducidad de los procesos judiciales contra los acusados de crímenes de lesa humanidad de la última dictadura." }
     ],
     "12-24": [
+        { titulo: "24 de Diciembre: Estreno de la Misa Criolla (1964)", texto: "El maestro Ariel Ramírez da a conocer su obra cumbre, una misa de naturaleza religiosa y folclórica que recorrió el mundo." },
         { titulo: "24 de Diciembre: Nochebuena", texto: "Se celebra la víspera de Navidad, una de las fechas más importantes del calendario cristiano y de reunión familiar." },
-        { titulo: "24 de Diciembre: Día del Vino Argentino", texto: "Se celebra en homenaje a la bebida nacional por excelencia, destacando su historia y su importancia cultural y económica." },
         { titulo: "24 de Diciembre: Fallecimiento de Freddie Mercury (1991)", texto: "Se recuerda al icónico vocalista de la banda Queen, una de las voces más grandes de la historia del rock." }
     ],
     "12-25": [
         { titulo: "25 de Diciembre: Navidad", texto: "Se celebra el nacimiento de Jesucristo, una de las festividades más importantes del cristianismo y una jornada de encuentro y paz." },
-        { titulo: "25 de Diciembre: Día del Maestro Rural", texto: "Una jornada para reconocer la labor invaluable de los docentes que llevan la educación a los rincones más alejados de la patria." },
+        { titulo: "25 de Diciembre: Llegada de la primera locomotora 'La Porteña' (1856)", texto: "Arribaba al puerto de Buenos Aires la primera locomotora a vapor del país, un hito en la historia del transporte argentino." },
         { titulo: "25 de Diciembre: Nacimiento de 'Gato' Barbieri (1932)", texto: "Nace en Rosario el saxofonista Leandro 'Gato' Barbieri, una de las figuras más influyentes del jazz argentino." }
     ],
     "12-26": [
+        { titulo: "26 de Diciembre: Histórico recital de Charly García en Ferro (1982)", texto: "Charly García brindó un show memorable en el estadio de Ferrocarril Oeste, siendo la primera vez que un rockero argentino llenaba un estadio de fútbol." },
         { titulo: "26 de Diciembre: Día del Químico", texto: "Se celebra en Argentina en homenaje al doctor Enrique Herrero Ducloux, primer doctor en química del país." },
-        { titulo: "26 de Diciembre: Día Mundial del Olivo", texto: "Declarado por la UNESCO para proteger un árbol emblemático que representa la paz, la sabiduría y la armonía entre los pueblos." },
         { titulo: "26 de Diciembre: Nacimiento de Charles Schulz (1922)", texto: "Nace el historietista estadounidense creador de la tira cómica 'Peanuts', inmortalizando a personajes como Charlie Brown y Snoopy." }
     ],
     "12-27": [
-        { titulo: "27 de Diciembre: Día del Contador Público", texto: "Se conmemora la creación del Colegio de Contadores de Buenos Aires en 1896, un hito para la profesión." },
-        { titulo: "27 de Diciembre: Día Nacional del Cine", texto: "En homenaje al estreno de la primera película sonora argentina, 'Argentina, 1985'." },
-        { titulo: "27 de Diciembre: Nacimiento de Simón Bolívar (1783)", texto: "Nace el libertador de América, una figura clave en la independencia de varios países sudamericanos." }
+        { titulo: "27 de Diciembre: Fallecimiento de Bernardo de Irigoyen (1906)", texto: "Muere el abogado y político argentino, que ocupó cargos centrales en la vida institucional del país, entre ellos gobernador de Buenos Aires." },
+        { titulo: "27 de Diciembre: Fallecimiento de José Figueroa Alcorta (1931)", texto: "Muere el único dirigente argentino que ejerció la titularidad de los tres poderes del Estado a lo largo de su carrera pública." },
+        { titulo: "27 de Diciembre: Olimpo asciende a Primera División (2001)", texto: "El Club Atlético Olimpo de Bahía Blanca logra por primera vez en su historia el ascenso a la máxima categoría del fútbol argentino." }
     ],
     "12-28": [
-        { titulo: "28 de Diciembre: Día de los Santos Inocentes", texto: "Una jornada de tradición cristiana que también se celebra con bromas y travesuras en muchos países." },
-        { titulo: "28 de Diciembre: Conmemoración del Terremoto de Messina (1908)", texto: "Se recuerda uno de los terremotos más destructivos de la historia europea, que azotó Sicilia y Calabria." }
+        { titulo: "28 de Diciembre: Nacimiento de Manuel Puig (1932)", texto: "Nace en General Villegas el escritor argentino autor de 'Boquitas pintadas', una de las obras más conocidas de la literatura nacional." },
+        { titulo: "28 de Diciembre: Nacimiento de Juan María Traverso (1950)", texto: "Nace el piloto de automovilismo argentino, una de las figuras más destacadas del deporte motor, con 16 campeonatos en su carrera." },
+        { titulo: "28 de Diciembre: Fallecimiento de Pepe Cibrián (2002)", texto: "Muere el actor y director teatral argentino, con una intensa actividad en el cine y el teatro tanto en Argentina como en México." }
     ],
     "12-29": [
-        { titulo: "29 de Diciembre: Día Internacional de la Biodiversidad", texto: "Se celebra para crear conciencia sobre la importancia de proteger la diversidad biológica del planeta." },
-        { titulo: "29 de Diciembre: Nacimiento de Pablo Picasso (1881)", texto: "Nace en Málaga el pintor y escultor español, uno de los artistas más influyentes del siglo XX." }
+        { titulo: "29 de Diciembre: Día Nacional del Bromatólogo", texto: "Se celebra en Argentina en homenaje al egreso de los primeros Licenciados en Bromatología del país en 1976." },
+        { titulo: "29 de Diciembre: Fallecimiento de Pelé (2022)", texto: "Muere el futbolista brasileño Edson Arantes do Nascimento, considerado por muchos el mejor jugador de la historia." },
+        { titulo: "29 de Diciembre: Nacimiento de Saúl Ubaldini (1936)", texto: "Nace el sindicalista argentino, una figura clave del movimiento obrero durante las décadas de 1980 y 1990." }
+    ],
+    "12-30": [
+        { titulo: "30 de Diciembre: Día del Ejército Argentino", texto: "Se conmemora la creación del Ejército Argentino, una de las instituciones fundamentales de la defensa nacional." },
+        { titulo: "30 de Diciembre: Fallecimiento de Raúl Scalabrini Ortiz (1959)", texto: "Muere el escritor y ensayista argentino, autor de 'El hombre que está solo y espera' y defensor de la soberanía nacional." },
+        { titulo: "30 de Diciembre: Cabildo declarado Monumento Nacional (1933)", texto: "Se declara monumento nacional al Cabildo de la Ciudad de Buenos Aires, un símbolo de la historia argentina." }
     ]
 };
 </script>
-
   <script>
 (function(){
     var intentos = 0;
