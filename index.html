@@ -26392,6 +26392,146 @@ H += '</div></div>';
     }, 500);
 })();
   </script>
+  <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var sec = document.getElementById('noticias');
+        if(!sec) return;
+        
+        if(document.getElementById('nota-sismo-4-9')) { clearInterval(timer); return; }
+
+        var d = document.createElement('details');
+        d.className = 'pieza lectura-limpia';
+        d.id = 'nota-sismo-4-9';
+        
+        // Prioridad para que quede primera
+        d.setAttribute('data-prioridad', '202612211'); 
+
+        var H = '';
+        
+        H += '<summary class="rel" style="border-bottom: 2px solid #c9a243; padding-bottom: 10px;">21 de Diciembre · Fuerte temblor de 4,9 despertó a los tucumanos: El epicentro fue en el sur de la provincia</summary>';
+        H += '<div class="cuerpo-in">';
+        
+        H += '<p class="meta">21 de Diciembre de 2026 · Último momento · Tucumán</p>';
+        
+        H += '<p><strong>SAN ISIDRO DE LULES, Tucumán (21 de diciembre de 2026).– Un fuerte movimiento sísmico sorprendió y despertó a miles de tucumanos durante la madrugada de este lunes.</strong> De acuerdo con el informe revisado por sismólogos del Instituto Nacional de Prevención Sísmica (INPRES), el temblor ocurrió exactamente a las 4:23:13 y alcanzó una magnitud de 4,9.</p>';
+        
+        H += '<p>Si bien el cálculo automático preliminar del organismo había estimado inicialmente una magnitud de 5,1, la revisión oficial ajustó el registro a 4,9 y precisó que el fenómeno se produjo a apenas 11 kilómetros de profundidad. Esta escasa profundidad explica la marcada intensidad con la que se sintió en gran parte del territorio provincial.</p>';
+        
+        H += '<p>Según detalló el INPRES en su reporte actualizado, el epicentro se ubicó en el sur tucumano, con las siguientes referencias geográficas:</p>';
+        
+        H += '<ul style="margin-bottom: 15px; padding-left: 20px; font-size: 1rem; line-height: 1.6;">';
+        H += '<li>24 kilómetros al oeste de La Cocha.</li>';
+        H += '<li>51 kilómetros al este de Andalgalá (Catamarca).</li>';
+        H += '<li>64 kilómetros al sudoeste de Monteros.</li>';
+        H += '</ul>';
+        
+        H += '<p><strong>Repercusión en la provincia y la región</strong></p>';
+        
+        H += '<p>El sacudón se percibió con claridad en localidades del sur como Aguilares y Monteros, pero también generó alarma en el área metropolitana, incluyendo San Miguel de Tucumán, Yerba Buena, Las Talitas y San Isidro de Lules, donde numerosos vecinos reportaron haberse despertado por el ruido subterráneo y el movimiento. Asimismo, el temblor tuvo alcance regional y fue sentido en distintos puntos de Catamarca y Santiago del Estero.</p>';
+        
+        H += '<p>Hasta el momento, las autoridades provinciales y los organismos de Defensa Civil no han reportado personas heridas ni daños materiales de consideración a raíz del episodio.</p>';
+        
+        H += '<p style="font-size: 12px; color: #6b5a33; text-align: right; margin-top: 15px; font-style: italic;">Descubrir Lules | Último momento.</p>';
+        
+        H += '<button type="button" class="btn-voz-sismo" style="display:block; width:100%; background:#fdf9ef; color:#171310; border: 1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.15);">🔊 Escuchar en voz alta</button>';
+        
+        H += '</div>';
+
+        d.innerHTML = H;
+        
+        // Insertar primero en noticias
+        var primera = sec.querySelector('details.pieza');
+        if (primera) {
+            primera.parentNode.insertBefore(d, primera);
+        } else {
+            sec.appendChild(d);
+        }
+
+        // Asegurar que el título quede arriba
+        var pOver = sec.querySelector('p.over');
+        var h2Tit = sec.querySelector('h2.tit');
+        if (pOver && h2Tit) {
+            sec.prepend(h2Tit);
+            sec.prepend(pOver);
+        }
+
+        // Lógica de audio
+        setTimeout(function(){
+            var b = d.querySelector('.btn-voz-sismo');
+            if(!b) return;
+            
+            b.addEventListener('click', function(){
+                var s = window.speechSynthesis;
+                if(!s) return;
+                
+                if(window._sismoLeyendo){
+                    s.cancel();
+                    window._sismoLeyendo = false;
+                    b.innerHTML = '🔊 Escuchar en voz alta';
+                    return;
+                }
+
+                var cue = d.querySelector('.cuerpo-in');
+                var bloques = [];
+                cue.querySelectorAll('p, li').forEach(function(el){
+                    var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                    if(!t) return;
+                    bloques.push({txt: t, pausa: 300});
+                });
+
+                if(!bloques.length) return;
+                
+                window._sismoLeyendo = true;
+                b.innerHTML = '⏸️ Pausar lectura';
+                s.cancel();
+                
+                var idx = 0;
+                function hablar(){
+                    if(!window._sismoLeyendo) return;
+                    if(idx >= bloques.length){
+                        window._sismoLeyendo = false;
+                        b.innerHTML = '🔊 Escuchar en voz alta';
+                        return;
+                    }
+                    
+                    var item = bloques[idx];
+                    var u = new SpeechSynthesisUtterance(item.txt);
+                    
+                    var voces = s.getVoices();
+                    var vozLatina = null;
+                    for (var i = 0; i < voces.length; i++) {
+                        if (voces[i].lang.includes('es-AR') || voces[i].lang.includes('es-MX') || voces[i].lang.includes('es-US')) {
+                            vozLatina = voces[i]; break;
+                        }
+                    }
+                    if (!vozLatina) {
+                        for (var j = 0; j < voces.length; j++) {
+                            if (voces[j].lang.includes('es') && !voces[j].lang.includes('es-ES')) {
+                                vozLatina = voces[j]; break;
+                            }
+                        }
+                    }
+                    
+                    u.lang = 'es-AR';
+                    if (vozLatina) { u.voice = vozLatina; }
+                    u.rate = .92;
+                    
+                    u.onend = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    u.onerror = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    s.speak(u);
+                }
+                setTimeout(function(){ s.resume(); hablar(); }, 300);
+            });
+        }, 500);
+
+        clearInterval(timer);
+    }, 500);
+})();
+  </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
