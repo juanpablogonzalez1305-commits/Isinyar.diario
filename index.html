@@ -26678,6 +26678,68 @@ H += '</div></div>';
         display: none !important;
     }
 </style>
+  <script>
+(function(){
+    var intentos = 0;
+    var d = null;
+    var timer = setInterval(function(){
+        intentos++;
+        var panel = document.getElementById('his-hemero');
+        var previa = document.getElementById('nota-deportistas-lules');
+        if(!panel || !previa) { if(intentos > 40) clearInterval(timer); return; }
+
+        if(!d){
+            if(document.getElementById('nota-sargento-gomez')) { clearInterval(timer); return; }
+
+            d = document.createElement('details');
+            d.className = 'pieza';
+            d.id = 'nota-sargento-gomez';
+
+            var H = '';
+            H += '<summary class="rel deep">El gran sargento José Mariano Gómez<span class="chev">▼</span></summary>';
+            H += '<div class="cuerpo-in">';
+            H += '<p class="meta">Archivo Hemeroteca · Historia, cultura y memoria</p>';
+            H += '<p><strong>En la historia de San Isidro de Lules existen hombres cuyo valor merece ser recordado para siempre. Uno de ellos fue José Mariano Gómez, un joven tucumano que dejó su tierra natal para convertirse en héroe de la Independencia argentina.</strong></p>';
+            H += '<p>Nacido en Lules hacia fines del siglo XVIII, tenía apenas diecisiete años cuando decidió incorporarse al Ejército Auxiliar del Alto Perú, dispuesto a luchar por la libertad de nuestra patria.</p>';
+            H += '<p>Su camino estuvo lleno de sacrificios. Combatió en Suipacha, pero luego cayó prisionero durante la derrota de Huaqui y fue obligado a servir en las filas realistas. Sin embargo, su corazón seguía del lado de la Revolución. Logró escapar y volvió a incorporarse al ejército patriota, bajo el mando del general Manuel Belgrano.</p>';
+            H += '<p>En octubre de 1813 llegaría el momento que lo convertiría en leyenda.</p>';
+            H += '<p>Durante una misión de reconocimiento en la posta de Tambo Nuevo, José Mariano Gómez, junto a Santiago Albarracín y Juan Bautista Salazar, descubrió un puesto de avanzada enemigo.</p>';
+            H += '<p>Fue entonces cuando el joven luleño propuso un plan tan audaz como arriesgado: sorprender a los soldados realistas, apoderarse de sus armas y reducirlos sin disparar un solo tiro.</p>';
+            H += '<p>Con valentía y decisión, los tres patriotas llevaron adelante la operación y lograron capturar a once soldados enemigos, a quienes condujeron ante el general Belgrano.</p>';
+            H += '<p>Admirado por semejante hazaña, Belgrano los ascendió inmediatamente al grado de sargentos. A José Mariano Gómez, además, le obsequió un caballo blanco como reconocimiento a su coraje.</p>';
+            H += '<p>Desde aquel momento, serían recordados como los Sargentos de Tambo Nuevo.</p>';
+            H += '<p>Pero la historia de este héroe todavía tenía un capítulo doloroso.</p>';
+            H += '<p>En enero de 1814, tras una emboscada en la Quebrada de Humahuaca, José Mariano Gómez cayó nuevamente en manos realistas. Frente al jefe enemigo Saturnino Castro, recibió una propuesta: conservar su vida si volvía a servir al rey y revelaba información sobre las fuerzas patriotas.</p>';
+            H += '<p>Su respuesta fue una demostración definitiva de lealtad. Prefirió morir antes que traicionar a sus compañeros y a la causa por la que había luchado.</p>';
+            H += '<p>Fue fusilado en la plaza de Humahuaca.</p>';
+            H += '<p>Así terminó la vida de un joven que había nacido en Lules y que, con apenas unos años de combate, dejó una huella imborrable en la historia de nuestra Independencia.</p>';
+            H += '<p>Hoy, su nombre permanece en la memoria de nuestra ciudad y en las instituciones que lo homenajean.</p>';
+            H += '<p>José Mariano Gómez, el sargento de Tambo Nuevo, fue uno de esos hijos de Lules que hicieron grande a nuestra patria.</p>';
+            H += '<p><strong>Porque la historia de la Independencia también se escribió con el coraje de hombres nacidos en nuestra propia tierra.</strong></p>';
+            H += '<p style="font-size:12px; color:#6b5a33; text-align:right; font-style:italic;">Descubrir Lules. Historia, cultura y memoria.</p>';
+            H += '<div style="max-width:320px; margin:20px auto; border:4px double #c9a243; border-radius:10px; padding:5px; background:#fff;"><iframe src="https://www.youtube.com/embed/ACUrhgZjd8E" title="El gran sargento José Mariano Gómez" style="width:100%; aspect-ratio:9/16; border:0; border-radius:6px; display:block;" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+            H += '<button type="button" class="btn-voz-gomez" style="display:block; width:100%; background:#fdf9ef; color:#171310; border:1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer;">🔊 Escuchar en voz alta</button>';
+            H += '</div>';
+            d.innerHTML = H;
+
+            d.querySelector('.btn-voz-gomez').addEventListener('click', function(){
+                var s = window.speechSynthesis;
+                if(!s) return;
+                if(s.speaking) { s.cancel(); return; }
+                d.querySelectorAll('.cuerpo-in p').forEach(function(p){
+                    var u = new SpeechSynthesisUtterance(p.textContent);
+                    u.lang = 'es-AR';
+                    u.rate = .92;
+                    s.speak(u);
+                });
+            });
+        }
+
+        if(previa.nextElementSibling !== d) previa.insertAdjacentElement('afterend', d);
+        if(intentos > 40) clearInterval(timer);
+    }, 500);
+})();
+  </script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
