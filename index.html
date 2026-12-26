@@ -27035,6 +27035,161 @@ H += '</div></div>';
     }, 500);
 })();
   </script>
+  <script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var sec = document.getElementById('noticias');
+        if(!sec) return;
+        
+        if(document.getElementById('nota-panorama-26-dic')) { clearInterval(timer); return; }
+
+        var d = document.createElement('details');
+        d.className = 'pieza lectura-limpia';
+        d.id = 'nota-panorama-26-dic';
+        
+        // Prioridad más alta para que quede primero
+        d.setAttribute('data-prioridad', '2026122699'); 
+
+        var H = '';
+        
+        H += '<summary class="rel" style="border-bottom: 2px solid #c9a243; padding-bottom: 10px;">26 de Diciembre de 2026 · Panorama Informativo: Siniestro vial en Lules, alerta roja por tormentas y actualidad nacional</summary>';
+        H += '<div class="cuerpo-in">';
+        
+        H += '<p class="meta">26 de Diciembre de 2026 · Panorama Informativo · Lules</p>';
+        
+        H += '<p><strong>Lules</strong></p>';
+        
+        H += '<p><strong>• Un joven murió tras un siniestro vial:</strong> La víctima, de apellido Sotelo, fue trasladada en estado crítico al Hospital Eliseo Cantón y falleció alrededor de las 22:45. El hecho ocurrió cerca de las 22:10; por disposición judicial, ambos vehículos quedaron secuestrados para pericias bajo la órbita de la Unidad Fiscal de Homicidios N.º 1 de la Capital. La causa quedó caratulada como homicidio culposo.</p>';
+        
+        H += '<p><strong>• Desborde de acequia en Colonia 3:</strong> El Comité de Emergencias provincial informó que las intensas lluvias provocaron el desborde de una acequia en Colonia 3, generando escorrentía sobre la calzada de la Ruta 301. Personal de Defensa Civil municipal monitorea el sector.</p>';
+        
+        H += '<p><strong>Provincia de Tucumán</strong></p>';
+        
+        H += '<p><strong>• Alerta roja por tormentas severas y daños:</strong> El SMN mantuvo el nivel rojo durante la franja matutina por ráfagas y lluvias de hasta 150 mm. Luego de las tormentas severas de la madrugada, se reportaron caídas de árboles en Vipos y Ticucho y de postes de alta tensión en Agua Dulce. La Ruta 347 recuperó la circulación tras retirarse un árbol cerca de la Escuela El Cadillal.</p>';
+        
+        H += '<p><strong>• Rescate de aves silvestres en El Cadillal:</strong> En paralelo a los operativos climáticos, se informó el rescate de aves silvestres que un hombre comercializaba en cercanías del Dique Celestino Gelsi.</p>';
+        
+        H += '<p><strong>Argentina</strong></p>';
+        
+        H += '<p><strong>• Encuesta de Navidad:</strong> Un relevamiento de la Universidad de San Andrés (ESPOP) indicó que el 66% está insatisfecho con el rumbo del país, el 31% conforme y el 44% proyecta un escenario peor para 2027. La desaprobación de la gestión nacional se ubicó en el 61%, con la falta de trabajo, los bajos salarios y la pobreza como principales preocupaciones.</p>';
+            H += '<p><strong>• Encuentro en Olivos y respaldo a EE. UU.:</strong> Javier Milei recibió ayer por Navidad en la Quinta de Olivos al exdiputado y actual embajador ante Bélgica y la UE, Fernando Iglesias. Además, el Presidente respaldó en redes sociales un mensaje de la administración Trump contra Cuba.</p>';
+        
+        H += '<p><strong>• Inundaciones y dólar sin cambios:</strong> En medio de las fuertes lluvias que afectan a siete provincias del Litoral y el norte, continúan los cuestionamientos opositores por el recorte en el organismo que pronostica crecidas. En el plano cambiario, el dólar blue se mantiene en $1.685 para la compra y $1.705 para la venta.</p>';
+        
+        H += '<p><strong>Internacional</strong></p>';
+        
+        H += '<p><strong>• Irán reivindicó el incendio de cuatro tanqueros en Ormuz:</strong> El Cuerpo de Guardianes de la Revolución Islámica cifró en cuatro los buques cisterna incendiados por impacto de minas en el estrecho de Ormuz.</p>';
+        
+        H += '<p><strong>• Evacuados en el norte de Uruguay:</strong> Unas 500 personas fueron evacuadas por la crecida del río Cuareim en Artigas, asociada al fenómeno El Niño; en paralelo, persiste el paro de guardavidas en las playas de Montevideo.</p>';
+        
+        H += '<p><strong>Deportes</strong></p>';
+        
+        H += '<p><strong>• Mercado de pases y renovación de técnicos en Argentina:</strong> Con la temporada finalizada, los clubes de Primera División aceleran altas, bajas y cambios de entrenadores —con renovación en casi la mitad de los equipos— de cara a la competencia de 2027.</p>';
+        
+        H += '<p><strong>• River prepara su regreso a la Libertadores:</strong> Tras cerrar el año con el Clausura y el Trofeo de Campeones, el plantel millonario mantiene el foco en la Copa Libertadores 2027; en la previa de la pretemporada, Thiago Almada, Tobías Andrada y Lautaro Rivero celebraron juntos la Navidad en Fuerte Apache.</p>';
+        
+        H += '<p><strong>• Jornada de Boxing Day en la Premier League:</strong> Este sábado concentra siete partidos del fútbol inglés, con presencia argentina destacada en Liverpool vs. Hull City y Manchester City vs. Newcastle, además de Aston Villa vs. Leeds United y el bloque del mediodía.</p>';
+        
+        H += '<p style="font-size: 12px; color: #6b5a33; text-align: right; margin-top: 15px; font-style: italic;">Descubrir Lules | Panorama Informativo.</p>';
+        
+        H += '<button type="button" class="btn-voz-panorama26" style="display:block; width:100%; background:#fdf9ef; color:#171310; border: 1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.15);">🔊 Escuchar en voz alta</button>';
+        
+        H += '</div>';
+
+        d.innerHTML = H;
+        
+        // Insertar primero en noticias
+        var primera = sec.querySelector('details.pieza');
+        if (primera) {
+            primera.parentNode.insertBefore(d, primera);
+        } else {
+            sec.appendChild(d);
+        }
+
+        // Asegurar que el título de la sección quede arriba
+        var pOver = sec.querySelector('p.over');
+        var h2Tit = sec.querySelector('h2.tit');
+        if (pOver && h2Tit) {
+            sec.prepend(h2Tit);
+            sec.prepend(pOver);
+        }
+
+        // Lógica de audio con voz latina
+        setTimeout(function(){
+            var b = d.querySelector('.btn-voz-panorama26');
+            if(!b) return;
+            
+            b.addEventListener('click', function(){
+                var s = window.speechSynthesis;
+                if(!s) return;
+                
+                if(window._panorama26Leyendo){
+                    s.cancel();
+                    window._panorama26Leyendo = false;
+                    b.innerHTML = '🔊 Escuchar en voz alta';
+                    return;
+                }
+
+                var cue = d.querySelector('.cuerpo-in');
+                var bloques = [];
+                cue.querySelectorAll('p').forEach(function(el){
+                    var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                    if(!t) return;
+                    bloques.push({txt: t, pausa: 300});
+                });
+
+                if(!bloques.length) return;
+                
+                window._panorama26Leyendo = true;
+                b.innerHTML = '⏸️ Pausar lectura';
+                s.cancel();
+                
+                var idx = 0;
+                function hablar(){
+                    if(!window._panorama26Leyendo) return;
+                    if(idx >= bloques.length){
+                        window._panorama26Leyendo = false;
+                        b.innerHTML = '🔊 Escuchar en voz alta';
+                        return;
+                    }
+                    
+                    var item = bloques[idx];
+                    var u = new SpeechSynthesisUtterance(item.txt);
+                    
+                    var voces = s.getVoices();
+                    var vozLatina = null;
+                    for (var i = 0; i < voces.length; i++) {
+                        if (voces[i].lang.includes('es-AR') || voces[i].lang.includes('es-MX') || voces[i].lang.includes('es-US')) {
+                            vozLatina = voces[i]; break;
+                        }
+                    }
+                    if (!vozLatina) {
+                        for (var j = 0; j < voces.length; j++) {
+                            if (voces[j].lang.includes('es') && !voces[j].lang.includes('es-ES')) {
+                                vozLatina = voces[j]; break;
+                            }
+                        }
+                    }
+                    
+                    u.lang = 'es-AR';
+                    if (vozLatina) { u.voice = vozLatina; }
+                    u.rate = .92;
+                    
+                    u.onend = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    u.onerror = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    s.speak(u);
+                }
+                setTimeout(function(){ s.resume(); hablar(); }, 300);
+            });
+        }, 500);
+
+        clearInterval(timer);
+    }, 500);
+})();
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
