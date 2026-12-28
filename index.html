@@ -27487,6 +27487,144 @@ H += '<p>Frente a una problemática que lleva tantos años repitiéndose, la com
     }, 500);
 })();
 </script>
+<script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var sec = document.getElementById('noticias');
+        if(!sec) return;
+        
+        if(document.getElementById('nota-ataque-cuba')) { clearInterval(timer); return; }
+
+        var d = document.createElement('details');
+        d.className = 'pieza lectura-limpia';
+        d.id = 'nota-ataque-cuba';
+        
+        // Prioridad máxima para que quede primera
+        d.setAttribute('data-prioridad', '202612289'); 
+
+        var H = '';
+        
+        H += '<summary class="rel" style="border-bottom: 2px solid #c9a243; padding-bottom: 10px;">28 de Diciembre · Ataque militar de EE. UU. en Cuba: objetivos, postura de Washington y reacciones internacionales</summary>';
+        H += '<div class="cuerpo-in">';
+        
+        H += '<p class="meta">28 de Diciembre de 2026 · Internacional · La Habana / Washington</p>';
+        
+        H += '<p><strong>LA HABANA / WASHINGTON. — En la madrugada de este lunes 28 de diciembre, Estados Unidos ejecutó una operación militar de precisión contra objetivos estratégicos en La Habana, Cuba.</strong> El operativo, confirmado tanto por la Casa Blanca como por el Gobierno cubano, representa la escalada militar directa de mayor magnitud entre ambos países en más de seis décadas.</p>';
+        
+        H += '<p><strong>Alcance del operativo y postura de Washington</strong></p>';
+        
+        H += '<p>De acuerdo con reportes oficiales difundidos tras el ataque —iniciado alrededor de las 02:00, hora del este de EE. UU.—, la ofensiva se desarrolló desde posiciones fuera del espacio aéreo cubano e incluyó el lanzamiento de 32 bombas sobre cuatro depósitos militares y el astillero naval del puerto de La Habana.</p>';
+        
+        // FOTO
+        H += '<img class="marco" src="img/cuba.png" style="width:100%; border: 1px solid #c9a243; border-radius: 6px; margin:15px 0; display: block; padding: 2px; background: #fff;" alt="Ataque militar de Estados Unidos en Cuba">';
+                H += '<p>El presidente estadounidense, Donald Trump, junto con el secretario de Defensa, Pete Hegseth, y el jefe de Gabinete, Stephen Miller, justificaron la intervención señalando que el objetivo fue desmantelar un presunto programa ofensivo de misiles y drones aéreos y submarinos que, según Washington, representaba una amenaza directa para su territorio y rutas marítimas. Funcionarios estadounidenses indicaron que se trató de una acción limitada, sin oleadas continuas previstas en lo inmediato, aunque advirtieron que responderán ante eventuales represalias.</p>';
+        
+        H += '<p><strong>La respuesta de La Habana y el escenario internacional</strong></p>';
+        
+        H += '<p>Desde Cuba, el presidente Miguel Díaz-Canel calificó el hecho como una agresión "artera", injustificada y contraria al derecho internacional. El mandatario rechazó las acusaciones de la Casa Blanca tildándolas de "calumniosas y falsas", al tiempo que confirmó daños materiales en infraestructura perteneciente a las Fuerzas Armadas Revolucionarias. Por su parte, el embajador cubano en España, Marcelino Medina, condenó la ilegalidad de la incursión mientras aguardaba reportes detallados desde la isla.</p>';
+        
+        H += '<p>El ataque ocurre al cierre de un 2026 marcado por una fuerte tensión regional, tras el endurecimiento de sanciones energéticas y la captura de Nicolás Maduro en enero. En el plano diplomático, gobiernos como los de Brasil, México y Rusia ya emitieron comunicados condenando la ofensiva militar estadounidense.</p>';
+        
+        H += '<p style="font-size: 12px; color: #6b5a33; text-align: right; margin-top: 15px; font-style: italic;">Descubrir Lules | Actualidad internacional.</p>';
+        
+        H += '<button type="button" class="btn-voz-cuba" style="display:block; width:100%; background:#fdf9ef; color:#171310; border: 1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.15);">🔊 Escuchar en voz alta</button>';
+        
+        H += '</div>';
+
+        d.innerHTML = H;
+        
+        // Insertar primero en noticias
+        var primera = sec.querySelector('details.pieza');
+        if (primera) {
+            primera.parentNode.insertBefore(d, primera);
+        } else {
+            sec.appendChild(d);
+        }
+
+        // Asegurar que el título de la sección quede arriba
+        var pOver = sec.querySelector('p.over');
+        var h2Tit = sec.querySelector('h2.tit');
+        if (pOver && h2Tit) {
+            sec.prepend(h2Tit);
+            sec.prepend(pOver);
+        }
+
+        // Lógica de audio con voz latina
+        setTimeout(function(){
+            var b = d.querySelector('.btn-voz-cuba');
+            if(!b) return;
+            
+            b.addEventListener('click', function(){
+                var s = window.speechSynthesis;
+                if(!s) return;
+                
+                if(window._cubaLeyendo){
+                    s.cancel();
+                    window._cubaLeyendo = false;
+                    b.innerHTML = '🔊 Escuchar en voz alta';
+                    return;
+                }
+
+                var cue = d.querySelector('.cuerpo-in');
+                var bloques = [];
+                cue.querySelectorAll('p').forEach(function(el){
+                    var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                    if(!t) return;
+                    bloques.push({txt: t, pausa: 300});
+                });
+
+                if(!bloques.length) return;
+                
+                window._cubaLeyendo = true;
+                b.innerHTML = '⏸️ Pausar lectura';
+                s.cancel();
+                
+                var idx = 0;
+                function hablar(){
+                    if(!window._cubaLeyendo) return;
+                    if(idx >= bloques.length){
+                        window._cubaLeyendo = false;
+                        b.innerHTML = '🔊 Escuchar en voz alta';
+                        return;
+                    }
+                    
+                    var item = bloques[idx];
+                    var u = new SpeechSynthesisUtterance(item.txt);
+                    
+                    var voces = s.getVoices();
+                    var vozLatina = null;
+                    for (var i = 0; i < voces.length; i++) {
+                        if (voces[i].lang.includes('es-AR') || voces[i].lang.includes('es-MX') || voces[i].lang.includes('es-US')) {
+                            vozLatina = voces[i]; break;
+                        }
+                    }
+                    if (!vozLatina) {
+                        for (var j = 0; j < voces.length; j++) {
+                            if (voces[j].lang.includes('es') && !voces[j].lang.includes('es-ES')) {
+                                vozLatina = voces[j]; break;
+                            }
+                        }
+                    }
+                    
+                    u.lang = 'es-AR';
+                    if (vozLatina) { u.voice = vozLatina; }
+                    u.rate = .92;
+                    
+                    u.onend = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    u.onerror = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    s.speak(u);
+                }
+                setTimeout(function(){ s.resume(); hablar(); }, 300);
+            });
+        }, 500);
+
+        clearInterval(timer);
+    }, 500);
+})();
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
