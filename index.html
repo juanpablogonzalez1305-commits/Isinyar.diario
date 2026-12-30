@@ -27626,6 +27626,153 @@ H += '<p>Frente a una problemática que lleva tantos años repitiéndose, la com
     }, 500);
 })();
 </script>
+<script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var sec = document.getElementById('noticias');
+        if(!sec) return;
+        
+        if(document.getElementById('nota-panorama-30-dic')) { clearInterval(timer); return; }
+
+        var d = document.createElement('details');
+        d.className = 'pieza lectura-limpia';
+        d.id = 'nota-panorama-30-dic';
+        
+        // Prioridad alta para que quede primero en Noticias
+        d.setAttribute('data-prioridad', '202612309'); 
+
+        var H = '';
+        
+        H += '<summary class="rel" style="border-bottom: 2px solid #c9a243; padding-bottom: 10px;">30 de Diciembre de 2026 · Panorama Informativo: Procedimiento en Colonia 2, alerta por tormentas, multa a EDET y actualidad nacional e internacional</summary>';
+        H += '<div class="cuerpo-in">';
+        
+        H += '<p class="meta">30 de Diciembre de 2026 · Panorama Informativo · Lules</p>';
+        
+        H += '<p><strong>San Isidro de Lules</strong></p>';
+        
+        H += '<p><strong>• Procedimiento policial en Colonia 2:</strong> Efectivos de la Comisaría San Isidro de Lules aprehendieron ayer a un hombre de 45 años acusado de amenazar de muerte a un menor de edad. Tras intentar huir y resistirse, fue reducido y puesto a disposición de la Unidad Fiscal Criminal de turno, que ordenó la confección de planillas prontuariales.</p>';
+        
+        H += '<p><strong>• Balance de la agenda local:</strong> Tras el reciente Desfile Navideño encabezado por la intendenta Marta Albarracín, la Municipalidad de San Isidro de Lules mantiene activos los canales de difusión comunitaria y prevención climática luego de las fuertes ráfagas y lluvias registradas el último fin de semana.</p>';
+        
+        H += '<p><strong>Provincia de Tucumán</strong></p>';
+        
+        H += '<p><strong>• Alerta meteorológica vigente:</strong> El Servicio Meteorológico Nacional mantiene el alerta por tormentas aisladas de variada intensidad (algunas localmente fuertes, con ráfagas que pueden superar los 70 km/h y posible caída de granizo) para este miércoles, con temperaturas estimadas entre los 21 °C y 32 °C.</p>';
+        
+        H += '<p><strong>• Multa millonaria a EDET:</strong> El Gobierno provincial y el ente regulador aplicaron una sanción de $5.000 millones a la empresa distribuidora por los cortes de suministro. Según se informó, el monto se volcará en beneficios directos para los usuarios afectados, mientras avanzan los reclamos por daños en artefactos.</p>';
+        
+        H += '<p><strong>Nación</strong></p>';
+        
+        H += '<p><strong>• Cumbre en Mar-a-Lago y respaldo a EE. UU.:</strong> Durante la cumbre del "Escudo de las Américas" en Florida, el presidente Javier Milei manifestó su apoyo al ataque estadounidense contra Cuba junto a Donald Trump.</p>';
+        
+        H += '<p><strong>• Convocatoria energética:</strong> La Secretaría de Energía lanzó hoy, mediante la Resolución SE N° 369/2026, la primera convocatoria del Servicio de Reserva de Confiabilidad Adicional (SerCA) para sumar 2.500 MW de potencia firme con inversión privada y mitigar cortes de luz en el país.</p>';
+        
+        H += '<p><strong>• Agenda económica:</strong> El cierre de diciembre transcurre con seguimiento sobre el riesgo país —que superó los 800 puntos— y los debates en torno al poder adquisitivo de salarios y jubilaciones.</p>';
+          H += '<p><strong>Internacional</strong></p>';
+        
+        H += '<p><strong>• Tensión entre Washington y La Habana:</strong> Tras el ataque aéreo estadounidense contra el puerto de La Habana, Donald Trump aseguró que el secretario de Estado Marco Rubio mantiene contactos con interlocutores cubanos, versión que el gobierno de Miguel Díaz-Canel había negado previamente.</p>';
+        
+        H += '<p><strong>• Reacciones diplomáticas:</strong> Mientras el Consejo de Seguridad de la ONU debatió el tema sin emitir una resolución, 26 países de la Unión Europea pidieron contención a Washington y el presidente brasileño Luiz Inácio Lula da Silva transmitió su solidaridad a Díaz-Canel.</p>';
+        
+        H += '<p style="font-size: 12px; color: #6b5a33; text-align: right; margin-top: 15px; font-style: italic;">Descubrir Lules | Panorama Informativo.</p>';
+        
+        H += '<button type="button" class="btn-voz-panorama30" style="display:block; width:100%; background:#fdf9ef; color:#171310; border: 1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.15);">🔊 Escuchar en voz alta</button>';
+        
+        H += '</div>';
+
+        d.innerHTML = H;
+        
+        // Insertar primero en noticias, debajo del título de la sección
+        var primera = sec.querySelector('details.pieza');
+        if (primera) {
+            primera.parentNode.insertBefore(d, primera);
+        } else {
+            sec.appendChild(d);
+        }
+
+        // Asegurar que el título de "Noticias" quede arriba de todo
+        var pOver = sec.querySelector('p.over');
+        var h2Tit = sec.querySelector('h2.tit');
+        if (pOver && h2Tit) {
+            sec.prepend(h2Tit);
+            sec.prepend(pOver);
+        }
+
+        // Lógica de audio con voz latina
+        setTimeout(function(){
+            var b = d.querySelector('.btn-voz-panorama30');
+            if(!b) return;
+            
+            b.addEventListener('click', function(){
+                var s = window.speechSynthesis;
+                if(!s) return;
+                
+                if(window._panorama30Leyendo){
+                    s.cancel();
+                    window._panorama30Leyendo = false;
+                    b.innerHTML = '🔊 Escuchar en voz alta';
+                    return;
+                }
+
+                var cue = d.querySelector('.cuerpo-in');
+                var bloques = [];
+                cue.querySelectorAll('p').forEach(function(el){
+                    var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                    if(!t) return;
+                    bloques.push({txt: t, pausa: 300});
+                });
+
+                if(!bloques.length) return;
+                
+                window._panorama30Leyendo = true;
+                b.innerHTML = '⏸️ Pausar lectura';
+                s.cancel();
+                
+                var idx = 0;
+                function hablar(){
+                    if(!window._panorama30Leyendo) return;
+                    if(idx >= bloques.length){
+                        window._panorama30Leyendo = false;
+                        b.innerHTML = '🔊 Escuchar en voz alta';
+                        return;
+                    }
+                    
+                    var item = bloques[idx];
+                    var u = new SpeechSynthesisUtterance(item.txt);
+                    
+                    var voces = s.getVoices();
+                    var vozLatina = null;
+                    for (var i = 0; i < voces.length; i++) {
+                        if (voces[i].lang.includes('es-AR') || voces[i].lang.includes('es-MX') || voces[i].lang.includes('es-US')) {
+                            vozLatina = voces[i]; break;
+                        }
+                    }
+                    if (!vozLatina) {
+                        for (var j = 0; j < voces.length; j++) {
+                            if (voces[j].lang.includes('es') && !voces[j].lang.includes('es-ES')) {
+                                vozLatina = voces[j]; break;
+                            }
+                        }
+                    }
+                    
+                    u.lang = 'es-AR';
+                    if (vozLatina) { u.voice = vozLatina; }
+                    u.rate = .92;
+                    
+                    u.onend = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    u.onerror = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    s.speak(u);
+                }
+                setTimeout(function(){ s.resume(); hablar(); }, 300);
+            });
+        }, 500);
+
+        clearInterval(timer);
+    }, 500);
+})();
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
