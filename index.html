@@ -27775,6 +27775,167 @@ H += '<p>Frente a una problemática que lleva tantos años repitiéndose, la com
     }, 500);
 })();
 </script>
+<script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var sec = document.getElementById('noticias');
+        if(!sec) return;
+        
+        if(document.getElementById('nota-panorama-31-dic')) { clearInterval(timer); return; }
+
+        var d = document.createElement('details');
+        d.className = 'pieza lectura-limpia';
+        d.id = 'nota-panorama-31-dic';
+        
+        // Prioridad máxima para que quede primera en Noticias
+        d.setAttribute('data-prioridad', '202612319'); 
+
+        var H = '';
+        
+        H += '<summary class="rel" style="border-bottom: 2px solid #c9a243; padding-bottom: 10px;">31 de Diciembre de 2026 · Panorama Informativo: Balance de fin de año, clima, seguridad y agenda deportiva</summary>';
+        H += '<div class="cuerpo-in">';
+        
+        H += '<p class="meta">31 de Diciembre de 2026 · Panorama Informativo · Lules</p>';
+        
+        H += '<p><strong>Titulares destacados del día</strong></p>';
+        
+        H += '<p><strong>• Cierre de año con dólar blue en $1.715 y riesgo país en 801 puntos:</strong> En la última jornada de 2026, el mercado cambiario y financiero reflejó la cautela de los inversores de cara a un 2027 electoral.</p>';
+        
+        H += '<p><strong>• Polémica por la frase del "patio trasero" y Año Nuevo en Olivos:</strong> El presidente Javier Milei recibirá 2027 en la Quinta de Olivos sin vacaciones en enero, tras una gira por Estados Unidos marcada por las críticas opositoras y diplomáticas a los dichos del funcionario de la Casa Blanca Stephen Miller sobre América Latina.</p>';
+        
+        H += '<p><strong>• Arranca oficialmente la temporada 2027 de tenis con presencia argentina:</strong> Desde las 23 de hoy se pone en marcha la United Cup en Australia, donde Argentina (Tomás Etcheverry, Solana Sierra y Lourdes Carlé) debutará el sábado 2 de enero ante Bélgica.</p>';
+        
+        H += '<p><strong>Lules</strong></p>';
+        
+        H += '<p><strong>• Sin novedades municipales ni policiales específicas en las últimas 24 horas:</strong> No se publicaron partes locales de Lules en portales provinciales durante la última jornada. Para los festejos de esta noche, el dato de servicio clave es el pronóstico de nubosidad variable, posibilidad de lluvias ligeras durante el día y una noche más templada, en torno a los 21 °C.</p>';
+        
+        H += '<p><strong>Provincia de Tucumán</strong></p>';
+        
+        H += '<p><strong>• Tres aprehendidos por estafa con presuntos ingresos a la Policía:</strong> En materia de seguridad, tres personas fueron aprehendidas acusadas de ofrecer supuestos contratos para ingresar a la Policía de Tucumán.</p>';
+        
+        H += '<p><strong>• Clima en el último día del año:</strong> El pronóstico para este jueves 31 prevé una mínima de 16 °C, pico de 33 °C en horas de la tarde y probabilidad de lluvias ligeras con 66 % de nubosidad, descendiendo hacia los 21 °C al momento del brindis de Año Nuevo.</p>';
+        
+        H += '<p><strong>Argentina</strong></p>';
+        
+        H += '<p><strong>• Año Nuevo en Olivos y sin vacaciones para los hermanos Milei:</strong> Al igual que en Navidad, Javier Milei recibirá 2027 en la residencia presidencial junto a un círculo estrecho y sin tomarse vacaciones en enero —tampoco Karina Milei—, con la campaña de reelección en agenda.</p>';
+        
+        H += '<p><strong>• Repercusiones por la cumbre en Mar-a-Lago:</strong> La interpretación del canciller Pablo Quirno intentando matizar la expresión "este es nuestro patio trasero" usada por Stephen Miller en la cena del Escudo de las Américas desató fuertes cuestionamientos sobre el alineamiento automático con Washington.</p>';
+        
+        H += '<p><strong>• Balance de encuestas al cierre de 2026:</strong> Un estudio reciente de la Universidad de San Andrés indicó que el 60 % de los consultados evalúa que la situación general del país empeoró a lo largo de 2026.</p>';
+              H += '<p><strong>Internacional</strong></p>';
+        
+        H += '<p><strong>• Regulación financiera e IA en China:</strong> La Comisión Permanente de la Asamblea Popular Nacional concluye hoy cuatro días de sesiones en Pekín, con proyectos de ley sobre supervisión bancaria, gestión de activos estatales y el primer debate legislativo sobre inteligencia artificial.</p>';
+        
+        H += '<p><strong>• Estreno de Dune: Parte tres en duda en China:</strong> Tras la cancelación de dos rondas de preestrenos y actos promocionales, peligra el lanzamiento comercial de la película de Denis Villeneuve luego de que su diseñadora de vestuario revelara que una prenda del protagonista se inspiró en el dalái lama.</p>';
+        
+        H += '<p><strong>Deportes</strong></p>';
+        
+        H += '<p><strong>• Almirante Brown y Club Social Deportivo Mercedes de Lules:</strong> Sin resultados, comunicados ni novedades deportivas registradas en medios digitales durante las últimas 24 horas en el cierre de 2026.</p>';
+        
+        H += '<p><strong>• Tucumán en pausa a la espera del verano:</strong> Sin actividad oficial en la jornada, el calendario deportivo local permanece expectante del arranque de las pretemporadas y de los dos clásicos amistosos Atlético Tucumán vs. San Martín ya confirmados para el 10 y 17 de enero.</p>';
+        
+        H += '<p><strong>• Agenda internacional de fin de año:</strong> La United Cup abre la temporada 2027 de tenis desde las 23 con Croacia vs. Kazajistán; Argentina jugará el sábado 2 ante Bélgica en Sídney. Además, a las 22:15 se miden Cincinnati Bengals y Baltimore Ravens por la Semana 17 de la NFL, y habrá actividad de la Liga Profesional Saudí y boxeo internacional en Japón.</p>';
+        
+        H += '<p style="font-size: 12px; color: #6b5a33; text-align: right; margin-top: 15px; font-style: italic;">Descubrir Lules | Panorama Informativo.</p>';
+        
+        H += '<button type="button" class="btn-voz-panorama31" style="display:block; width:100%; background:#fdf9ef; color:#171310; border: 1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.15);">🔊 Escuchar en voz alta</button>';
+        
+        H += '</div>';
+
+        d.innerHTML = H;
+        
+        // Insertar primero en noticias, debajo del título de la sección
+        var primera = sec.querySelector('details.pieza');
+        if (primera) {
+            primera.parentNode.insertBefore(d, primera);
+        } else {
+            sec.appendChild(d);
+        }
+
+        // Asegurar que el título de "Noticias" quede arriba de todo
+        var pOver = sec.querySelector('p.over');
+        var h2Tit = sec.querySelector('h2.tit');
+        if (pOver && h2Tit) {
+            sec.prepend(h2Tit);
+            sec.prepend(pOver);
+        }
+
+        // Lógica de audio con voz latina
+        setTimeout(function(){
+            var b = d.querySelector('.btn-voz-panorama31');
+            if(!b) return;
+            
+            b.addEventListener('click', function(){
+                var s = window.speechSynthesis;
+                if(!s) return;
+                
+                if(window._panorama31Leyendo){
+                    s.cancel();
+                    window._panorama31Leyendo = false;
+                    b.innerHTML = '🔊 Escuchar en voz alta';
+                    return;
+                }
+
+                var cue = d.querySelector('.cuerpo-in');
+                var bloques = [];
+                cue.querySelectorAll('p').forEach(function(el){
+                    var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                    if(!t) return;
+                    bloques.push({txt: t, pausa: 300});
+                });
+
+                if(!bloques.length) return;
+                
+                window._panorama31Leyendo = true;
+                b.innerHTML = '⏸️ Pausar lectura';
+                s.cancel();
+                
+                var idx = 0;
+                function hablar(){
+                    if(!window._panorama31Leyendo) return;
+                    if(idx >= bloques.length){
+                        window._panorama31Leyendo = false;
+                        b.innerHTML = '🔊 Escuchar en voz alta';
+                        return;
+                    }
+                    
+                    var item = bloques[idx];
+                    var u = new SpeechSynthesisUtterance(item.txt);
+                    
+                    var voces = s.getVoices();
+                    var vozLatina = null;
+                    for (var i = 0; i < voces.length; i++) {
+                        if (voces[i].lang.includes('es-AR') || voces[i].lang.includes('es-MX') || voces[i].lang.includes('es-US')) {
+                            vozLatina = voces[i]; break;
+                        }
+                    }
+                    if (!vozLatina) {
+                        for (var j = 0; j < voces.length; j++) {
+                            if (voces[j].lang.includes('es') && !voces[j].lang.includes('es-ES')) {
+                                vozLatina = voces[j]; break;
+                            }
+                        }
+                    }
+                    
+                    u.lang = 'es-AR';
+                    if (vozLatina) { u.voice = vozLatina; }
+                    u.rate = .92;
+                    
+                    u.onend = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    u.onerror = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    s.speak(u);
+                }
+                setTimeout(function(){ s.resume(); hablar(); }, 300);
+            });
+        }, 500);
+
+        clearInterval(timer);
+    }, 500);
+})();
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
