@@ -27936,6 +27936,157 @@ H += '<p>Frente a una problemática que lleva tantos años repitiéndose, la com
     }, 500);
 })();
 </script>
+<script>
+(function(){
+    var intentos = 0;
+    var timer = setInterval(function(){
+        intentos++;
+        
+        var sec = document.getElementById('noticias');
+        if(!sec) return;
+        
+        if(document.getElementById('nota-panorama-01-ene-2027')) { clearInterval(timer); return; }
+
+        var d = document.createElement('details');
+        d.className = 'pieza lectura-limpia';
+        d.id = 'nota-panorama-01-ene-2027';
+        
+        // Prioridad máxima para que quede primero en Noticias
+        d.setAttribute('data-prioridad', '202701011'); 
+
+        var H = '';
+        
+        H += '<summary class="rel" style="border-bottom: 2px solid #c9a243; padding-bottom: 10px;">1 de Enero de 2027 · Panorama Informativo: Año Nuevo, clima, servicios y agenda del primer día del año</summary>';
+        H += '<div class="cuerpo-in">';
+        
+        H += '<p class="meta">1 de Enero de 2027 · Panorama Informativo · Lules</p>';
+        
+        H += '<p><strong>A continuación, se detallan los principales ejes de actualidad, servicios y agenda para San Isidro de Lules y la provincia en el inicio de 2027:</strong></p>';
+        
+        H += '<p><strong>San Isidro de Lules</strong></p>';
+        
+        H += '<p><strong>• Año Nuevo en la ciudad:</strong> La comunidad de San Isidro de Lules recibe el 2027 tras una noche templada, con registros en torno a los 21 °C, luego de una jornada marcada por nubosidad variable y lluvias ligeras. El municipio mantiene activos los canales de comunicación y asistencia preventiva.</p>';
+        
+        H += '<p><strong>• Servicios y prevención:</strong> Se recuerda a los vecinos la importancia de mantener despejados los desagües y canaletas ante posibles lluvias de verano, así como de circular con precaución por rutas y accesos de la zona.</p>';
+        
+        H += '<p><strong>Provincia de Tucumán</strong></p>';
+        
+        H += '<p><strong>• Clima para el primer día de 2027:</strong> El Servicio Meteorológico Nacional anticipa una jornada con tiempo estable en Tucumán, cielo parcialmente nublado y temperaturas agradables para actividades al aire libre.</p>';
+        
+        H += '<p><strong>• Seguridad y controles:</strong> Las fuerzas provinciales mantienen los operativos preventivos en rutas y zonas turísticas, con especial atención en los accesos a los Valles Calchaquíes y el área metropolitana.</p>';
+                H += '<p><strong>Argentina</strong></p>';
+        
+        H += '<p><strong>• Inicio de un nuevo año:</strong> El país transita la primera jornada de 2027 con expectativas en materia económica y política, en un año de agenda electoral y seguimiento de los principales indicadores financieros.</p>';
+        
+        H += '<p><strong>• Servicios esenciales:</strong> Se mantiene la normalidad en el transporte y los servicios básicos a nivel nacional, con recomendaciones de prevención para quienes se desplazan durante el fin de semana largo.</p>';
+        
+        H += '<p><strong>Internacional</strong></p>';
+        
+        H += '<p><strong>• Año Nuevo en el mundo:</strong> Distintas ciudades recibieron 2027 con celebraciones masivas, shows de fuegos artificiales y operativos de seguridad. La comunidad internacional mantiene la expectativa por los principales conflictos y debates diplomáticos que marcarán la agenda del año.</p>';
+        
+        H += '<p><strong>Deportes</strong></p>';
+        
+        H += '<p><strong>• Tenis:</strong> Continúa la United Cup en Australia con participación argentina; el equipo nacional se prepara para su debut ante Bélgica el sábado 2 de enero en Sídney.</p>';
+        
+        H += '<p><strong>• Agenda local:</strong> Los clubes de Lules se preparan para las pretemporadas y el inicio del calendario deportivo 2027, con expectativas en los torneos provinciales y regionales.</p>';
+        
+        H += '<p style="font-size: 12px; color: #6b5a33; text-align: right; margin-top: 15px; font-style: italic;">Descubrir Lules | Panorama Informativo.</p>';
+        
+        H += '<button type="button" class="btn-voz-panorama1ene" style="display:block; width:100%; background:#fdf9ef; color:#171310; border: 1px solid #c9a243; border-radius:8px; padding:12px; font-weight:900; font-style:italic; font-size:16px; margin-top:15px; cursor:pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.15);">🔊 Escuchar en voz alta</button>';
+        
+        H += '</div>';
+
+        d.innerHTML = H;
+        
+        // Insertar primero en noticias, debajo del título de la sección
+        var primera = sec.querySelector('details.pieza');
+        if (primera) {
+            primera.parentNode.insertBefore(d, primera);
+        } else {
+            sec.appendChild(d);
+        }
+
+        // Asegurar que el título de "Noticias" quede arriba de todo
+        var pOver = sec.querySelector('p.over');
+        var h2Tit = sec.querySelector('h2.tit');
+        if (pOver && h2Tit) {
+            sec.prepend(h2Tit);
+            sec.prepend(pOver);
+        }
+
+        // Lógica de audio con voz latina
+        setTimeout(function(){
+            var b = d.querySelector('.btn-voz-panorama1ene');
+            if(!b) return;
+            
+            b.addEventListener('click', function(){
+                var s = window.speechSynthesis;
+                if(!s) return;
+                
+                if(window._panorama1eneLeyendo){
+                    s.cancel();
+                    window._panorama1eneLeyendo = false;
+                    b.innerHTML = '🔊 Escuchar en voz alta';
+                    return;
+                }
+
+                var cue = d.querySelector('.cuerpo-in');
+                var bloques = [];
+                cue.querySelectorAll('p').forEach(function(el){
+                    var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                    if(!t) return;
+                    bloques.push({txt: t, pausa: 300});
+                });
+
+                if(!bloques.length) return;
+                
+                window._panorama1eneLeyendo = true;
+                b.innerHTML = '⏸️ Pausar lectura';
+                s.cancel();
+                
+                var idx = 0;
+                function hablar(){
+                    if(!window._panorama1eneLeyendo) return;
+                    if(idx >= bloques.length){
+                        window._panorama1eneLeyendo = false;
+                        b.innerHTML = '🔊 Escuchar en voz alta';
+                        return;
+                    }
+                    
+                    var item = bloques[idx];
+                    var u = new SpeechSynthesisUtterance(item.txt);
+                    
+                    var voces = s.getVoices();
+                    var vozLatina = null;
+                    for (var i = 0; i < voces.length; i++) {
+                        if (voces[i].lang.includes('es-AR') || voces[i].lang.includes('es-MX') || voces[i].lang.includes('es-US')) {
+                            vozLatina = voces[i]; break;
+                        }
+                    }
+                    if (!vozLatina) {
+                        for (var j = 0; j < voces.length; j++) {
+                            if (voces[j].lang.includes('es') && !voces[j].lang.includes('es-ES')) {
+                                vozLatina = voces[j]; break;
+                            }
+                        }
+                    }
+                    
+                    u.lang = 'es-AR';
+                    if (vozLatina) { u.voice = vozLatina; }
+                    u.rate = .92;
+                    
+                    u.onend = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    u.onerror = function(){ idx++; setTimeout(hablar, item.pausa); };
+                    s.speak(u);
+                }
+                setTimeout(function(){ s.resume(); hablar(); }, 300);
+            });
+        }, 500);
+
+        clearInterval(timer);
+    }, 500);
+})();
+</script>
 <script data-goatcounter="https://descubrir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
